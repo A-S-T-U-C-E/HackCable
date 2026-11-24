@@ -1,16 +1,20 @@
-const path = require('path');
+const path = require('node:path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
 
-/** Base des URL des assets (JS/CSS). Pour GitHub Pages projet, définir WEB_PUBLIC_PATH=/NomDuDepot/ */
+/**
+ * Base des URL des assets (JS/CSS).
+ * Défaut `./` : fonctionne sous `/plugins/hackcable/` (eBlockly) et en standalone.
+ * GitHub Pages projet : `WEB_PUBLIC_PATH=/NomDuDepot/`.
+ */
 const webPublicPath =
     process.env.WEB_PUBLIC_PATH != null && process.env.WEB_PUBLIC_PATH !== ''
         ? process.env.WEB_PUBLIC_PATH
-        : '/';
+        : './';
 
 module.exports = {
-    entry: ["@babel/polyfill", path.resolve(__dirname, 'web') + "/index.ts"],
+    entry: ["@babel/polyfill", `${path.resolve(__dirname, 'web')}/index.ts`],
     performance: {
         hints: false
     },
@@ -20,6 +24,21 @@ module.exports = {
         },
         compress: true,
         port: 9000,
+        // Same-origin compile (avoid CORS when DEFAULT_COMPILE_URL is rewritten to /api/compile).
+        proxy: [
+            {
+                context: [
+                    "/api/compile",
+                    "/api/core",
+                    "/api/board",
+                    "/api/lib",
+                    "/health",
+                ],
+                target: "https://compile.libreduc.cc",
+                changeOrigin: true,
+                secure: true,
+            },
+        ],
     },
 
     output: {
@@ -39,14 +58,16 @@ module.exports = {
         // (setting 'htmlMenuitem')". The UMD dist file exports the function directly.
         alias: {
             jquery: path.resolve(__dirname, 'node_modules/jquery/dist/jquery.js'),
+            // Pin le build dist (évite un graphe webpack obsolète sur le src lié en file:)
+            librecircuit: path.resolve(__dirname, 'node_modules/librecircuit/dist/index.js'),
             'draw2d-types': false,
         },
     },
     module: {
         rules: [
-            { // TS loader
+            { // TS loader (transpile local file: librecircuit as well)
                 test: /\.(js|ts)$/,
-                exclude: /node_modules/,
+                exclude: /node_modules[\\/](?!librecircuit)/,
                 use: {
                     loader: 'babel-loader'
                 }

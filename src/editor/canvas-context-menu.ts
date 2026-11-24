@@ -25,8 +25,9 @@ import {
     removeConnectionWireLabel,
 } from "./connection-label";
 import { downloadWorkspaceSvg } from "./workspace-export";
+import { ResistorElement } from "@wokwi/elements";
 import { tr } from "../ui/i18n/translate";
-import { isMicrocontrollerBoard } from "../panels/component";
+import { isMicrocontrollerBoard, isWokwiComponent } from "../panels/component";
 
 /** Raccourcis Alt (lettres distinctes ; évite Alt+D / Alt+E réservés par Chrome). */
 export const CTX_SHORTCUTS = {
@@ -43,7 +44,30 @@ export const CTX_SHORTCUTS = {
     addSegment: "g",
     removeSegment: "x",
     code: "c",
+    resistance: "o",
 } as const;
+
+function isResistorFigure(figure: ComponentFigure): boolean {
+    const info = figure.getComponentInfo();
+    return isWokwiComponent(info) && info.clasz === ResistorElement;
+}
+
+function promptResistorValue(figure: ComponentFigure): void {
+    const el = figure.getOverlayElement() as HTMLElement & { value?: string };
+    const current = String(el.value ?? "1000").trim() || "1000";
+    const raw = window.prompt(tr("web.ctxResistancePrompt"), current);
+    if (raw === null) return;
+    const next = raw.trim().replace(/\s/g, "").replace(/Ω/gi, "").replace(/ohm/gi, "");
+    if (!next) return;
+    el.value = next;
+    el.title = `${next} Ω`;
+    // Recalcule R série / physique LED après modification.
+    document.dispatchEvent(
+        new CustomEvent("hackcable:resistor-changed", {
+            detail: { figureId: figure.getId(), value: next },
+        }),
+    );
+}
 
 type Removable = { kind: "component"; target: ComponentFigure } | { kind: "connection"; target: unknown };
 
@@ -151,6 +175,14 @@ function buildContextActions(
                         }),
                     );
                 },
+            });
+        }
+        if (isResistorFigure(onComponent)) {
+            actions.push({
+                id: "editResistance",
+                label: tr("web.ctxResistance"),
+                shortcut: CTX_SHORTCUTS.resistance,
+                run: () => promptResistorValue(onComponent),
             });
         }
         actions.push({
@@ -287,20 +319,45 @@ function buildContextActions(
  * @param canvas - Instance draw2d.Canvas (typage large à cause du module `draw2d`).
  * @returns Fonction de nettoyage retirant menu et écouteurs.
  */
+function supportsPopoverApi(): boolean {
+    /* `in` — same feature detect as Object.hasOwn; OK on older lib targets. */
+    return "popover" in HTMLElement.prototype;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function setupDraw2dContextMenu(canvas: any): () => void {
+    const usePopover = supportsPopoverApi();
     const menu = document.createElement("div");
     menu.className = "hackCable-ctx-menu";
     menu.setAttribute("role", "menu");
-    menu.hidden = true;
+    menu.setAttribute("aria-label", tr("web.ctxMenu"));
+    if (usePopover) {
+        /* Attribute API — avoids IDL shadowing if a polyfill loads later. */
+        menu.setAttribute("popover", "auto");
+    } else {
+        menu.hidden = true;
+    }
     document.body.appendChild(menu);
 
     let open = false;
     /** @type {CtxAction[]} */
     let openActions: CtxAction[] = [];
 
+    const isMenuOpen = (): boolean => {
+        if (usePopover) {
+            return menu.matches(":popover-open, .\\:popover-open");
+        }
+        return !menu.hidden;
+    };
+
     const hide = () => {
-        menu.hidden = true;
+        if (usePopover) {
+            if (isMenuOpen()) {
+                menu.hidePopover();
+            }
+        } else {
+            menu.hidden = true;
+        }
         open = false;
         openActions = [];
         menu.innerHTML = "";
@@ -317,6 +374,15 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
         action.run();
         hide();
     };
+
+    menu.addEventListener("toggle", (event) => {
+        const toggle = event as ToggleEvent;
+        if (toggle.newState === "closed") {
+            open = false;
+            openActions = [];
+            menu.innerHTML = "";
+        }
+    });
 
     const renderAndShow = (
         clientX: number,
@@ -349,14 +415,21 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
             menu.appendChild(btn);
         }
 
-        menu.hidden = false;
-        open = true;
-
         const pad = 4;
         let left = clientX + pad;
         let top = clientY + pad;
         menu.style.left = `${left}px`;
         menu.style.top = `${top}px`;
+
+        if (usePopover) {
+            if (isMenuOpen()) {
+                menu.hidePopover();
+            }
+            menu.showPopover();
+        } else {
+            menu.hidden = false;
+        }
+        open = true;
 
         requestAnimationFrame(() => {
             const r = menu.getBoundingClientRect();
@@ -406,7 +479,10 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
     };
 
     canvas.on("contextmenu", onDraw2dContextMenu);
-    document.addEventListener("mousedown", onDocPointerDown, true);
+    /* Popover `auto` light-dismisses; keep mousedown only for the legacy path. */
+    if (!usePopover) {
+        document.addEventListener("mousedown", onDocPointerDown, true);
+    }
     document.addEventListener("keydown", onKeyDown, true);
 
     const blockNativeContextMenu = (e: Event) => {
@@ -420,7 +496,9 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
 
     return () => {
         canvas.off("contextmenu", onDraw2dContextMenu);
-        document.removeEventListener("mousedown", onDocPointerDown, true);
+        if (!usePopover) {
+            document.removeEventListener("mousedown", onDocPointerDown, true);
+        }
         document.removeEventListener("keydown", onKeyDown, true);
         canvasRoot?.removeEventListener("contextmenu", blockNativeContextMenu, true);
         menu.remove();

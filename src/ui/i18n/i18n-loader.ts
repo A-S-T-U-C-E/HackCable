@@ -76,6 +76,7 @@ declare const module: {
     };
 };
 
+// biome-ignore lint/complexity/useOptionalChain: typeof évite une ReferenceError si module n'existe pas
 if (typeof module !== "undefined" && module.hot) {
     module.hot.accept(["./fr_fr.json", "./en_us.json", "./es_es.json", "./ar_sa.json"], () => {
         if (i18next.isInitialized) applyLocaleResourceBundles();

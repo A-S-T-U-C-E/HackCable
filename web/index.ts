@@ -30,6 +30,7 @@ declare const module: {
     };
 };
 
+// biome-ignore lint/complexity/useOptionalChain: typeof évite une ReferenceError si module n'existe pas
 if (typeof module !== "undefined" && module.hot) {
     module.hot.accept("./app", () => {
         void bootWebDemo();

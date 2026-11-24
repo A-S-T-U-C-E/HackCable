@@ -1,0 +1,10 @@
+---
+description: Baseline browser target for Modern Web Guidance (Google Chrome skill)
+alwaysApply: true
+---
+
+# Modern Web Guidance — Baseline
+
+This project's Baseline target is Baseline 2024.
+
+When implementing or updating HTML/CSS/client-side JS, use the `modern-web-guidance` skill (`npx modern-web-guidance@latest search` / `retrieve`) before inventing legacy patterns.

@@ -13,8 +13,8 @@
  * Compatible TypeScript 7+ (pas d’API compilateur classique).
  * Usage : npm run docs
  */
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "src");
@@ -371,26 +371,30 @@ function collectExports(source) {
 
   const exportFn =
     /(?:^|\n)((?:export\s+(?:async\s+)?function\s+(\w+)\s*\([^;{]*\)(?:\s*:\s*[^;{]+)?))/g;
-  let m;
-  while ((m = exportFn.exec(source)) !== null) {
+  let m = exportFn.exec(source);
+  while (m !== null) {
     const name = m[2];
     const signature = cleanSignature(m[1].replace(/^export\s+/, ""));
     const start = m.index + (m[0].startsWith("\n") ? 1 : 0);
     const doc = jsDocBefore(source, start);
     entries.push({ kind: "function", name, signature, ...doc });
+    m = exportFn.exec(source);
   }
 
   const exportConstFn =
     /(?:^|\n)((?:export\s+(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s+)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*(?::\s*[^=]+)?\s*=>))/g;
-  while ((m = exportConstFn.exec(source)) !== null) {
+  m = exportConstFn.exec(source);
+  while (m !== null) {
     const name = m[2];
     const start = m.index + (m[0].startsWith("\n") ? 1 : 0);
     const doc = jsDocBefore(source, start);
     entries.push({ kind: "function", name, signature: `${name}(…)`, ...doc });
+    m = exportConstFn.exec(source);
   }
 
   const exportClass = /(?:^|\n)((?:export\s+(?:abstract\s+)?class\s+(\w+)[^{]*))/g;
-  while ((m = exportClass.exec(source)) !== null) {
+  m = exportClass.exec(source);
+  while (m !== null) {
     const className = m[2];
     const classStart = m.index + (m[0].startsWith("\n") ? 1 : 0);
     const doc = jsDocBefore(source, classStart);
@@ -402,10 +406,13 @@ function collectExports(source) {
     });
 
     const braceOpen = source.indexOf("{", classStart);
-    if (braceOpen < 0) continue;
-    const classBody = extractBalanced(source, braceOpen);
-    if (!classBody) continue;
-    entries.push(...collectClassMembers(classBody, className, source, braceOpen + 1));
+    if (braceOpen >= 0) {
+      const classBody = extractBalanced(source, braceOpen);
+      if (classBody) {
+        entries.push(...collectClassMembers(classBody, className, source, braceOpen + 1));
+      }
+    }
+    m = exportClass.exec(source);
   }
 
   return entries;

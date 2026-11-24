@@ -37,20 +37,26 @@ export interface A11ySettings {
 
 export const A11Y_STORAGE_KEY = "hackCable-a11y-settings";
 
+/**
+ * Aligned with µcBlockly/host `UI_FONT_OPTIONS` (BlocklyDuino / electroBlockly).
+ * Sorted alphabetically by id. Bundled faces load from `/webfonts/` when embedded.
+ */
 export const A11Y_FONTS = [
-    { id: "Rubik", stack: "Rubik, sans-serif" },
-    { id: "Arial", stack: "Arial, Helvetica, sans-serif" },
-    { id: "Verdana", stack: "Verdana, Geneva, sans-serif" },
-    { id: "Trebuchet MS", stack: "\"Trebuchet MS\", sans-serif" },
-    { id: "Georgia", stack: "Georgia, serif" },
+    { id: "AccessibleDfA", stack: "AccessibleDfA, sans-serif" },
+    { id: "Arial", stack: "Arial, sans-serif" },
     { id: "Atkinson Hyperlegible", stack: "\"Atkinson Hyperlegible\", sans-serif" },
-    { id: "Comic Sans MS", stack: "\"Comic Sans MS\", \"Comic Sans\", cursive" },
+    { id: "Bitter", stack: "Bitter, serif" },
+    { id: "Comic Sans MS", stack: "\"Comic Sans MS\", cursive, sans-serif" },
+    { id: "Luciole", stack: "Luciole, sans-serif" },
     { id: "OpenDyslexic", stack: "OpenDyslexic, sans-serif" },
+    { id: "Rubik", stack: "Rubik, sans-serif" },
+    { id: "Trebuchet MS", stack: "\"Trebuchet MS\", sans-serif" },
+    { id: "Verdana", stack: "Verdana, sans-serif" },
 ] as const;
 
 export const DEFAULT_A11Y_SETTINGS: A11ySettings = {
     labels: "both",
-    font: "Rubik",
+    font: "Arial",
     fontSize: 13,
     lineHeight: 1.35,
     align: "start",
@@ -164,29 +170,37 @@ export function writeA11ySettings(settings: A11ySettings): void {
  * @returns Pile `font-family` CSS.
  */
 function fontStackFor(fontId: string): string {
-    return A11Y_FONTS.find((f) => f.id === fontId)?.stack ?? "Rubik, sans-serif";
+    return A11Y_FONTS.find((f) => f.id === fontId)?.stack ?? "Arial, sans-serif";
 }
 
-let openDyslexicLinked = false;
+const HOST_WEBFONT_STYLE_ID = "hc-host-webfonts";
 
-function ensureOpenDyslexicFont(): void {
-    if (openDyslexicLinked) return;
-    openDyslexicLinked = true;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic.css";
-    document.head.appendChild(link);
-}
-
-let atkinsonLinked = false;
-
-function ensureAtkinsonFont(): void {
-    if (atkinsonLinked) return;
-    atkinsonLinked = true;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
-    document.head.appendChild(link);
+/**
+ * Inject @font-face rules pointing at electroBlockly/BlocklyDuino `/webfonts/`.
+ * Safe no-op when the host does not serve those files (standalone HackCable).
+ */
+function ensureHostWebfonts(): void {
+    if (document.getElementById(HOST_WEBFONT_STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = HOST_WEBFONT_STYLE_ID;
+    style.textContent = `
+@font-face { font-family: "AccessibleDfA"; src: url("/webfonts/AccessibleDfA.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "AccessibleDfA"; src: url("/webfonts/AccessibleDfA-bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "AccessibleDfA"; src: url("/webfonts/AccessibleDfA-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("/webfonts/Bitter-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("/webfonts/Bitter-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("/webfonts/Bitter-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("/webfonts/Bitter-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Luciole"; src: url("/webfonts/Luciole-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Luciole"; src: url("/webfonts/Luciole-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Luciole"; src: url("/webfonts/Luciole-Regular-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Luciole"; src: url("/webfonts/Luciole-Bold-Italic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/webfonts/OpenDyslexic-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/webfonts/OpenDyslexic-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/webfonts/OpenDyslexic-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/webfonts/OpenDyslexic-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+`;
+    document.head.appendChild(style);
 }
 
 /**
@@ -239,13 +253,21 @@ export function getUiAccentPalette(accentHex = DEFAULT_A11Y_SETTINGS.accent): {
  */
 export function applyA11ySettings(settings: A11ySettings): void {
     const s = normalizeA11ySettings(settings);
-    if (s.font === "OpenDyslexic") ensureOpenDyslexicFont();
-    if (s.font === "Atkinson Hyperlegible") ensureAtkinsonFont();
+    if (
+        s.font === "OpenDyslexic" ||
+        s.font === "Luciole" ||
+        s.font === "Bitter" ||
+        s.font === "AccessibleDfA"
+    ) {
+        ensureHostWebfonts();
+    }
 
     const palette = getUiAccentPalette(s.accent);
     const root = document.documentElement;
     root.style.setProperty("--hc-ui-font", fontStackFor(s.font));
-    root.style.setProperty("--hc-ui-font-size", `${s.fontSize}px`);
+        s.font === "AccessibleDfA" ||
+        s.font === "Atkinson Hyperlegible" ||
+        s.font === "Rubik"
     root.style.setProperty("--hc-ui-line-height", String(s.lineHeight));
     root.style.setProperty("--hc-ui-text-align", s.align);
     root.style.setProperty("--hc-accent", palette.hex);

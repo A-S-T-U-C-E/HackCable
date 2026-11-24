@@ -20,12 +20,32 @@ import {
 import { applyWebDemoUiI18n, buildHackCableExportFilename, buildHackCableSaveFilename, downloadDataUrl, downloadJsonFile, formatSyncProgress, isEditorSaveData, resolveUiLanguage } from "./demo-utils";
 import { askLoadMergeChoice } from "./load-merge-dialog";
 import { exportWorkspacePngDataUrl } from "../src/editor/workspace-export";
-import { readA11ySettings } from "./a11y-settings";
+import {
+    applyA11ySettings,
+    normalizeA11ySettings,
+    readA11ySettings,
+    writeA11ySettings,
+} from "./a11y-settings";
 import { writeUrlDemoOptions } from "./url-options";
 import { createMcuCodeDialog } from "./mcu-code-dialog";
+import {
+    collectEbPushConfig,
+    EB_PLUGIN_SET_CODE,
+    isElectroBlocklyHostContext,
+    postConfigToElectroBlockly,
+    requestCodeFromElectroBlockly,
+} from "./eb-host";
 import { setupSimPinPanel } from "./sim-pin-panel";
+import { setupSimProbePanel } from "./sim-probe-panel";
+import { setupSimSerialPanel } from "./sim-serial-panel";
+import {
+    attachWorkerFirmwareMirror,
+    connectOptionalSimWorker,
+} from "./sim-worker-host";
 import { ComponentFigure } from "../src/editor/component-figure";
-import { isMicrocontrollerBoard } from "../src/panels/component";
+import { isMicrocontrollerBoard, isWokwiComponent } from "../src/panels/component";
+import { NanoRP2040ConnectElement } from "@wokwi/elements";
+import { parseUrlDemoOptions } from "./url-options";
 
 /**
  * Synchronise l’URL avec l’état courant de la démo.
@@ -280,18 +300,82 @@ export function setupLanguageSelect(
     };
     syncSelect();
 
+    const applyLanguage = async (raw: string): Promise<void> => {
+        const code = normalizeHackCableLanguage(raw) ?? "fr_fr";
+        if (code === resolveUiLanguage()) return;
+        localStorage.setItem("hackCable-webExample-language", code);
+        await hackCable.changeLanguage(code);
+        applyWebDemoUiI18n();
+        onAfterChange?.();
+        syncSelect();
+        syncDemoUrl(hackCable);
+    };
+
+    const applyHostFont = (fontId: string): void => {
+        const next = normalizeA11ySettings({
+            ...readA11ySettings(),
+            font: fontId,
+        });
+        writeA11ySettings(next);
+        applyA11ySettings(next);
+        syncDemoUrl(hackCable);
+    };
+
     select.addEventListener("change", () => {
-        void (async () => {
-            const code = normalizeHackCableLanguage(select.value) ?? "fr_fr";
-            if (code === resolveUiLanguage()) return;
-            localStorage.setItem("hackCable-webExample-language", code);
-            await hackCable.changeLanguage(code);
-            applyWebDemoUiI18n();
-            onAfterChange?.();
-            syncSelect();
-            syncDemoUrl(hackCable);
-        })();
+        void applyLanguage(select.value);
     }, { signal });
+
+    /* electroBlockly host → iframe / popup (lang + font). */
+    window.addEventListener("message", (event) => {
+        const data = event.data as {
+            source?: string;
+            type?: string;
+            lang?: string;
+            font?: string;
+        } | null;
+        if (data?.source !== "electroBlockly") {
+            return;
+        }
+        if (data.type === "eb-plugin-set-lang" && typeof data.lang === "string") {
+            void applyLanguage(data.lang);
+            return;
+        }
+        if (
+            (data.type === "eb-plugin-set-font" || data.type === "eb-plugin-set-chrome") &&
+            typeof data.font === "string"
+        ) {
+            applyHostFont(data.font);
+        }
+    }, { signal });
+
+    try {
+        const channel = new BroadcastChannel("electroBlockly-plugin-chrome");
+        const onChannel = (event: MessageEvent) => {
+            const data = event.data as {
+                source?: string;
+                type?: string;
+                lang?: string;
+                font?: string;
+            } | null;
+            if (data?.source !== "electroBlockly") {
+                return;
+            }
+            if (data.type === "eb-plugin-set-lang" && typeof data.lang === "string") {
+                void applyLanguage(data.lang);
+                return;
+            }
+            if (data.type === "eb-plugin-set-font" && typeof data.font === "string") {
+                applyHostFont(data.font);
+            }
+        };
+        channel.addEventListener("message", onChannel);
+        signal.addEventListener("abort", () => {
+            channel.removeEventListener("message", onChannel);
+            channel.close();
+        });
+    } catch {
+        /* BroadcastChannel unavailable */
+    }
 }
 
 /**
@@ -411,27 +495,42 @@ export function setupUndoRedo(editor: Editor, signal: AbortSignal): void {
  */
 export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () => void {
     const compileBtn = document.getElementById("sim-compile");
+    const pushEbBtn = document.getElementById("push-to-eblockly");
+    const loadFwBtn = document.getElementById("sim-load-fw");
+    const loadFwInput = document.getElementById("sim-load-fw-input");
     const runBtn = document.getElementById("sim-run");
     const pauseBtn = document.getElementById("sim-pause");
     const stepBtn = document.getElementById("sim-step");
     const stopBtn = document.getElementById("sim-stop");
     const pinsBtn = document.getElementById("sim-pins");
+    const probeBtn = document.getElementById("sim-probe");
+    const serialBtn = document.getElementById("sim-serial");
     const statusEl = document.getElementById("sim-status");
 
     if (!(compileBtn && runBtn && pauseBtn && stopBtn)) {
         return () => undefined;
     }
 
+    const ebHost = isElectroBlocklyHostContext();
+    if (pushEbBtn instanceof HTMLButtonElement) {
+        pushEbBtn.hidden = !ebHost;
+    }
+
     /** Dernière carte dont le Code a été ouvert (statut UI). */
     let lastEditedBoardName = "";
+    let lastEditedFigureId = "";
     let running = false;
     let pinsVisible = false;
+    let probeVisible = false;
+    let serialVisible = false;
     let statusKey: string | null = null;
     let statusVars: Record<string, unknown> | undefined;
     let statusIsError = false;
     let statusRaw: string | null = null;
 
     const pinPanel = setupSimPinPanel(hackCable, signal);
+    const probePanel = setupSimProbePanel(hackCable, signal);
+    const serialPanel = setupSimSerialPanel(hackCable, signal);
 
     const t = (k: string, vars?: Record<string, unknown>) =>
         i18next.t(k, { ns: "common", ...vars });
@@ -483,6 +582,14 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             setButtonLabelText(pinsBtn, t("web.simPins"));
             pinsBtn.setAttribute("aria-pressed", pinsVisible ? "true" : "false");
         }
+        if (probeBtn) {
+            setButtonLabelText(probeBtn, t("web.simProbe") || "Sondes");
+            probeBtn.setAttribute("aria-pressed", probeVisible ? "true" : "false");
+        }
+        if (serialBtn) {
+            setButtonLabelText(serialBtn, t("web.simSerial"));
+            serialBtn.setAttribute("aria-pressed", serialVisible ? "true" : "false");
+        }
         if (stepBtn) setButtonLabelText(stepBtn, t("web.simStep"));
         pinPanel.paint();
     };
@@ -502,15 +609,100 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
 
     const codeDialog = createMcuCodeDialog((figure) => {
         lastEditedBoardName = figure.getComponentInfo().name;
+        lastEditedFigureId = String(figure.getId());
         refreshButtons();
         setStatusKey("web.simCodeSaved", { board: lastEditedBoardName });
     });
 
+    const resolvePrimaryMcu = (): ComponentFigure | null => {
+        const boards = listMcuFigures();
+        if (boards.length === 0) return null;
+        if (lastEditedFigureId) {
+            const match = boards.find((b) => String(b.getId()) === lastEditedFigureId);
+            if (match) return match;
+        }
+        return boards[0] ?? null;
+    };
+
     const openCodeFor = (figure: ComponentFigure) => {
         if (!isMicrocontrollerBoard(figure.getComponentInfo())) return;
         lastEditedBoardName = figure.getComponentInfo().name;
+        lastEditedFigureId = String(figure.getId());
         codeDialog.open(figure);
+        if (ebHost) {
+            requestCodeFromElectroBlockly(lastEditedFigureId);
+        }
     };
+
+    if (ebHost) {
+        window.addEventListener(
+            "message",
+            (event) => {
+                if (event.origin !== window.location.origin) return;
+                const data = event.data as {
+                    source?: string;
+                    type?: string;
+                    code?: string;
+                    figureId?: string | null;
+                } | null;
+                if (
+                    data?.source !== "electroBlockly" ||
+                    data.type !== EB_PLUGIN_SET_CODE ||
+                    typeof data.code !== "string"
+                ) {
+                    return;
+                }
+                const targetId =
+                    (typeof data.figureId === "string" && data.figureId) ||
+                    lastEditedFigureId ||
+                    resolvePrimaryMcu()?.getId();
+                if (!targetId) return;
+                const figure =
+                    listMcuFigures().find((f) => String(f.getId()) === String(targetId)) ??
+                    null;
+                if (!figure) return;
+                try {
+                    hackCable.setBoardSketch(String(targetId), data.code);
+                } catch {
+                    figure.setSketch(data.code);
+                }
+                codeDialog.applyExternalCode(String(targetId), data.code, figure);
+                lastEditedBoardName = figure.getComponentInfo().name;
+                lastEditedFigureId = String(targetId);
+                setStatusKey("web.ebCodeApplied", { board: lastEditedBoardName });
+            },
+            { signal },
+        );
+    }
+
+    pushEbBtn?.addEventListener(
+        "click",
+        () => {
+            const figure = resolvePrimaryMcu();
+            if (!figure) {
+                setStatusKey("web.pushToEblocklyNoMcu", undefined, true);
+                return;
+            }
+            const payload = collectEbPushConfig(figure);
+            if (!payload) {
+                setStatusKey("web.pushToEblocklyNoBoard", undefined, true);
+                return;
+            }
+            try {
+                postConfigToElectroBlockly(payload);
+                requestCodeFromElectroBlockly(payload.figureId);
+                lastEditedFigureId = payload.figureId;
+                lastEditedBoardName = payload.boardName;
+                setStatusKey("web.pushToEblocklyOk", {
+                    board: payload.boardName,
+                    pins: payload.connectedPins.length,
+                });
+            } catch (e) {
+                setStatusRaw(e instanceof Error ? e.message : String(e), true);
+            }
+        },
+        { signal },
+    );
 
     const onEditCodeDraw2d = (_emitter: unknown, payload: { figure?: ComponentFigure }) => {
         const figure = payload?.figure;
@@ -525,6 +717,62 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
     hackCable.editor.canvas.on("figure:editCode", onEditCodeDraw2d);
     document.addEventListener("hackcable:edit-mcu-code", onEditCodeDom);
 
+    const isPicoBoard = (board: ComponentFigure): boolean => {
+        const info = board.getComponentInfo();
+        return isWokwiComponent(info) && info.clasz === NanoRP2040ConnectElement;
+    };
+
+    loadFwBtn?.addEventListener("click", () => {
+        if (loadFwInput instanceof HTMLInputElement) loadFwInput.click();
+    }, { signal });
+
+    loadFwInput?.addEventListener("change", () => {
+        void (async () => {
+            if (!(loadFwInput instanceof HTMLInputElement)) return;
+            const file = loadFwInput.files?.[0];
+            loadFwInput.value = "";
+            if (!file) return;
+            const boards = listMcuFigures();
+            if (boards.length === 0) {
+                setStatusKey("web.simNoMcu", undefined, true);
+                return;
+            }
+            // Une seule carte : elle ; sinon préférer Pico si UF2, sinon première
+            const lower = file.name.toLowerCase();
+            const isUf2 = lower.endsWith(".uf2");
+            const target =
+                boards.length === 1
+                    ? boards[0]
+                    : (isUf2 ? boards.find(isPicoBoard) : boards.find((b) => !isPicoBoard(b))) ??
+                      boards[0];
+            if (!target) return;
+            const figureId = String(target.getId());
+            const name = target.getComponentInfo().name;
+            try {
+                if (isUf2) {
+                    const buf = new Uint8Array(await file.arrayBuffer());
+                    hackCable.loadBoardUf2(figureId, buf);
+                    setStatusKey("web.simFirmwareOk", { board: name, kind: "UF2" });
+                } else {
+                    const text = await file.text();
+                    if (isPicoBoard(target)) {
+                        hackCable.loadBoardRp2040Hex(figureId, text);
+                        setStatusKey("web.simFirmwareOk", { board: name, kind: "HEX (RP2040)" });
+                    } else {
+                        hackCable.loadBoardHex(figureId, text);
+                        setStatusKey("web.simFirmwareOk", { board: name, kind: "HEX" });
+                    }
+                }
+            } catch (e) {
+                setStatusRaw(
+                    e instanceof Error ? e.message : t("web.simFirmwareFailed"),
+                    true,
+                );
+            }
+            refreshButtons();
+        })();
+    }, { signal });
+
     compileBtn.addEventListener("click", () => {
         void (async () => {
             const boards = listMcuFigures();
@@ -537,11 +785,19 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             let failCount = 0;
             const errors: string[] = [];
 
-            for (let i = 0; i < boards.length; i++) {
-                const board = boards[i];
+            const avrBoards = boards.filter((b) => !isPicoBoard(b));
+            if (avrBoards.length === 0) {
+                setStatusKey("web.simCompilePicoHint", undefined, true);
+                compileBtn.removeAttribute("disabled");
+                refreshButtons();
+                return;
+            }
+            for (let i = 0; i < avrBoards.length; i++) {
+                const board = avrBoards[i];
+                if (!board) continue;
                 const name = board.getComponentInfo().name;
                 setStatusKey("web.simCompilingBoard", {
-                    board: `${name} (${i + 1}/${boards.length})`,
+                    board: `${name} (${i + 1}/${avrBoards.length})`,
                 });
                 try {
                     const result = await hackCable.emulatorManager.compileAndLoadBoard(
@@ -583,7 +839,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             hackCable.emulatorManager.run();
             hackCable.simulationBridge.attach();
             running = true;
-            const n = hackCable.emulatorManager.getActiveRunners().size;
+            const n = hackCable.emulatorManager.activeBoardCount;
             setStatusKey("web.simRunningMulti", { count: n });
         } catch (e) {
             setStatusRaw(e instanceof Error ? e.message : t("web.simRunFailed"), true);
@@ -617,10 +873,42 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         refreshButtons();
     }, { signal });
 
+    probeBtn?.addEventListener("click", () => {
+        probeVisible = !probeVisible;
+        probePanel.setVisible(probeVisible);
+        refreshButtons();
+    }, { signal });
+
+    serialBtn?.addEventListener("click", () => {
+        serialVisible = !serialVisible;
+        serialPanel.setVisible(serialVisible);
+        refreshButtons();
+    }, { signal });
+
     document.addEventListener("hackcable:sim-pins-closed", () => {
         pinsVisible = false;
         refreshButtons();
     }, { signal });
+
+    document.addEventListener("hackcable:sim-probe-closed", () => {
+        probeVisible = false;
+        refreshButtons();
+    }, { signal });
+
+    document.addEventListener("hackcable:sim-serial-closed", () => {
+        serialVisible = false;
+        refreshButtons();
+    }, { signal });
+
+    // Faute pédagogique (LED sans R, court-circuit…) → barre de statut.
+    const unsubFault = hackCable.emulatorManager.events.on(
+        "fault",
+        (payload: { message?: string; code?: string }) => {
+            const msg = (payload.message ?? payload.code ?? "").trim();
+            if (msg) setStatusRaw(msg, true);
+        },
+    );
+    signal.addEventListener("abort", () => unsubFault(), { once: true });
 
     stopBtn.addEventListener("click", () => {
         hackCable.emulatorManager.stop();
@@ -638,10 +926,25 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         codeDialog.destroy();
     });
 
+    void (async () => {
+        const mode = parseUrlDemoOptions().worker ?? false;
+        if (!mode) return;
+        const host = await connectOptionalSimWorker(mode, signal);
+        if (!host) {
+            setStatusKey("web.simWorkerFailed", undefined, true);
+            return;
+        }
+        const unmirror = attachWorkerFirmwareMirror(hackCable, host);
+        signal.addEventListener("abort", unmirror, { once: true });
+        setStatusKey(host.exclusive ? "web.simWorkerExclusive" : "web.simWorkerReady");
+    })();
+
     refreshButtons();
     return () => {
         codeDialog.refreshI18n();
         pinPanel.refreshI18n();
+        probePanel.refreshI18n();
+        serialPanel.refreshI18n();
         paintStatus();
         refreshButtons();
     };

@@ -40,7 +40,7 @@ function isWireLabel(figure: unknown): figure is LabelLike {
     if (!figure || typeof figure !== "object") return false;
     const f = figure as LabelLike;
     const data = typeof f.getUserData === "function" ? f.getUserData() : f.userData;
-    return Boolean(data && data[LABEL_FLAG]);
+    return Boolean(data?.[LABEL_FLAG]);
 }
 
 function eachChildFigure(conn: ConnLike, fn: (figure: LabelLike) => void): void {

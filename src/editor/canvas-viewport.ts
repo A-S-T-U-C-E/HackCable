@@ -130,8 +130,20 @@ export function scrollViewportToCanvasCenter(canvas: Canvas, centerX: number, ce
     );
 }
 
+/** Dernier événement molette (capture) — pour Alt hors API draw2d. */
+let lastWheelEvent: WheelEvent | null = null;
+
+/**
+ * Indique si le dernier `wheel` a Alt enfoncé (scroll horizontal).
+ * @returns True si Alt était actif sur le dernier wheel capturé.
+ */
+export function isAltWheelModifier(): boolean {
+    return Boolean(lastWheelEvent?.altKey);
+}
+
 /**
  * Active Alt+molette pour le défilement horizontal du viewport.
+ * Capture en phase capture pour que le zoom molette puisse ignorer Alt.
  * @returns Fonction de nettoyage retirant l'écouteur wheel.
  */
 export function setupViewportAltHorizontalScroll(): () => void {
@@ -139,11 +151,15 @@ export function setupViewportAltHorizontalScroll(): () => void {
     if (!viewport) return () => undefined;
 
     const onWheel = (event: WheelEvent) => {
+        lastWheelEvent = event;
         if (!event.altKey) return;
         event.preventDefault();
         viewport.scrollLeft += event.deltaY;
     };
 
-    viewport.addEventListener("wheel", onWheel, { passive: false });
-    return () => viewport.removeEventListener("wheel", onWheel);
+    viewport.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    return () => {
+        viewport.removeEventListener("wheel", onWheel, { capture: true } as EventListenerOptions);
+        lastWheelEvent = null;
+    };
 }

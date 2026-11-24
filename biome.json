@@ -1,0 +1,24 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+    "files": {
+        "ignoreUnknown": true,
+        "includes": ["**", "!dist", "!graphify-out"]
+    },
+    "formatter": {
+        "enabled": false,
+        "indentStyle": "space",
+        "indentWidth": 4
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "complexity": {
+                "useSimpleNumberKeys": "off"
+            },
+            "suspicious": {
+                "noExplicitAny": "off"
+            }
+        }
+    }
+}

@@ -3,7 +3,7 @@
 <table>
   <tr>
     <td width="148" valign="middle">
-      <img src="web/assets/icon.png" alt="Logo HackCable" width="128" height="128" />
+      <img src="web/assets/hackcable_logo.png" alt="Logo HackCable" width="128" height="128" />
     </td>
     <td valign="middle">
 
@@ -23,6 +23,31 @@ Les idées, l’architecture d’origine et la licence du projet amont restent l
 
 - Amont / upstream : <https://github.com/ClementGre/HackCable>  
 - Démo du projet d’origine : <https://clementgre.github.io/HackCable/>
+
+## Trois couches, un même fil
+
+```
+LibreCircuit   →  fait tourner le microcontrôleur « en logiciel » (AVR)
+HackCable      →  place les composants, tire les fils, montre le résultat
+electroBlockly →  (ou un autre hôte) embarque HackCable dans un IDE par blocs
+```
+
+En clair : **LibreCircuit** est le moteur ; **HackCable** est le plan de câblage et le pont vers les LEDs / boutons dessinés ; l’IDE appelle HackCable sans avoir à connaître les détails AVR.
+
+Dépôt voisin : [LibreCircuit](https://github.com/A-S-T-U-C-E/LibreCircuit) (`../LibreCircuit` en local).  
+Compile dans le navigateur : `https://compile.libreduc.cc`. Pour flasher une vraie carte hors navigateur, c’est plutôt le chemin desktop BlocklyDuino (`loadBoardHex`).
+
+```bash
+# après un clone, ou si LibreCircuit a bougé :
+npm run sync:librecircuit
+# autre emplacement :
+# $env:LIBRECIRCUIT_PATH="D:\chemin\LibreCircuit"; npm run sync:librecircuit
+```
+
+**Regarder une simu**  
+- Bouton **Oscillo** : clique une broche dans le panneau Broches pour y poser une sonde.  
+- `?worker=1` : la simu tourne aussi dans un fil parallèle (interface plus fluide).  
+- `?worker=exclusive` : le calcul CPU est entièrement dans le worker ; l’UI ne fait qu’afficher les états.
 
 ## Objectifs
 
@@ -72,12 +97,14 @@ Plus de détails : [docs/demo/README.md](docs/demo/README.md).
 
 ## Documentation
 
-- [Raccourcis clavier](docs/keyboard-shortcuts.md) — guide utilisateur (Alt+O, Alt+S, menu contextuel…)
-- [Guide de maintenance](docs/MAINTENANCE.md) — pour contribuer / s’y retrouver
-- [Architecture](docs/architecture.md) — aperçu des modules
-- [Algorithmes de tracé des fils](docs/wire-routers.md) — différences entre les routeurs draw2d
-- [API table des broches MCU](docs/mcu-pin-api.md) — broches connectées ou non (µcBlockly…)
-- [Référence API générée](docs/api-reference.md) — comment produire et consulter `docs/api/` (`npm run docs`)
+- [Changelog](CHANGELOG.md) — ce qui a changé (LibreCircuit, sondes, releases 1.x…)
+- [API simulation](docs/simulation-api.md) — comment un IDE lance Compiler / Exécuter
+- [Raccourcis clavier](docs/keyboard-shortcuts.md) — Alt+O, Alt+S, menu contextuel…
+- [Guide de maintenance](docs/MAINTENANCE.md) — où chercher dans le code
+- [Architecture](docs/architecture.md) — qui fait quoi entre HackCable et LibreCircuit
+- [Tracé des fils](docs/wire-routers.md) — les différents routeurs draw2d
+- [Broches MCU](docs/mcu-pin-api.md) — savoir ce qui est connecté (pour µcBlockly / eBlockly)
+- [Référence API](docs/api-reference.md) — générer `docs/api/` avec `npm run docs`
 
 ## Licence
 

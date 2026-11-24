@@ -55,6 +55,10 @@ Démo en ligne : [a-s-t-u-c-e.github.io/HackCable](https://a-s-t-u-c-e.github.io
 | --- | --- |
 | Monter l’app / API publique | `src/main.ts` → classe `HackCable` |
 | Canvas + zoom + sauvegarde | `src/editor/editor.ts`, `src/editor/canvas.ts` |
+| Faire tourner le MCU en logiciel | dépôt **LibreCircuit** (`npm run sync:librecircuit`) ; pont vers le plan : `src/emulator/simulation-bridge.ts` |
+| Oscillo, série de simu, worker | `web/sim-probe-panel.ts`, `sim-serial-panel.ts`, `sim.worker.ts`, `sim-worker-host.ts` |
+| API pour un IDE (run / stop…) | [simulation-api.md](simulation-api.md) |
+| Embarquer dans electroBlockly | `web/eb-host.ts` |
 | Raccourcis clavier (utilisateur) | [keyboard-shortcuts.md](keyboard-shortcuts.md) + `src/editor/canvas-context-menu.ts`, `web/demo-handlers.ts` |
 | Composant sur le plan | `src/editor/component-figure.ts` |
 | Broches MCU connectées ? | `src/editor/mcu-pin/` + [mcu-pin-api.md](mcu-pin-api.md) |

@@ -12,8 +12,8 @@
  * Usage : node scripts/apply-file-headers.mjs
  * Mettre à jour META (et UPSTREAM si héritage) quand un fichier source est ajouté.
  */
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
 /** Chemins présents dans ClementGre/HackCable (upstream/main) — garder le copyright d’origine. */
 const UPSTREAM = new Set([
@@ -22,10 +22,6 @@ const UPSTREAM = new Set([
   "src/editor/connections-policies.ts",
   "src/editor/coordinate-port-locator.ts",
   "src/editor/editor.ts",
-  "src/emulator/avr-runner.ts",
-  "src/emulator/compiler.ts",
-  "src/emulator/emulator-manager.ts",
-  "src/emulator/micro-task-scheduler.ts",
   "src/main.ts",
   "src/panels/catalog.ts",
   "src/panels/component.ts",
@@ -534,7 +530,7 @@ function makeHeader(relPath, meta) {
     for (const s of meta.see) out.push(` * @see ${s}`);
   }
   out.push(" */");
-  return out.join("\n") + "\n";
+  return `${out.join("\n")}\n`;
 }
 
 function stripExistingHeader(text) {

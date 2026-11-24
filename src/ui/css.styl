@@ -88,14 +88,14 @@ html[data-ui-theme="light"]
   flex-wrap nowrap
   overflow hidden
   align-items stretch
-  font-family var(--hc-ui-font, Rubik, sans-serif)
+  font-family var(--hc-ui-font, Arial, sans-serif)
   font-size var(--hc-ui-font-size, 13px)
   line-height var(--hc-ui-line-height, 1.35)
   text-align var(--hc-ui-text-align, start)
   color var(--hc-panel-fg, #f2f4f8)
 
   p, h1, h2, h3, h4, select
-    font-family var(--hc-ui-font, Rubik, sans-serif)
+    font-family var(--hc-ui-font, Arial, sans-serif)
     color var(--hc-card-fg, #c9c9c9)
 
   h3
@@ -178,7 +178,7 @@ html[data-ui-theme="light"]
           border-radius 4px
           background var(--hc-btn-bg, #424B5A)
           color var(--hc-panel-fg, #f2f4f8)
-          font-family var(--hc-ui-font, Rubik, sans-serif)
+          font-family var(--hc-ui-font, Arial, sans-serif)
           font-size 12px
           line-height 1.3
 
@@ -212,7 +212,7 @@ html[data-ui-theme="light"]
         border-radius 4px
         background var(--hc-btn-bg, #424B5A)
         color var(--hc-panel-fg, #f2f4f8)
-        font-family var(--hc-ui-font, Rubik, sans-serif)
+        font-family var(--hc-ui-font, Arial, sans-serif)
         font-size var(--hc-ui-font-size, 13px)
         font-weight 600
         line-height var(--hc-ui-line-height, 1.35)
@@ -254,7 +254,7 @@ html[data-ui-theme="light"]
           border-radius 4px
           background var(--hc-btn-bg, #424B5A)
           color var(--hc-panel-fg, #f2f4f8)
-          font-family var(--hc-ui-font, Rubik, sans-serif)
+          font-family var(--hc-ui-font, Arial, sans-serif)
           font-size var(--hc-ui-font-size, 13px)
           font-weight 600
           line-height var(--hc-ui-line-height, 1.35)
@@ -294,13 +294,13 @@ html[data-ui-theme="light"]
       .hackCable-catalog-search-empty
         margin 16px 8px
         color var(--hc-panel-muted, #c5ccd8)
-        font-family var(--hc-ui-font, Rubik, sans-serif)
+        font-family var(--hc-ui-font, Arial, sans-serif)
         font-size var(--hc-ui-font-size, 13px)
         text-align center
       box-sizing border-box
       scrollbar-width thin
       transition opacity .15s ease
-      font-family var(--hc-ui-font, Rubik, sans-serif)
+      font-family var(--hc-ui-font, Arial, sans-serif)
       font-size var(--hc-ui-font-size, 13px)
       line-height var(--hc-ui-line-height, 1.35)
 
@@ -311,7 +311,7 @@ html[data-ui-theme="light"]
         .hackCable-catalog-section-title
           margin 8px 0 6px 0
           padding 8px 10px
-          font-family var(--hc-ui-font, Rubik, sans-serif)
+          font-family var(--hc-ui-font, Arial, sans-serif)
           font-size var(--hc-ui-font-size, 13px)
           font-weight 600
           line-height var(--hc-ui-line-height, 1.35)
@@ -346,7 +346,7 @@ html[data-ui-theme="light"]
 
         h3
           margin 0 0 10px 0
-          font-family var(--hc-ui-font, Rubik, sans-serif)
+          font-family var(--hc-ui-font, Arial, sans-serif)
           font-size 0.95em
           line-height var(--hc-ui-line-height, 1.35)
           color var(--hc-card-fg, #c9c9c9)
@@ -384,7 +384,7 @@ html[data-ui-theme="light"]
             display flex
             align-items center
             justify-content center
-            font-family Rubik, sans-serif
+            font-family Arial, sans-serif
             font-size 1.4em
             color var(--hc-missing-fg, #7a8494)
 
@@ -492,7 +492,7 @@ html[data-ui-theme="light"]
         color var(--hc-btn-fg, #e8e8e8)
         cursor pointer
         padding 0
-        font-family var(--hc-ui-font, Rubik, sans-serif)
+        font-family var(--hc-ui-font, Arial, sans-serif)
         line-height 1
 
         &:hover
@@ -603,65 +603,168 @@ html[data-ui-theme="light"]
             *
               pointer-events none !important
 
-// Menu contextuel (clic droit) — rendu dans document.body
+// Faute pédagogique (LED grillée, servo bloqué, court-circuit MCU…)
+@keyframes hackCable-sim-fault-burn-flash
+  0%
+    filter brightness(1) saturate(1)
+    opacity 1
+  18%
+    filter brightness(2.4) saturate(1.6) drop-shadow(0 0 10px #ffb347)
+    opacity 1
+  45%
+    filter brightness(1.6) saturate(0.4) drop-shadow(0 0 6px #ff6a00)
+    opacity 1
+  100%
+    filter grayscale(0.85) brightness(0.42) contrast(1.15)
+    opacity 0.92
+
+@keyframes hackCable-sim-fault-mark
+  0%
+    opacity 0
+    transform translate(-50%, -60%) scale(0.4) rotate(-12deg)
+  55%
+    opacity 0
+  75%
+    opacity 1
+    transform translate(-50%, -55%) scale(1.15) rotate(-8deg)
+  100%
+    opacity 1
+    transform translate(-50%, -55%) scale(1) rotate(-8deg)
+
+@keyframes hackCable-sim-fault-pulse
+  0%, 100%
+    filter drop-shadow(0 0 0 transparent) brightness(1)
+  50%
+    filter drop-shadow(0 0 8px #ffb020) brightness(1.08)
+
+@keyframes hackCable-sim-fault-shake
+  0%, 100%
+    transform translateX(0)
+  25%
+    transform translateX(-1px)
+  75%
+    transform translateX(1px)
+
+.hackCable-canvas-overlay-container > .hackCable-sim-fault
+  position relative
+  outline 2px solid transparent
+  outline-offset 2px
+
+  &::after
+    position absolute
+    left 50%
+    top 36%
+    z-index 3
+    width 1.15em
+    height 1.15em
+    margin 0
+    padding 0
+    font-size 13px
+    font-weight 800
+    line-height 1.15em
+    text-align center
+    pointer-events none
+    animation hackCable-sim-fault-mark 0.55s ease-out forwards
+
+  &.hackCable-sim-fault--burned
+  &.hackCable-led-burned
+    animation hackCable-sim-fault-burn-flash 0.55s ease-out forwards
+    filter grayscale(0.85) brightness(0.42) contrast(1.15)
+
+    &::after
+      content "✕"
+      color #ff4d4d
+      text-shadow 0 0 4px #000, 0 1px 0 #400
+
+  &.hackCable-sim-fault--stalled
+    animation hackCable-sim-fault-shake 0.45s ease-in-out 3
+    outline-color rgba(255, 176, 32, 0.85)
+    filter drop-shadow(0 0 6px rgba(255, 176, 32, 0.55))
+
+    &::after
+      content "!"
+      color #ffb020
+      text-shadow 0 0 4px #000
+
+  &.hackCable-sim-fault--blown
+  &.hackCable-sim-fault--short
+  &.hackCable-sim-fault--overload
+    animation hackCable-sim-fault-pulse 1.1s ease-in-out infinite
+    outline-color rgba(255, 77, 77, 0.9)
+
+    &::after
+      content "⚡"
+      font-size 12px
+      color #ff6a6a
+      text-shadow 0 0 4px #000
+
+  &.hackCable-sim-fault--overload::after
+    content "⚠"
+
+// Menu contextuel (clic droit) — popover top-layer (fallback: fixed + hidden)
 .hackCable-ctx-menu
   position fixed
+  /* Override UA popover centering so left/top from the pointer stick. */
+  inset unset
+  margin 0
   z-index 200000
   min-width 160px
   padding 4px 0
-  margin 0
   background var(--hc-ctx-bg, #30343F)
   border 1px solid var(--hc-ctx-border, #1a1d24)
   border-radius 6px
   box-shadow var(--hc-ctx-shadow, 0 6px 20px rgba(0, 0, 0, 0.35))
-  font-family var(--hc-ui-font, Rubik, sans-serif)
+  font-family var(--hc-ui-font, Arial, sans-serif)
   font-size var(--hc-ui-font-size, 13px)
   line-height var(--hc-ui-line-height, 1.35)
   color var(--hc-ctx-fg, #e8e8e8)
 
-  .hackCable-ctx-menu-item
-    display flex
-    align-items center
-    justify-content space-between
-    gap 18px
-    width 100%
-    box-sizing border-box
-    text-align left
-    border none
-    border-left 3px solid transparent
-    background transparent
-    color var(--hc-ctx-fg, #e8e8e8)
-    font-size inherit
-    font-family inherit
-    line-height inherit
-    padding 8px 14px
-    cursor pointer
+.hackCable-ctx-menu:is(:popover-open, .\:popover-open)
+  display block
 
-    .hackCable-ctx-menu-label
-      flex 1 1 auto
-      min-width 0
+.hackCable-ctx-menu-item
+  display flex
+  align-items center
+  justify-content space-between
+  gap 18px
+  width 100%
+  box-sizing border-box
+  text-align left
+  border none
+  border-left 3px solid transparent
+  background transparent
+  color var(--hc-ctx-fg, #e8e8e8)
+  font-size inherit
+  font-family inherit
+  line-height inherit
+  padding 8px 14px
+  cursor pointer
 
-    .hackCable-ctx-menu-shortcut
-      flex 0 0 auto
-      color var(--hc-ctx-shortcut, #9aa3b2)
-      font-size 0.92em
-      letter-spacing 0.02em
+  .hackCable-ctx-menu-label
+    flex 1 1 auto
+    min-width 0
+
+  .hackCable-ctx-menu-shortcut
+    flex 0 0 auto
+    color var(--hc-ctx-shortcut, #9aa3b2)
+    font-size 0.92em
+    letter-spacing 0.02em
+
+  &:hover
+    background var(--hc-ctx-hover, #424B5A)
+
+  &:disabled
+    opacity 0.45
+    cursor not-allowed
 
     &:hover
-      background var(--hc-ctx-hover, #424B5A)
+      background transparent
 
-    &:disabled
-      opacity 0.45
-      cursor not-allowed
-
-      &:hover
-        background transparent
-
-    &:focus-visible
-      outline none
-      background var(--hc-ctx-hover, #424B5A)
-      border-left-color var(--hc-accent, #2c70ff)
-      box-shadow inset 0 0 0 2px var(--hc-accent-soft, rgba(44, 112, 255, 0.18))
+  &:focus-visible
+    outline none
+    background var(--hc-ctx-hover, #424B5A)
+    border-left-color var(--hc-accent, #2c70ff)
+    box-shadow inset 0 0 0 2px var(--hc-accent-soft, rgba(44, 112, 255, 0.18))
 
 // Éditeur inline draw2d (LabelInplaceEditor)
 #inplaceeditor
@@ -673,7 +776,7 @@ html[data-ui-theme="light"]
   border-radius 3px
   background #fff
   color #0d0d0d
-  font-family var(--hc-ui-font, Rubik, sans-serif)
+  font-family var(--hc-ui-font, Arial, sans-serif)
   font-size var(--hc-ui-font-size, 13px)
   line-height 1.3
   outline none

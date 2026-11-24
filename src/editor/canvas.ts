@@ -16,6 +16,7 @@ import { setupDraw2dContextMenu } from "./canvas-context-menu";
 import { addFigureWithUndo } from "./canvas-commands";
 import { patchDraw2dCommandStack } from "./draw2d-patches";
 import { hackCablePanningPolicy } from "./canvas-panning-policy";
+import { hackCableWheelZoomPolicy } from "./canvas-wheel-zoom-policy";
 import { setupViewportAltHorizontalScroll, getEditorViewport } from "./canvas-viewport";
 import { setupCanvasMinimap } from "./canvas-minimap";
 import { setupCanvasZoomToolbar } from "./canvas-toolbar";
@@ -59,8 +60,8 @@ export class Canvas extends draw2d.Canvas {
 
         // Edit policies
         this.installEditPolicy(new hackCablePanningPolicy())
-        // Zoom molette + Shift (draw2d) ; molette seule = scroll vertical ; Alt+molette = scroll horizontal
-        this.installEditPolicy(new draw2d.policy.canvas.WheelZoomPolicy())
+        // Molette = zoom (Blockly) ; Alt+molette = scroll horizontal
+        this.installEditPolicy(new hackCableWheelZoomPolicy())
         this.installEditPolicy(new draw2d.policy.canvas.SnapToGeometryEditPolicy())
         this.installEditPolicy(new draw2d.policy.canvas.SnapToInBetweenEditPolicy())
         this.installEditPolicy(new draw2d.policy.canvas.SnapToCenterEditPolicy())
@@ -331,7 +332,7 @@ export class Canvas extends draw2d.Canvas {
         });
     }
     private onSelectionChange(selected: any) {
-        if (this.selected != selected) {
+        if (this.selected !== selected) {
             if (this.selected instanceof ComponentFigure) this.selected.onUnselected()
             if (selected instanceof ComponentFigure) selected.onSelected();
             this.selected = selected;
@@ -358,7 +359,7 @@ export class Canvas extends draw2d.Canvas {
      */
     public dragover_handler(event: DragEvent) {
         event.preventDefault(); // This is crucial to allow dropping
-        event.dataTransfer!.dropEffect = "copy";
+        if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
     }
 
     /**
@@ -367,9 +368,10 @@ export class Canvas extends draw2d.Canvas {
      */
     public drop_handler(event: DragEvent) {
         event.preventDefault();
-        const item_data = event.dataTransfer!.getData("text");
-        const componentId = parseInt(item_data);
-        if (!isNaN(componentId)) {
+        const item_data = event.dataTransfer?.getData("text");
+        if (!item_data) return;
+        const componentId = parseInt(item_data, 10);
+        if (!Number.isNaN(componentId)) {
             const componentInfo = getComponentById(componentId);
             if (!componentInfo) return;
             const figure = new ComponentFigure(componentInfo);

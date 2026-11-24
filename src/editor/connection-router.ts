@@ -253,7 +253,8 @@ export function markConnectionUserRouted(conn: {
     _routingMetaData?: { routedByUserInteraction?: boolean; fromDir?: number; toDir?: number };
 }): void {
     ensureRoutingMetaData(conn);
-    conn._routingMetaData!.routedByUserInteraction = true;
+    const meta = conn._routingMetaData;
+    if (meta) meta.routedByUserInteraction = true;
 }
 
 /**

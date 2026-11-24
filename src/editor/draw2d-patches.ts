@@ -80,9 +80,9 @@ export function patchDraw2dCommandStack(): void {
 
     // Édition libre des sommets (VertexSelectionFeedbackPolicy) : conserver le tracé.
     const markLineAfterRedo = (Ctor: { prototype?: { redo?: (this: { line?: unknown }) => void } } | undefined) => {
-        if (!Ctor?.prototype?.redo) return;
+        const originalRedo = Ctor?.prototype?.redo;
+        if (!originalRedo || !Ctor?.prototype) return;
         const proto = Ctor.prototype;
-        const originalRedo = proto.redo!;
         proto.redo = function (this: { line?: unknown }) {
             originalRedo.call(this);
             if (this.line) markConnectionUserRouted(this.line);

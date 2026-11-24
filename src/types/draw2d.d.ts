@@ -1108,7 +1108,7 @@ declare namespace Draw2D {
             Widget: any;
         };
     };
-    const storage: {};
+    const storage: object;
     namespace command {
         // Too-deep object hierarchy from draw2d.Connection.DROP_FILTER.draw2d.command
         const Command: any;
@@ -1217,6 +1217,7 @@ declare namespace Draw2D {
         // Too-deep object hierarchy from draw2d.Connection.DROP_FILTER.draw2d.util
         const Color: any;
         // Too-deep object hierarchy from draw2d.Connection.DROP_FILTER.draw2d.util
+        // biome-ignore lint/suspicious/noShadowRestrictedNames: identifiant réel de draw2d.util.JSON
         const JSON: any;
         // Too-deep object hierarchy from draw2d.Connection.DROP_FILTER.draw2d.util
         const UUID: any;

@@ -37,6 +37,7 @@ import {
     setupUndoRedo,
 } from "./demo-handlers";
 import { parseUrlDemoOptions, writeUrlDemoOptions } from "./url-options";
+import { applyHackCableCompileUrl } from "./compile-url";
 
 /**
  * Monte la démo web HackCable (toolbar, panneaux, cycle de vie).
@@ -51,6 +52,9 @@ export async function mountWebDemoApp(): Promise<() => void> {
 
     mountingDiv.innerHTML = "";
     mountingDiv.classList.remove("hackCable-root");
+
+    // eBlockly :8084 (et serve:web :9000) proxy `/api/compile` → pas de CORS.
+    applyHackCableCompileUrl();
 
     const urlOptions = parseUrlDemoOptions();
     const storedLang = localStorage.getItem("hackCable-webExample-language");
@@ -132,7 +136,9 @@ export async function mountWebDemoApp(): Promise<() => void> {
         restoreFileInput.remove();
         document.getElementById("a11y-dialog")?.remove();
         document.getElementById("about-dialog")?.remove();
-        document.getElementById("mcu-code-dialog")?.remove();
+        document.querySelectorAll(".hackCable-mcu-code-dialog").forEach((el) => {
+            el.remove();
+        });
         document.getElementById("sim-pin-dialog")?.remove();
     };
 }

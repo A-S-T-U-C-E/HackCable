@@ -457,6 +457,9 @@ export class Catalog {
             }
             if (event.key === "Enter") {
                 event.preventDefault();
+                if (event.isComposing || event.keyCode === 229) {
+                    return;
+                }
                 this.openCategory(this.activeCategory || "");
             }
         });
