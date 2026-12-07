@@ -10,7 +10,7 @@
  * - Charger les JSON `common`
  * - Exposer `initHackCableI18n`
  */
-import i18next from "i18next";
+import { hcI18n } from "./instance";
 import frFr from "./fr_fr.json";
 import enUs from "./en_us.json";
 import esEs from "./es_es.json";
@@ -33,7 +33,7 @@ const LOCALE_ALIASES: Array<[string, () => Bundle]> = [
 /** Réinjecte les JSON (nécessaire au HMR : init ne se relance pas sinon). */
 function applyLocaleResourceBundles(): void {
     for (const [code, getBundle] of LOCALE_ALIASES) {
-        i18next.addResourceBundle(code, "common", getBundle(), true, true);
+        hcI18n.addResourceBundle(code, "common", getBundle(), true, true);
     }
 }
 
@@ -45,9 +45,9 @@ function applyLocaleResourceBundles(): void {
 export async function initHackCableI18n(language: string, debug: boolean): Promise<void> {
     const lng = normalizeHackCableLanguage(language) ?? "fr_fr";
 
-    if (i18next.isInitialized) {
+    if (hcI18n.isInitialized) {
         applyLocaleResourceBundles();
-        await i18next.changeLanguage(lng);
+        await hcI18n.changeLanguage(lng);
         applyDocumentLocale(lng);
         return;
     }
@@ -57,7 +57,7 @@ export async function initHackCableI18n(language: string, debug: boolean): Promi
         resources[code] = { common: getBundle() };
     }
 
-    await i18next.init({
+    await hcI18n.init({
         lng,
         supportedLngs: ["fr_fr", "en_us", "es_es", "ar_sa", "fr-FR", "en-US", "es-ES", "ar-SA"],
         fallbackLng: ["fr_fr", "en_us"],
@@ -79,6 +79,6 @@ declare const module: {
 // biome-ignore lint/complexity/useOptionalChain: typeof évite une ReferenceError si module n'existe pas
 if (typeof module !== "undefined" && module.hot) {
     module.hot.accept(["./fr_fr.json", "./en_us.json", "./es_es.json", "./ar_sa.json"], () => {
-        if (i18next.isInitialized) applyLocaleResourceBundles();
+        if (hcI18n.isInitialized) applyLocaleResourceBundles();
     });
 }

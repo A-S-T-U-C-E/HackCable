@@ -9,7 +9,7 @@
  * - Boutons zoom + / − / 100 % / ajuster à la fenêtre
  * - Branchement i18n et accessibilité
  */
-import i18next from "i18next";
+import { hcI18n } from "../ui/i18n/instance";
 import { tr } from "../ui/i18n/translate";
 import type { Canvas } from "./canvas";
 import {
@@ -39,7 +39,7 @@ function createButton(action: ZoomAction, label: string, glyph: string, onClick:
  * @returns Fonction de nettoyage retirant la barre d'outils.
  */
 export function setupCanvasZoomToolbar(canvas: Canvas): () => void {
-    const host = document.querySelector(".hackCable-editor");
+    const host = canvas.root.querySelector(".hackCable-editor");
     if (!(host instanceof HTMLElement)) {
         console.error("[HackCable] Unable to find element .hackCable-editor");
         return () => undefined;
@@ -75,10 +75,10 @@ export function setupCanvasZoomToolbar(canvas: Canvas): () => void {
         }
     };
 
-    i18next.on("languageChanged", rebuildLabels);
+    hcI18n.on("languageChanged", rebuildLabels);
 
     return () => {
-        i18next.off("languageChanged", rebuildLabels);
+        hcI18n.off("languageChanged", rebuildLabels);
         toolbar.remove();
     };
 }

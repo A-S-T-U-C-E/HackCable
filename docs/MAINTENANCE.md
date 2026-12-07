@@ -89,7 +89,8 @@ export const addReplaceParamToUrl = (url: string, param: string, value: string):
    - `@param nom - description` pour chaque argument (y compris optionnels).
    - `@returns description` si la fonction renvoie une valeur (sinon omettre, ou `@returns void` seulement si utile).
 3. **Ne pas committer** de secrets (`.env`, tokens).
-4. **Type-check** avant de pousser : `npm run type-check`.
+4. **Contrôles** avant de pousser : `npm run check` (types, lint, i18n, tests).
+   Toute nouvelle clé i18n s’ajoute dans les 4 locales ; pas de texte de repli `t(…) || "…"`.
 5. **Démo locale** : `npm run serve:web`.
 
 ## Module `mcu-pin` (exemple de modularité)

@@ -12,10 +12,22 @@
  * - Délégation de la table des broches MCU à `mcu-pin/McuPinTableStore`
  */
 import type { Port } from "draw2d-types";
-import { getComponentById } from "../panels/component";
+import {
+    componentRegistry,
+    partRefToString,
+    type CatalogComponentInfo,
+    type PartRef,
+} from "../components";
+import {
+    PROJECT_FORMAT_VERSION,
+    parseProject,
+    type EditorSaveData,
+    type EmbeddedPart,
+    type FigureData,
+    type WiringData,
+} from "../persistence/project-format";
 import { Canvas } from "./canvas";
 import { ComponentFigure } from "./component-figure";
-import type { FigureData, WiringData } from "./component-figure";
 import { addConnectionWireLabel } from "./connection-label";
 import { createWiringConnection, markConnectionUserRouted } from "./connection-router";
 import {
@@ -28,9 +40,31 @@ import {
 } from "./mcu-pin";
 import { buildVelxioVlx, buildWokwiDiagram } from "./sim-circuit-export";
 
-export type EditorSaveData = { figures: FigureData[]; connections: WiringData[] };
+export type { EditorSaveData } from "../persistence/project-format";
 
 export type EditorLoadMode = "replace" | "append";
+
+/** Figure du fichier dont la pièce est introuvable dans le catalogue courant. */
+export type MissingPart = {
+    figureId: string;
+    part?: PartRef;
+    componentId?: number;
+};
+
+export type ProjectLoadResult =
+    | {
+        ok: true;
+        /** Figures effectivement posées sur le plan. */
+        loadedFigures: number;
+        missingParts: MissingPart[];
+        /** Fils ignorés (extrémité absente ou broche inconnue). */
+        droppedConnections: number;
+        /** Pièces embarquées ajoutées au catalogue de l’onglet. */
+        restoredParts: number;
+        /** Version d’origine si le fichier a été migré. */
+        migratedFrom: number | null;
+    }
+    | { ok: false; error: string };
 
 export type {
     McuBoardPinTable,
@@ -46,6 +80,16 @@ interface Draw2dCommandStack {
     canUndo(): boolean;
     canRedo(): boolean;
     markSaveLocation?: () => void;
+}
+
+/** Délai max d’attente des pastilles chargées en asynchrone (SVG Fritzing distant). */
+const PENDING_WIRE_TIMEOUT_MS = 30_000;
+
+type PendingWire = { source: ComponentFigure; target: ComponentFigure; data: WiringData };
+
+/** Figure dont les pastilles ne sont pas encore posées (géométrie en cours de chargement). */
+function hasPendingPorts(figure: ComponentFigure): boolean {
+    return figure.getHybridPorts().length === 0;
 }
 
 /** Nouvel id de figure (évite les collisions en mode « Ajouter »). */
@@ -154,18 +198,21 @@ export class Editor {
     }
 
     /**
-     * Exporte le schéma (figures + fils) pour fichier `.hackcable`.
-     * @returns Données sérialisables du workspace.
+     * Exporte le schéma pour fichier `.hackcable` (format v2).
+     * @returns Figures, fils et définitions des pièces non partagées (Perso).
      */
     public getEditorSaveData(): EditorSaveData {
-        const data: EditorSaveData = { figures: [], connections: [] };
+        const data: EditorSaveData = { version: PROJECT_FORMAT_VERSION, figures: [], connections: [] };
+        const embedded = new Map<string, EmbeddedPart>();
 
         this._canvas.getFigures().data.forEach((figure: unknown) => {
-            if (figure instanceof ComponentFigure) {
-                data.figures.push(figure.getFigureData());
-                data.connections.push(...figure.getWiringData());
-            }
+            if (!(figure instanceof ComponentFigure)) return;
+            data.figures.push(figure.getFigureData());
+            data.connections.push(...figure.getWiringData());
+            const part = componentRegistry.embed(figure.getComponentInfo());
+            if (part) embedded.set(partRefToString(part.part), part);
         });
+        if (embedded.size > 0) data.embeddedParts = [...embedded.values()];
         return data;
     }
 
@@ -186,19 +233,36 @@ export class Editor {
     }
 
     /**
-     * Charge une sauvegarde.
-     * @param data - Figures et connexions à importer.
+     * Charge un projet (v1 migré à la volée, ou v2).
+     * Les pièces Perso embarquées sont d’abord réinstallées dans l’onglet.
+     * @param raw - JSON du fichier `.hackcable` (ou objet `EditorSaveData`).
      * @param mode - `replace` vide le plan ; `append` ajoute avec remap d'ids.
+     * @returns Bilan du chargement (pièces manquantes, fils ignorés…), ou l’erreur de format.
      */
-    public loadEditorSaveData(data: EditorSaveData, mode: EditorLoadMode = "replace"): void {
-        if (mode === "replace") {
-            this._canvas.clear();
-            this.importSaveData(data, null);
-        } else {
-            this.importSaveData(data, this.buildAppendIdMap(data));
-        }
+    public loadEditorSaveData(raw: unknown, mode: EditorLoadMode = "replace"): ProjectLoadResult {
+        const parsed = parseProject(raw, (id) => {
+            const info = componentRegistry.getById(id);
+            return info ? componentRegistry.refOf(info) : undefined;
+        });
+        if (!parsed.ok) return parsed;
+
+        const { data } = parsed;
+        const restoredParts = componentRegistry.restoreEmbedded(data.embeddedParts ?? []);
+
+        if (mode === "replace") this._canvas.clear();
+        const idMap = mode === "replace" ? null : this.buildAppendIdMap(data);
+        const report = this.importSaveData(data, idMap);
+
         this.getCommandStack().markSaveLocation?.();
         this.mcuPins.invalidate();
+        return { ok: true, ...report, restoredParts, migratedFrom: parsed.migratedFrom };
+    }
+
+    private resolveFigurePart(figureData: FigureData): CatalogComponentInfo | undefined {
+        if (figureData.part) return componentRegistry.resolve(figureData.part);
+        return figureData.componentId === undefined
+            ? undefined
+            : componentRegistry.getById(figureData.componentId);
     }
 
     /**
@@ -228,12 +292,26 @@ export class Editor {
      * Importe figures puis connexions.
      * @param idMap - `null` = garder les ids du fichier ; sinon remap
      */
-    private importSaveData(data: EditorSaveData, idMap: Map<string, string> | null): void {
+    private importSaveData(
+        data: EditorSaveData,
+        idMap: Map<string, string> | null,
+    ): { loadedFigures: number; missingParts: MissingPart[]; droppedConnections: number } {
         const resolveId = (id: string) => idMap?.get(id) ?? id;
+        const missingParts: MissingPart[] = [];
+        let loadedFigures = 0;
+        let droppedConnections = 0;
 
         for (const figureData of data.figures) {
-            const componentInfo = getComponentById(figureData.componentId);
-            if (!componentInfo) continue;
+            const componentInfo = this.resolveFigurePart(figureData);
+            if (!componentInfo) {
+                missingParts.push({
+                    figureId: figureData.figureId,
+                    ...(figureData.part ? { part: figureData.part } : {}),
+                    ...(figureData.componentId !== undefined ? { componentId: figureData.componentId } : {}),
+                });
+                continue;
+            }
+            loadedFigures += 1;
             const figure = new ComponentFigure(componentInfo);
             figure.setId(resolveId(figureData.figureId));
             this._canvas.add(figure.setX(figureData.x).setY(figureData.y));
@@ -245,29 +323,65 @@ export class Editor {
             }
         }
 
+        const pending: PendingWire[] = [];
         for (const connectionData of data.connections) {
-            const sourceFigure: ComponentFigure = this._canvas.getFigure(
-                resolveId(connectionData.fromFigure),
-            );
-            const targetFigure: ComponentFigure = this._canvas.getFigure(
-                resolveId(connectionData.targetFigure),
-            );
-            if (!sourceFigure || !targetFigure) continue;
-
-            const sourcePort: Port = sourceFigure.getPortByName(connectionData.fromPortName);
-            const targetPort: Port = targetFigure.getPortByName(connectionData.targetPortName);
-            if (!sourcePort || !targetPort) continue;
-
-            const con = createWiringConnection();
-            con.setSource(sourcePort);
-            con.setTarget(targetPort);
-            con.setVertices(connectionData.svgPath);
-            markConnectionUserRouted(con);
-            this._canvas.add(con);
-            if (connectionData.label) {
-                addConnectionWireLabel(con, connectionData.label, { startEdit: false });
+            const source: ComponentFigure | undefined = this._canvas.getFigure(resolveId(connectionData.fromFigure));
+            const target: ComponentFigure | undefined = this._canvas.getFigure(resolveId(connectionData.targetFigure));
+            if (!source || !target) {
+                droppedConnections += 1;
+                continue;
+            }
+            if (this.connectWire(source, target, connectionData)) continue;
+            if (hasPendingPorts(source) || hasPendingPorts(target)) {
+                pending.push({ source, target, data: connectionData });
+            } else {
+                droppedConnections += 1;
             }
         }
+        if (pending.length > 0) this.connectWhenPortsReady(pending);
+        return { loadedFigures, missingParts, droppedConnections };
+    }
+
+    /**
+     * Pose un fil entre deux figures si les deux pastilles existent.
+     * @returns `false` si une pastille est introuvable.
+     */
+    private connectWire(source: ComponentFigure, target: ComponentFigure, data: WiringData): boolean {
+        const sourcePort: Port | undefined = source.getPortByName(data.fromPortName);
+        const targetPort: Port | undefined = target.getPortByName(data.targetPortName);
+        if (!sourcePort || !targetPort) return false;
+
+        const con = createWiringConnection();
+        con.setSource(sourcePort);
+        con.setTarget(targetPort);
+        con.setVertices(data.svgPath);
+        markConnectionUserRouted(con);
+        this._canvas.add(con);
+        if (data.label) {
+            addConnectionWireLabel(con, data.label, { startEdit: false });
+        }
+        return true;
+    }
+
+    /**
+     * Fils vers des pièces dont la géométrie arrive en asynchrone (SVG Fritzing) :
+     * posés à l’événement `figure:ports`, abandonnés après {@link PENDING_WIRE_TIMEOUT_MS}.
+     */
+    private connectWhenPortsReady(pending: PendingWire[]): void {
+        let remaining = pending;
+        const stop = () => {
+            this._canvas.off(onPortsReady);
+            window.clearTimeout(timer);
+            if (remaining.length > 0) {
+                console.warn(`[HackCable] ${remaining.length} fil(s) non restauré(s) : pastilles introuvables.`);
+            }
+        };
+        const onPortsReady = () => {
+            remaining = remaining.filter((wire) => !this.connectWire(wire.source, wire.target, wire.data));
+            if (remaining.length === 0) stop();
+        };
+        const timer = window.setTimeout(stop, PENDING_WIRE_TIMEOUT_MS);
+        this._canvas.on("figure:ports", onPortsReady);
     }
 
     /** Instance canvas draw2d sous-jacente. */

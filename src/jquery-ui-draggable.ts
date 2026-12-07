@@ -9,7 +9,7 @@
  * - Charger jQuery + widgets droppable/draggable (Canvas.init draw2d)
  * - Le DnD catalogue reste en HTML5 natif ; le menu contextuel est custom
  */
-import $ from "jquery";
+import jq from "jquery";
 import "jquery-ui/ui/version";
 import "jquery-ui/ui/widget";
 import "jquery-ui/ui/data";
@@ -21,7 +21,7 @@ import "jquery-ui/themes/base/core.css";
 import "jquery-ui/themes/base/draggable.css";
 
 // Compat jQuery 3+ : draw2d embarque un vieux jquery-contextMenu qui appelle andSelf.
-const jqFn = $.fn as typeof $.fn & { andSelf?: typeof $.fn.addBack };
+const jqFn = jq.fn as typeof jq.fn & { andSelf?: typeof jq.fn.addBack };
 if (typeof jqFn.andSelf !== "function" && typeof jqFn.addBack === "function") {
     jqFn.andSelf = jqFn.addBack;
 }

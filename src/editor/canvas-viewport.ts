@@ -22,8 +22,8 @@ const VIEWPORT_SELECTOR = ".hackCable-editor-viewport";
  * Retourne l'élément viewport scrollable de l'éditeur.
  * @returns Élément `.hackCable-editor-viewport` ou `null` s'il est absent.
  */
-export function getEditorViewport(): HTMLElement | null {
-    const viewport = document.querySelector(VIEWPORT_SELECTOR);
+export function getEditorViewport(root: ParentNode = document): HTMLElement | null {
+    const viewport = root.querySelector(VIEWPORT_SELECTOR);
     return viewport instanceof HTMLElement ? viewport : null;
 }
 
@@ -31,8 +31,8 @@ export function getEditorViewport(): HTMLElement | null {
  * Mesure la zone visible du viewport en pixels CSS.
  * @returns Largeur et hauteur client ; valeurs par défaut si le viewport est absent.
  */
-export function getViewportClientSize(): { width: number; height: number } {
-    const viewport = getEditorViewport();
+export function getViewportClientSize(root: ParentNode = document): { width: number; height: number } {
+    const viewport = getEditorViewport(root);
     if (viewport) {
         return { width: viewport.clientWidth, height: viewport.clientHeight };
     }
@@ -57,11 +57,11 @@ export interface ViewportState {
  * @returns Scroll, zoom et rectangle de vue en coordonnées logiques.
  */
 export function getViewportState(canvas: Canvas): ViewportState {
-    const viewport = getEditorViewport();
+    const viewport = getEditorViewport(canvas.root);
     const zoom = canvas.getZoom();
     const scrollLeft = viewport?.scrollLeft ?? canvas.getScrollLeft();
     const scrollTop = viewport?.scrollTop ?? canvas.getScrollTop();
-    const { width: clientWidth, height: clientHeight } = getViewportClientSize();
+    const { width: clientWidth, height: clientHeight } = getViewportClientSize(canvas.root);
 
     return {
         scrollLeft,
@@ -101,7 +101,7 @@ export function getCanvasLogicalBounds(canvas: Canvas): ContentBounds {
  * @param scrollTop - Défilement vertical en pixels CSS.
  */
 export function setViewportScroll(canvas: Canvas, scrollLeft: number, scrollTop: number): void {
-    const viewport = getEditorViewport();
+    const viewport = getEditorViewport(canvas.root);
     if (!viewport) {
         canvas.setScrollLeft(Math.max(0, scrollLeft));
         canvas.setScrollTop(Math.max(0, scrollTop));
@@ -122,7 +122,7 @@ export function setViewportScroll(canvas: Canvas, scrollLeft: number, scrollTop:
  */
 export function scrollViewportToCanvasCenter(canvas: Canvas, centerX: number, centerY: number): void {
     const zoom = canvas.getZoom();
-    const { width: viewW, height: viewH } = getViewportClientSize();
+    const { width: viewW, height: viewH } = getViewportClientSize(canvas.root);
     setViewportScroll(
         canvas,
         centerX / zoom - viewW / 2,
@@ -146,8 +146,8 @@ export function isAltWheelModifier(): boolean {
  * Capture en phase capture pour que le zoom molette puisse ignorer Alt.
  * @returns Fonction de nettoyage retirant l'écouteur wheel.
  */
-export function setupViewportAltHorizontalScroll(): () => void {
-    const viewport = getEditorViewport();
+export function setupViewportAltHorizontalScroll(root: ParentNode = document): () => void {
+    const viewport = getEditorViewport(root);
     if (!viewport) return () => undefined;
 
     const onWheel = (event: WheelEvent) => {

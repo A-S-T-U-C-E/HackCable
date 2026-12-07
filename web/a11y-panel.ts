@@ -9,7 +9,7 @@
  * - UI labels / police / interligne / focus / accent / routeur
  * - Persister via `a11y-settings`
  */
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
 import {
     A11Y_FONTS,
     type A11ySettings,
@@ -28,7 +28,7 @@ type OnChange = (settings: A11ySettings) => void;
  * @returns Chaîne traduite.
  */
 function t(key: string): string {
-    return i18next.t(key, { ns: "common" });
+    return hcI18n.t(key, { ns: "common" });
 }
 
 /**

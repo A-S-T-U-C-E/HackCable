@@ -1,0 +1,17 @@
+{
+  "type": "custom-led-atelier",
+  "label": "LED atelier 5 mm",
+  "kind": "led",
+  "description": "LED rouge pédagogique",
+  "category": "Output",
+  "tags": ["led", "atelier"],
+  "svg": "<svg width=\"40\" height=\"56\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"20\" cy=\"18\" r=\"12\" fill=\"#e53935\"/><rect x=\"18\" y=\"30\" width=\"4\" height=\"18\" fill=\"#888\"/></svg>",
+  "pins": [
+    { "name": "A", "x": 12, "y": 50 },
+    { "name": "C", "x": 28, "y": 50 }
+  ],
+  "attrs": {
+    "color": "#e53935",
+    "activeLow": "false"
+  }
+}

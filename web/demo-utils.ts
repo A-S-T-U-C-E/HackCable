@@ -9,8 +9,7 @@
  * - Téléchargement / lecture de fichiers schéma
  * - Rafraîchir libellés i18n de la toolbar
  */
-import i18next from "i18next";
-import type { EditorSaveData } from "../src/editor/editor";
+import { hcI18n } from "../src/ui/i18n/instance";
 import type { FritzingSyncProgress } from "../src/main";
 import {
     applyDocumentLocale,
@@ -18,66 +17,7 @@ import {
     type HackCableLanguage,
 } from "../src/ui/i18n/languages";
 
-/**
- * Vérifie si une valeur inconnue a la forme d’un fichier de sauvegarde éditeur.
- * @param x - Valeur JSON parsée à valider.
- * @returns Vrai si l’objet contient `figures` et `connections`.
- */
-export function isEditorSaveData(x: unknown): x is EditorSaveData {
-    if (x === null || typeof x !== "object") return false;
-    const o = x as Record<string, unknown>;
-    return Array.isArray(o.figures) && Array.isArray(o.connections);
-}
-
-/**
- * Télécharge un objet JSON formaté sous forme de fichier.
- * @param filename - Nom du fichier de destination.
- * @param data - Données sérialisables en JSON.
- */
-export function downloadJsonFile(filename: string, data: unknown): void {
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-        type: "application/json;charset=utf-8",
-    });
-    downloadBlob(filename, blob);
-}
-
-/**
- * Déclenche le téléchargement d’une data URL.
- * @param filename - Nom de fichier de destination.
- * @param dataUrl - URL de données (ex. PNG en base64).
- */
-export function downloadDataUrl(filename: string, dataUrl: string): void {
-    triggerDownload(filename, dataUrl);
-}
-
-/**
- * Déclenche le téléchargement d’un blob via un lien temporaire.
- * @param filename - Nom de fichier de destination.
- * @param blob - Contenu binaire à télécharger.
- */
-export function downloadBlob(filename: string, blob: Blob): void {
-    const url = URL.createObjectURL(blob);
-    try {
-        triggerDownload(filename, url);
-    } finally {
-        URL.revokeObjectURL(url);
-    }
-}
-
-/**
- * Crée un lien temporaire et déclenche le téléchargement.
- * @param filename - Nom de fichier proposé au navigateur.
- * @param href - URL (blob: ou data:).
- */
-function triggerDownload(filename: string, href: string): void {
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = filename;
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-}
+export { downloadBlob, downloadDataUrl, downloadJsonFile } from "../src/utils/download";
 
 /**
  * Génère un nom de fichier de sauvegarde avec extension `.hackcable`.
@@ -103,16 +43,16 @@ export function buildHackCableExportFilename(ext: "png" | "svg" | "diagram.json"
 }
 
 /**
- * Retourne le code langue UI normalisé depuis i18next.
+ * Retourne le code langue UI normalisé depuis hcI18n.
  * @returns Code langue HackCable (`fr_fr` par défaut).
  */
 export function resolveUiLanguage(): HackCableLanguage {
-    return normalizeHackCableLanguage(i18next.language) ?? "fr_fr";
+    return normalizeHackCableLanguage(hcI18n.language) ?? "fr_fr";
 }
 
 /** Rafraîchit les libellés i18n de la toolbar et du document. */
 export function applyWebDemoUiI18n(): void {
-    const t = (k: string) => i18next.t(k, { ns: "common" });
+    const t = (k: string) => hcI18n.t(k, { ns: "common" });
 
     const setBtn = (id: string, key: string) => {
         const el = document.getElementById(id);
@@ -126,6 +66,7 @@ export function applyWebDemoUiI18n(): void {
     };
 
     setBtn("update-catalog", "web.updateCatalog");
+    setBtn("create-user-part", "web.userPartCreate");
     setBtn("save", "web.save");
     setBtn("restore", "web.restore");
     setBtn("export-image", "web.exportImage");
@@ -202,7 +143,7 @@ export function applyWebDemoUiI18n(): void {
  * @returns Chaîne traduite pour la phase en cours.
  */
 export function formatSyncProgress(progress: FritzingSyncProgress): string {
-    const t = (k: string, vars?: Record<string, unknown>) => i18next.t(k, { ns: "common", ...vars });
+    const t = (k: string, vars?: Record<string, unknown>) => hcI18n.t(k, { ns: "common", ...vars });
     if (progress.phase === "index") {
         return t("web.updateIndexing");
     }

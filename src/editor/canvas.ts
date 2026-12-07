@@ -23,7 +23,7 @@ import { setupCanvasZoomToolbar } from "./canvas-toolbar";
 import { DEFAULT_ZOOM } from "./canvas-zoom";
 import { connectionsPolicy } from "./connections-policies";
 import { ComponentFigure, syncFigurePortHitTargets } from "./component-figure";
-import { getComponentById } from "../panels/component";
+import { componentRegistry } from "../components";
 import { css } from "../utils/dom";
 import { CANVAS_WORLD_HEIGHT, CANVAS_WORLD_WIDTH, snapPointToCanvasGrid } from "./canvas-scale";
 import {
@@ -35,13 +35,15 @@ import {
 
 export class Canvas extends draw2d.Canvas {
 
-    private selected: any = null;
+    private selected: unknown = null;
     private disposeZoomToolbar: (() => void) | null = null;
     private disposeMinimap: (() => void) | null = null;
     private disposeViewportWheel: (() => void) | null = null;
     private disposeLayoutSync: (() => void) | null = null;
     /** Mode simu : overlays Wokwi interactifs, figures non déplaçables. */
     private simulationInteraction = false;
+    /** Racine de l’instance HackCable (`.hackCable-root`) : portée des recherches DOM. */
+    readonly root: ParentNode;
 
     /**
      * Initialise le canvas draw2d avec overlay HTML, politiques et UI flottante.
@@ -50,13 +52,14 @@ export class Canvas extends draw2d.Canvas {
     constructor(divId: string) {
         patchDraw2dCommandStack();
         super(divId);
+        this.root = document.getElementById(divId)?.closest(".hackCable-root") ?? document;
 
         // Overlay HTML sous le SVG draw2d : visuel seulement (pointer-events: none).
         // Les broches et connexions draw2d restent au-dessus et cliquables (voir css.styl).
-        this.overlayContainer = document.querySelector('.hackCable-canvas-overlay-container');
+        this.overlayContainer = this.root.querySelector('.hackCable-canvas-overlay-container');
         this.html.prepend(this.overlayContainer);
 
-        this.setScrollArea(document.querySelector('.hackCable-editor-viewport'))
+        this.setScrollArea(this.root.querySelector('.hackCable-editor-viewport'))
 
         // Edit policies
         this.installEditPolicy(new hackCablePanningPolicy())
@@ -68,7 +71,7 @@ export class Canvas extends draw2d.Canvas {
         this.installEditPolicy(connectionsPolicy);
 
         // Listeners
-        this.on("select", (_emitter: any, event: any) => this.onSelectionChange(event.figure));
+        this.on("select", (_emitter: unknown, event: { figure?: unknown } | null) => this.onSelectionChange(event?.figure ?? null));
         this.on("zoom", () => this.onZoomChange());
 
         this.setZoom(DEFAULT_ZOOM)
@@ -82,13 +85,13 @@ export class Canvas extends draw2d.Canvas {
         setupDraw2dContextMenu(this);
         this.disposeZoomToolbar = setupCanvasZoomToolbar(this);
         this.disposeMinimap = setupCanvasMinimap(this);
-        this.disposeViewportWheel = setupViewportAltHorizontalScroll();
+        this.disposeViewportWheel = setupViewportAltHorizontalScroll(this.root);
         this.disposeLayoutSync = this.setupViewportLayoutSync();
 
     }
 
     private setupViewportLayoutSync(): () => void {
-        const viewport = getEditorViewport();
+        const viewport = getEditorViewport(this.root);
         if (!viewport) return () => undefined;
 
         const refresh = () => {
@@ -164,7 +167,7 @@ export class Canvas extends draw2d.Canvas {
      * @returns Point logique draw2d.
      */
     public fromDocumentToCanvasCoordinate(x: number, y: number) {
-        const viewport = getEditorViewport();
+        const viewport = getEditorViewport(this.root);
         if (!viewport) {
             return super.fromDocumentToCanvasCoordinate(x, y);
         }
@@ -183,7 +186,7 @@ export class Canvas extends draw2d.Canvas {
      * @returns Point en pixels écran.
      */
     public fromCanvasToDocumentCoordinate(x: number, y: number) {
-        const viewport = getEditorViewport();
+        const viewport = getEditorViewport(this.root);
         if (!viewport) {
             return super.fromCanvasToDocumentCoordinate(x, y);
         }
@@ -204,7 +207,7 @@ export class Canvas extends draw2d.Canvas {
      * et overlays désynchronisés (pastilles/fils à une échelle, composants HTML à une autre).
      */
     private ensureWorldCoversViewport(): void {
-        const viewport = getEditorViewport();
+        const viewport = getEditorViewport(this.root);
         if (!viewport) return;
 
         const zoom = Math.max(0.01, this.getZoom());
@@ -331,7 +334,7 @@ export class Canvas extends draw2d.Canvas {
             policy.moved?.(this, primary);
         });
     }
-    private onSelectionChange(selected: any) {
+    private onSelectionChange(selected: unknown) {
         if (this.selected !== selected) {
             if (this.selected instanceof ComponentFigure) this.selected.onUnselected()
             if (selected instanceof ComponentFigure) selected.onSelected();
@@ -372,11 +375,11 @@ export class Canvas extends draw2d.Canvas {
         if (!item_data) return;
         const componentId = parseInt(item_data, 10);
         if (!Number.isNaN(componentId)) {
-            const componentInfo = getComponentById(componentId);
+            const componentInfo = componentRegistry.getById(componentId);
             if (!componentInfo) return;
             const figure = new ComponentFigure(componentInfo);
-            const viewport = document.querySelector('.hackCable-editor-viewport');
-            if (!(viewport instanceof HTMLElement)) return;
+            const viewport = getEditorViewport(this.root);
+            if (!viewport) return;
             const rect = viewport.getBoundingClientRect();
             const rawX = (event.clientX - rect.left + viewport.scrollLeft) * this.getZoom();
             const rawY = (event.clientY - rect.top + viewport.scrollTop) * this.getZoom();

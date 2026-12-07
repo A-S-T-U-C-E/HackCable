@@ -2959,40 +2959,24 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Catalogue de composants Wokwi et Fritzing (types, registre, éléments UI).
- *
- * Responsabilités :
- * - Registre Wokwi (ids, classes Lit, i18n)
- * - Fusion + dédoublonnage avec le cache Fritzing
- * - `ComponentElement` : vignette catalogue dimensionnée
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2021, Clément Grennerat
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Figure draw2d pour un composant catalogue (overlay Wokwi ou SVG Fritzing).
- *
- * Responsabilités :
- * - Créer ports hybrides et hit-targets
- * - Synchroniser overlay HTML (taille mm→px Wokwi, SVG Fritzing)
- * - Hit-test avec rotation ; export sérialisable
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2021, Clément Grennerat
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Locateurs de ports draw2d et échelle d’affichage des composants Fritzing.
  *
  * Responsabilités :
  * - `CoordinatePortLocator` (Wokwi, px absolus)
  * - `PercentPortLocator` (Fritzing, % largeur/hauteur)
  * - Conversion pouces physiques → pixels canvas
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2021, Clément Grennerat
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Modèle des entrées catalogue (Wokwi, Fritzing, pièces utilisateur).
+ *
+ * Union discriminée par `source` : chaque source a son adaptateur
+ * (`components/sources/*`) ; le reste du code ne branche pas sur la source.
  */
 
 /**
@@ -3018,7 +3002,7 @@
  * @file Point d’entrée bibliothèque HackCable : montage UI, catalogue et éditeur.
  *
  * Responsabilités :
- * - Classe `HackCable` (API publique pour intégrateurs)
+ * - Classe `HackCable` : façade et sous-API (`simulation`, `pins`, `project`, `userParts`, `events`)
  * - Injection du template UI, i18n, sync Fritzing
  * - Redimensionnement de la barre latérale catalogue
  *
@@ -3045,11 +3029,9 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Utilitaires DOM (styles inline, conversion d’unités SVG).
+ * @file Table des composants Wokwi intégrés (ids, clés stables, classes Lit, i18n).
  *
- * Responsabilités :
- * - `css()` pour styles numériques en px
- * - `unitToPx` / `measureWokwiSvgSize` (mm Wokwi → px canvas)
+ * Ne jamais réattribuer un `id` : les sauvegardes v1 référencent ces nombres.
  */
 
 /**
@@ -3058,12 +3040,11 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Éditeur de schéma : sérialisation, zoom, undo/redo, API MCU.
+ * @file Utilitaires DOM (styles inline, conversion d’unités SVG).
  *
  * Responsabilités :
- * - Canvas draw2d (`Canvas`)
- * - Sauvegarde / chargement JSON (`EditorSaveData`)
- * - Délégation de la table des broches MCU à `mcu-pin/McuPinTableStore`
+ * - `css()` pour styles numériques en px
+ * - `unitToPx` / `measureWokwiSvgSize` (mm Wokwi → px canvas)
  */
 
 /**
@@ -3097,11 +3078,55 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Accès uniforme aux broches / bus d’une carte simulée (AVR ou RP2040).
+ *
+ * Les périphériques du bridge ne touchent jamais un runner directement :
+ * ils passent par {@link McuDrive}, qui résout le runner à chaque appel
+ * (les runners sont recréés à chaque `run()`).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Adaptateur de la source Fritzing (SVG breadboard + métadonnées FZP en cache).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Adaptateur des pièces utilisateur (créateur, stockage de l’onglet).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Adaptation pièce utilisateur → entrée catalogue HackCable.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Barre d’outils de zoom flottante sur le canvas.
  *
  * Responsabilités :
  * - Boutons zoom + / − / 100 % / ajuster à la fenêtre
  * - Branchement i18n et accessibilité
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Bouton de dialogue (styles `hackCable-load-merge-btn`).
  */
 
 /**
@@ -3125,6 +3150,22 @@
  * Responsabilités :
  * - Handlers boutons toolbar
  * - Sync URL ↔ état (langue, minimap, labels, etc.)
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Capteurs à protocole temporisé : HC-SR04, DHT22, HX711, récepteur IR.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Choix de la variante AVR (328P / 2560) d’une carte du catalogue.
  */
 
 /**
@@ -3168,6 +3209,14 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Contrat d’un périphérique simulé (liaison pièce ↔ carte) et services partagés.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Conversion du schéma HackCable vers Wokwi `diagram.json` et Velxio `.vlx`.
  *
  * Responsabilités :
@@ -3193,11 +3242,33 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Dialogue de fusion à l’ouverture d’un fichier (remplacer / ajouter / annuler).
+ * @file Correspondances pastille de pièce → rôle (segment, bobine, ligne clavier…).
  *
- * Responsabilités :
- * - Demander le mode `EditorLoadMode`
- * - Accessibilité dialog / focus
+ * Fonctions pures : les clés reçues sont déjà en majuscules.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Custom element générique pour une pièce utilisateur (SVG + pinInfo).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Dialogue de fusion à l’ouverture d’un fichier (remplacer / ajouter / annuler).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Dialogue modal accessible : fond, titre, Échap, clic extérieur, focus piégé et restauré.
  */
 
 /**
@@ -3217,6 +3288,22 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Défauts pédagogiques détectés sur le câblage (courts-circuits, fusibles, budget rail).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Entrées : boutons, interrupteurs, DIP, capteurs cliquables, potentiomètres, capteurs AO.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Factory des routeurs de fils + application sur le canvas.
  *
  * Responsabilités :
@@ -3224,6 +3311,14 @@
  * - Réappliquer le routeur à toutes les connexions existantes
  *
  * @see docs/wire-routers.md
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Famille de MCU (AVR / RP2040) et variante de brochage d’une carte du catalogue.
  */
 
 /**
@@ -3283,7 +3378,23 @@
  * @file Helper i18n : traduction courte depuis le namespace `common`.
  *
  * Responsabilités :
- * - Wrapper `i18next.t` → `tr(key)`
+ * - Wrapper `hcI18n.t` → `tr(key)`
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Helpers catalogue pour pièces utilisateur (ids, entrées).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Helpers partagés de rendu : attente du SVG Lit, vignettes catalogue.
  */
 
 /**
@@ -3317,11 +3428,7 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Liste les broches d’un composant catalogue (Fritzing / Wokwi / ports live).
- *
- * Responsabilités :
- * - Priorité : métadonnées Fritzing → pinInfo Wokwi → ports de la figure
- * - Instancier brièvement un élément Wokwi pour lire `pinInfo`
+ * @file Liste les broches d’un composant catalogue (métadonnées source, sinon ports live).
  */
 
 /**
@@ -3363,12 +3470,7 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Modale déplaçable d’état GPIO/ADC (esprit ElectroBlocks).
- *
- * Responsabilités :
- * - Afficher D0–D13 / A0–A5 par carte MCU active
- * - Fenêtre flottante non bloquante, déplaçable par la barre de titre
- * - Rafraîchir sur GPIO, step, et intervalle pendant le run
+ * @file Métadonnées des 7 profils MVP du créateur de pièces.
  */
 
 /**
@@ -3376,11 +3478,19 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Moniteur série (USART0) branché sur LibreCircuit.
+ * @file Netlist LibreCircuit du plan (résistances série, rails, pairs de contacts).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
  *
- * Responsabilités :
- * - Afficher la sortie `Serial.print` / TX MCU
- * - Envoyer une ligne vers le MCU (`writeSerial`)
+ * @file Normalise un SVG pièce utilisateur pour aligner pastilles et rendu canvas.
+ *
+ * Les broches sont stockées en coordonnées viewBox. Le canvas place les ports
+ * en pixels figure via `CoordinatePortLocator` : width/height du SVG doivent
+ * donc être les dimensions viewBox en px (sans mm), sinon décalage vertical.
  */
 
 /**
@@ -3469,6 +3579,14 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Parcours de la table MCU → liaisons (une par pièce et par rôle).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Parsing des fichiers FZP Fritzing et extraction des connecteurs / broches.
  *
  * Responsabilités :
@@ -3493,16 +3611,39 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Pont GPIO/ADC avr8js ↔ overlays Wokwi (LED, boutons, buzzer, RGB…).
+ * @file Persistance sessionStorage des pièces utilisateur (scopée à l’onglet).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
  *
- * Responsabilités :
- * - Netlist MCU → bindings par type de composant
- * - Sorties : LED, LED13, RGB, buzzer, 7-seg, barre LED, servo (PWM), NeoPixel / ring / matrix
- * - I²C : LCD1602 / LCD2004 / SSD1306 (adresse configurable) → bus TWI LibreCircuit
- * - HC-SR04 / DHT22 : timing clock-events ; PIR clic
- * - Stepper / keypad / ILI9341 SPI
- * - Entrées : boutons, switch, DIP, joystick, pot, KY040 (SW), capteurs (curseur / molette)
- * - Tilt / HeartBeat / relais / MPU6050 / HX711 / LCD parallèle
+ * @file Périphériques I²C : LCD (PCF8574), SSD1306, PCA9685, DS1307, MPU6050.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Périphériques SPI : écran ILI9341, carte microSD.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Périphériques pilotés par plusieurs GPIO : LCD parallèle, pas-à-pas, clavier, relais.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Registre du catalogue : agrège les sources, index par id runtime et par `PartRef`.
  */
 
 /**
@@ -3539,11 +3680,39 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Référence stable d’une pièce catalogue (sauvegardes, échanges).
+ *
+ * Les ids numériques du catalogue sont des handles runtime : les ids Fritzing
+ * dépendent de l’ordre de synchronisation, ceux des pièces utilisateur d’un hash.
+ * Un `PartRef` (`source` + `key`) désigne la même pièce sur tout poste.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Réglage d’une grandeur simulée à la molette sur l’overlay d’une pièce.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Résolution de l’URL de compilation Arduino (proxy same-origin vs LibrEduc).
  *
  * Responsabilités :
  * - Éviter CORS en dev eBlockly (`:8084` proxy `/api/compile`)
  * - Conserver l’URL publique en standalone hors proxy
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Sorties GPIO : LED (physique), propriété booléenne, RGB, segments, servo, NeoPixel.
  */
 
 /**
@@ -3576,6 +3745,14 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Téléchargements côté navigateur (JSON, blob, data URL).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Utilitaires partagés de la démo web (fichiers JSON, i18n barre latérale).
  *
  * Responsabilités :
@@ -3588,11 +3765,61 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
+ * @file Validation / normalisation du JSON pièce utilisateur.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
  * @file Zoom molette façon Blockly (sans Shift).
  *
  * Responsabilités :
  * - Étendre `WheelZoomPolicy` draw2d (zoom centré curseur)
  * - Zoomer à la molette seule ; Alt+molette reste le scroll horizontal
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file `hc.pins` : table des broches MCU, statut d’une broche, schéma et netlist.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file `hc.project` : sauvegarde, chargement (remplacer / ajouter), ouverture d’un fichier.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file `hc.userParts` : pièces Perso (liste, enregistrement, import, suppression, édition).
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Émetteur d’événements typé par une table `{ nom: charge utile }`.
+ */
+
+/**
+ * @license AGPL-3.0-or-later
+ * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
+ * https://github.com/A-S-T-U-C-E/HackCable
+ *
+ * @file Événements publics de HackCable (`hc.events.on("simulation:state", …)`).
+ *
+ * La table des broches a son propre canal (`hc.pins.onChange`) : la recalculer a un coût.
  */
 
 /**

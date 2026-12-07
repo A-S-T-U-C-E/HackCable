@@ -6,9 +6,9 @@
  * @file Mini-oscillo : plotter tension × temps sur les sondes LibreCircuit.
  */
 import type { HackCable } from "../src/main";
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
+import { FloatingPanel } from "../src/ui/components";
 
-const DIALOG_ID = "sim-probe-dialog";
 const REFRESH_MS = 50;
 const COLORS = ["#5ec8ff", "#ffc14d", "#c59bff", "#6ddea8", "#ff8a7a", "#e0e0e0"];
 
@@ -27,20 +27,31 @@ export function setupSimProbePanel(
     /** Attache / retire une sonde depuis le panneau broches. */
     toggleProbe: (boardId: string, pinKey: string) => boolean;
 } {
-    let dialog = document.getElementById(DIALOG_ID);
-    if (!(dialog instanceof HTMLElement)) {
-        dialog = document.createElement("div");
-        dialog.id = DIALOG_ID;
-        dialog.className = "hackCable-sim-probe-dialog";
-        dialog.setAttribute("role", "dialog");
-        dialog.setAttribute("aria-modal", "false");
-        dialog.hidden = true;
-        dialog.innerHTML = `
-            <div class="hackCable-sim-probe-dialog-header" data-drag-handle="true">
-                <h2 id="sim-probe-dialog-title" class="hackCable-sim-probe-dialog-title"></h2>
-                <button type="button" id="sim-probe-clear" class="hackCable-sim-probe-tool"></button>
-                <button type="button" id="sim-probe-dialog-close" class="hackCable-sim-probe-dialog-close">×</button>
-            </div>
+    let visible = false;
+    let pollTimer: ReturnType<typeof setInterval> | undefined;
+    let probeUnsub: (() => void) | undefined;
+    let windowMs: WindowMs = 5000;
+    let autoAttachD13 = true;
+
+    const t = (k: string) => hcI18n.t(k, { ns: "common" });
+
+    const panel = new FloatingPanel({
+        id: "sim-probe-dialog",
+        classPrefix: "hackCable-sim-probe",
+        initialPosition: { x: 40, y: 100 },
+        signal,
+        onClose: () => {
+            setVisible(false);
+            panel.element.dispatchEvent(new CustomEvent("hackcable:sim-probe-closed", { bubbles: true }));
+        },
+    });
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "hackCable-sim-probe-tool";
+    panel.addHeaderTool(clearBtn);
+
+    const content = document.createElement("template");
+    content.innerHTML = `
             <div class="hackCable-sim-probe-toolbar">
                 <label class="hackCable-sim-probe-win">
                     <span id="sim-probe-win-label"></span>
@@ -59,67 +70,38 @@ export function setupSimProbePanel(
             <canvas id="sim-probe-canvas" width="480" height="200"></canvas>
             <ul id="sim-probe-legend" class="hackCable-sim-probe-legend"></ul>
         `;
-        document.body.appendChild(dialog);
-    }
+    panel.append(content.content);
 
-    const panel = dialog;
-    const titleEl = panel.querySelector("#sim-probe-dialog-title");
-    const hintEl = panel.querySelector("#sim-probe-dialog-hint");
-    const closeBtn = panel.querySelector("#sim-probe-dialog-close");
-    const clearBtn = panel.querySelector("#sim-probe-clear");
-    const winLabel = panel.querySelector("#sim-probe-win-label");
-    const autoLabel = panel.querySelector("#sim-probe-auto-label");
-    const winSelect = panel.querySelector("#sim-probe-window");
-    const autoD13 = panel.querySelector("#sim-probe-auto-d13");
-    const canvas = panel.querySelector("#sim-probe-canvas");
-    const legend = panel.querySelector("#sim-probe-legend");
-    const dragHandle = panel.querySelector("[data-drag-handle]");
-
-    let visible = false;
-    let pollTimer: ReturnType<typeof setInterval> | undefined;
-    let probeUnsub: (() => void) | undefined;
-    let windowMs: WindowMs = 5000;
-    let autoAttachD13 = true;
-    let pos = { x: 40, y: 100 };
-    let drag: { startX: number; startY: number; origX: number; origY: number } | null = null;
-
-    const t = (k: string) => i18next.t(k, { ns: "common" });
+    const root = panel.element;
+    const hintEl = root.querySelector("#sim-probe-dialog-hint");
+    const winLabel = root.querySelector("#sim-probe-win-label");
+    const autoLabel = root.querySelector("#sim-probe-auto-label");
+    const winSelect = root.querySelector("#sim-probe-window");
+    const autoD13 = root.querySelector("#sim-probe-auto-d13");
+    const canvas = root.querySelector("#sim-probe-canvas");
+    const legend = root.querySelector("#sim-probe-legend");
 
     const refreshI18n = () => {
-        if (titleEl) titleEl.textContent = t("web.simProbeTitle") || t("web.simProbe") || "Oscillo";
-        if (hintEl) {
-            hintEl.textContent =
-                t("web.simProbeHint") ||
-                "Cliquez une broche dans le panneau Broches pour attacher une sonde.";
-        }
-        if (winLabel) winLabel.textContent = t("web.simProbeWindow") || "Fenêtre";
-        if (autoLabel) autoLabel.textContent = t("web.simProbeAutoD13") || "Auto D13";
-        if (clearBtn instanceof HTMLElement) {
-            clearBtn.textContent = t("web.simProbeClear") || "Effacer";
-        }
-        if (closeBtn instanceof HTMLElement) {
-            closeBtn.setAttribute("aria-label", t("web.close") || "Fermer");
-        }
+        panel.setTitle(t("web.simProbeTitle"));
+        panel.setCloseLabel(t("web.simProbeClose"));
+        if (hintEl) hintEl.textContent = t("web.simProbeHint");
+        if (winLabel) winLabel.textContent = t("web.simProbeWindow");
+        if (autoLabel) autoLabel.textContent = t("web.simProbeAutoD13");
+        clearBtn.textContent = t("web.simProbeClear");
     };
 
     const toggleProbe = (boardId: string, pinKey: string): boolean => {
-        const id = `${boardId}:${pinKey}`;
-        if (hackCable.probes.get(id)) {
-            hackCable.probes.detach(id);
-            paint();
-            return false;
-        }
-        hackCable.attachProbe(boardId, pinKey, pinKey);
+        const attached = hackCable.simulation.toggleProbe(boardId, pinKey);
         paint();
-        return true;
+        return attached;
     };
 
     const ensureDefaultProbes = () => {
         if (!autoAttachD13) return;
-        for (const [figureId] of hackCable.emulatorManager.getActiveRunners()) {
+        for (const figureId of hackCable.simulation.activeBoardIds()) {
             const id = `${figureId}:D13`;
-            if (!hackCable.probes.get(id)) {
-                hackCable.attachProbe(figureId, "D13", "D13");
+            if (!hackCable.simulation.probes.get(id)) {
+                hackCable.simulation.attachProbe(figureId, "D13", "D13");
             }
         }
     };
@@ -127,7 +109,7 @@ export function setupSimProbePanel(
     const paintLegend = () => {
         if (!(legend instanceof HTMLElement)) return;
         legend.replaceChildren();
-        const probes = hackCable.probes.list();
+        const probes = hackCable.simulation.probes.list();
         probes.forEach((probe, i) => {
             const li = document.createElement("li");
             li.className = "hackCable-sim-probe-legend-item";
@@ -145,9 +127,9 @@ export function setupSimProbePanel(
             rm.type = "button";
             rm.className = "hackCable-sim-probe-detach";
             rm.textContent = "×";
-            rm.title = t("web.simProbeDetach") || "Retirer";
+            rm.title = t("web.simProbeDetach");
             rm.addEventListener("click", () => {
-                hackCable.probes.detach(probe.id);
+                hackCable.simulation.probes.detach(probe.id);
                 paint();
             });
             li.append(swatch, name, val, rm);
@@ -206,10 +188,10 @@ export function setupSimProbePanel(
         ctx.strokeRect(padL, padT, plotW, plotH);
 
         ensureDefaultProbes();
-        const probes = hackCable.probes.list();
+        const probes = hackCable.simulation.probes.list();
         if (probes.length === 0) {
             ctx.fillStyle = "#8b949e";
-            ctx.fillText(t("web.simProbeEmpty") || "Aucune sonde", padL + 12, padT + plotH / 2);
+            ctx.fillText(t("web.simProbeEmpty"), padL + 12, padT + plotH / 2);
             paintLegend();
             return;
         }
@@ -240,11 +222,6 @@ export function setupSimProbePanel(
         paintLegend();
     };
 
-    const applyPos = () => {
-        panel.style.left = `${pos.x}px`;
-        panel.style.top = `${pos.y}px`;
-    };
-
     const stopPoll = () => {
         if (pollTimer) {
             clearInterval(pollTimer);
@@ -256,7 +233,7 @@ export function setupSimProbePanel(
 
     const startPoll = () => {
         stopPoll();
-        probeUnsub = hackCable.emulatorManager.events.on("probe", () => {
+        probeUnsub = hackCable.simulation.onProbeSample(() => {
             if (visible) paint();
         });
         pollTimer = setInterval(paint, REFRESH_MS);
@@ -265,32 +242,22 @@ export function setupSimProbePanel(
 
     const setVisible = (v: boolean) => {
         visible = v;
-        panel.hidden = !v;
-        panel.setAttribute("aria-hidden", v ? "false" : "true");
         if (v) {
+            panel.show();
             ensureDefaultProbes();
             refreshI18n();
-            applyPos();
             startPoll();
         } else {
+            panel.hide();
             stopPoll();
         }
     };
 
-    clearBtn?.addEventListener(
+    clearBtn.addEventListener(
         "click",
         () => {
-            hackCable.probes.clearAll();
+            hackCable.simulation.probes.clearAll();
             paint();
-        },
-        { signal },
-    );
-
-    closeBtn?.addEventListener(
-        "click",
-        () => {
-            setVisible(false);
-            panel.dispatchEvent(new CustomEvent("hackcable:sim-probe-closed", { bubbles: true }));
         },
         { signal },
     );
@@ -316,39 +283,6 @@ export function setupSimProbePanel(
         { signal },
     );
 
-    if (dragHandle instanceof HTMLElement) {
-        dragHandle.addEventListener(
-            "pointerdown",
-            (ev) => {
-                if ((ev.target as HTMLElement).closest("button")) return;
-                drag = { startX: ev.clientX, startY: ev.clientY, origX: pos.x, origY: pos.y };
-                dragHandle.setPointerCapture?.(ev.pointerId);
-            },
-            { signal },
-        );
-        dragHandle.addEventListener(
-            "pointermove",
-            (ev) => {
-                if (!drag) return;
-                const maxX = Math.max(0, window.innerWidth - panel.offsetWidth - 8);
-                const maxY = Math.max(0, window.innerHeight - 40);
-                pos = {
-                    x: Math.min(maxX, Math.max(8, drag.origX + (ev.clientX - drag.startX))),
-                    y: Math.min(maxY, Math.max(8, drag.origY + (ev.clientY - drag.startY))),
-                };
-                applyPos();
-            },
-            { signal },
-        );
-        dragHandle.addEventListener(
-            "pointerup",
-            () => {
-                drag = null;
-            },
-            { signal },
-        );
-    }
-
     const onPinProbe = (ev: Event) => {
         const detail = (ev as CustomEvent<{ boardId?: string; pinKey?: string }>).detail;
         if (!detail?.boardId || !detail?.pinKey) return;
@@ -360,11 +294,9 @@ export function setupSimProbePanel(
     signal.addEventListener("abort", () => {
         stopPoll();
         document.removeEventListener("hackcable:toggle-probe", onPinProbe);
-        panel.remove();
     });
 
     refreshI18n();
-    applyPos();
 
     return {
         refreshI18n,

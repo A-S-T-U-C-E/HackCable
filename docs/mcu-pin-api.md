@@ -22,13 +22,14 @@ type McuPinConnectionTable = McuBoardPinTable[];
 
 type McuBoardPinTable = {
   figureId: string;       // instance sur le canvas
-  componentId: number;    // type catalogue
+  componentId: number;    // id runtime catalogue (instable entre sessions)
+  part: PartRef;          // référence stable { source, key } — à préférer
   boardName: string;
-  source: "wokwi" | "fritzing";
+  source: "wokwi" | "fritzing" | "user";
   moduleId?: string;      // Fritzing
   family?: string;
   category: string;
-  portsPending: boolean;  // SVG Fritzing pas encore prêt
+  portsPending: boolean;  // géométrie pas encore prête (SVG Fritzing distant)
   pins: McuPinStatus[];
 };
 
@@ -95,7 +96,7 @@ src/editor/mcu-pin/
   watch.ts               — cache + écoute canvas (McuPinTableStore)
 
 src/editor/editor.ts     — délègue à McuPinTableStore
-src/panels/component.ts  — isMicrocontrollerBoard
+src/components/registry.ts — isMicrocontroller / listPins / pinLabel par source
 src/main.ts              — façade HackCable
 ```
 

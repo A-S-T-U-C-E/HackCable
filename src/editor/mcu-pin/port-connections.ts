@@ -10,7 +10,7 @@
  * - Dédupliquer les peers et résoudre le libellé opposé
  */
 import type { Port } from "draw2d-types";
-import { isFritzingComponent } from "../../panels/component";
+import { componentRegistry } from "../../components";
 import { ComponentFigure } from "../component-figure";
 import { getConnectionWireLabelText } from "../connection-label";
 import type { McuPinPeerConnection } from "./types";
@@ -35,12 +35,7 @@ type ConnectionLike = {
  * @returns Libellé catalogue ou clé brute.
  */
 export function resolvePeerPortLabel(peerFigure: ComponentFigure, peerPortKey: string): string {
-    const info = peerFigure.getComponentInfo();
-    if (isFritzingComponent(info)) {
-        const pin = info.pins.find((p) => p.id === peerPortKey);
-        return pin?.name ?? peerPortKey;
-    }
-    return peerPortKey;
+    return componentRegistry.pinLabel(peerFigure.getComponentInfo(), peerPortKey);
 }
 
 /**

@@ -127,7 +127,7 @@ function normalizeAccent(raw: string): string {
  * @returns Objet `A11ySettings` complet et normalisé.
  */
 export function normalizeA11ySettings(partial: Partial<A11ySettings> | null | undefined): A11ySettings {
-    const base = { ...DEFAULT_A11Y_SETTINGS, ...(partial ?? {}) };
+    const base = { ...DEFAULT_A11Y_SETTINGS, ...partial };
     const font = A11Y_FONTS.some((f) => f.id === base.font) ? base.font : DEFAULT_A11Y_SETTINGS.font;
     return {
         labels: isLabelMode(base.labels) ? base.labels : DEFAULT_A11Y_SETTINGS.labels,
@@ -265,9 +265,6 @@ export function applyA11ySettings(settings: A11ySettings): void {
     const palette = getUiAccentPalette(s.accent);
     const root = document.documentElement;
     root.style.setProperty("--hc-ui-font", fontStackFor(s.font));
-        s.font === "AccessibleDfA" ||
-        s.font === "Atkinson Hyperlegible" ||
-        s.font === "Rubik"
     root.style.setProperty("--hc-ui-line-height", String(s.lineHeight));
     root.style.setProperty("--hc-ui-text-align", s.align);
     root.style.setProperty("--hc-accent", palette.hex);

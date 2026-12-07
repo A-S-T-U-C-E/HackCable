@@ -123,7 +123,7 @@ export function zoomToFitCanvas(canvas: Canvas): void {
         return;
     }
 
-    const { width: viewW, height: viewH } = getViewportClientSize();
+    const { width: viewW, height: viewH } = getViewportClientSize(canvas.root);
     const zoomX = (viewW - FIT_PADDING * 2) / bounds.width;
     const zoomY = (viewH - FIT_PADDING * 2) / bounds.height;
     const zoom = clampZoom(Math.min(zoomX, zoomY));
