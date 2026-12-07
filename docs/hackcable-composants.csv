@@ -1,0 +1,1602 @@
+id;nom;source;category;type;softwareKey;className;moduleId
+0;Arduino Uno;wokwi;Microcontroller;CARD;arduinoUno;ArduinoUnoElement;
+1;LED;wokwi;Output;LED;led;LEDElement;
+2;LED RGB;wokwi;Output;LED;rgbLed;RGBLedElement;
+3;Barre de LEDs;wokwi;Output;LED;ledBar;LedBarGraphElement;
+4;Pixel;wokwi;Output;LED;neoPixel;NeoPixelElement;
+5;Afficheur 7 segments;wokwi;Output;LED;sevenSegment;SevenSegmentElement;
+6;Anneau de LEDs;wokwi;Output;LED;ledRing;LEDRingElement;
+7;Écran 2×16 caractères;wokwi;Output;LED;lcd1602;LCD1602Element;
+8;Écran 4×20 caractères;wokwi;Output;LED;lcd2004;LCD2004Element;
+9;Buzzer;wokwi;Output;TRANSMITTER;buzzer;BuzzerElement;
+10;Bouton poussoir;wokwi;Input;BUTTON;pushbutton;PushbuttonElement;
+11;Potentiomètre;wokwi;Input;BUTTON;potentiometer;PotentiometerElement;
+12;Interrupteur à glissière;wokwi;Input;BUTTON;slideSwitch;SlideSwitchElement;
+13;Joystick;wokwi;Input;BUTTON;analogJoystick;AnalogJoystickElement;
+14;Potentiomètre à glissière;wokwi;Input;BUTTON;slidePotentiometer;SlidePotentiometerElement;
+15;DIP 8 interrupteurs;wokwi;Input;BUTTON;dipSwitch8;DipSwitch8Element;
+16;DHT22 (T° et humidité);wokwi;Input;SENSOR;dht22;Dht22Element;
+17;HC-SR04;wokwi;Input;SENSOR;hcsr04;HCSR04Element;
+18;Capteur de température;wokwi;Input;SENSOR;ntcTemperature;NTCTemperatureSensorElement;
+19;Détecteur de son faible;wokwi;Input;SENSOR;smallSound;SmallSoundSensorElement;
+20;Détecteur de son fort;wokwi;Input;SENSOR;bigSound;BigSoundSensorElement;
+21;Servomoteur;wokwi;Output;MOTOR;servo;ServoElement;
+22;Encodeur KY040;wokwi;Input;BUTTON;ky040;KY040Element;
+23;Photorésistance;wokwi;Input;SENSOR;photoresistor;PhotoresistorSensorElement;
+24;Résistance;wokwi;Basic;OTHER;resistor;ResistorElement;
+25;DS1307 (horloge);wokwi;ICs;OTHER;ds1307;Ds1307Element;
+26;Arduino Mega;wokwi;Microcontroller;CARD;arduinoMega;ArduinoMegaElement;
+27;Arduino Nano;wokwi;Microcontroller;CARD;arduinoNano;ArduinoNanoElement;
+28;ESP32 DevKit V1;wokwi;Microcontroller;CARD;esp32Devkit;ESP32DevkitV1Element;
+29;Franzininho;wokwi;Microcontroller;CARD;franzininho;FranzininhoElement;
+30;Nano RP2040 Connect;wokwi;Microcontroller;CARD;nanoRp2040;NanoRP2040ConnectElement;
+31;Matrice NeoPixel;wokwi;Output;LED;neopixelMatrix;NeopixelMatrixElement;
+32;OLED SSD1306;wokwi;Output;LED;ssd1306;SSD1306Element;
+33;Écran ILI9341;wokwi;Output;LED;ili9341;ILI9341Element;
+34;Moteur pas à pas;wokwi;Output;MOTOR;stepperMotor;StepperMotorElement;
+35;Moteur pas à pas biaxial;wokwi;Output;MOTOR;biaxialStepper;BiaxialStepperElement;
+36;Relais KS2E-M-DC5;wokwi;Output;OTHER;ks2eRelay;KS2EMDC5Element;
+37;Télécommande IR;wokwi;Output;TRANSMITTER;irRemote;IRRemoteElement;
+38;Bouton 6 mm;wokwi;Input;BUTTON;pushbutton6mm;Pushbutton6mmElement;
+39;Clavier à membrane;wokwi;Input;BUTTON;membraneKeypad;MembraneKeypadElement;
+40;Cadran rotatif;wokwi;Input;BUTTON;rotaryDialer;RotaryDialerElement;
+41;Détecteur PIR;wokwi;Input;SENSOR;pirMotion;PIRMotionSensorElement;
+42;Capteur de flamme;wokwi;Input;SENSOR;flameSensor;FlameSensorElement;
+43;Capteur de gaz;wokwi;Input;SENSOR;gasSensor;GasSensorElement;
+44;Capteur cardiaque;wokwi;Input;SENSOR;heartBeat;HeartBeatSensorElement;
+45;Interrupteur à bascule;wokwi;Input;SENSOR;tiltSwitch;TiltSwitchElement;
+46;Récepteur IR;wokwi;Input;SENSOR;irReceiver;IRReceiverElement;
+47;MPU6050;wokwi;Input;SENSOR;mpu6050;MPU6050Element;
+48;HX711;wokwi;Input;SENSOR;hx711;HX711Element;
+49;Module microSD;wokwi;ICs;OTHER;microsdCard;MicrosdCardElement;
+50;PCA9685;wokwi;Output;MOTOR;pca9685;Pca9685Element;
+10001;11LC010;fritzing;EEPROM;;RevEd_11LC010;;RevEd_11LC010
+10002;11LC020;fritzing;EEPROM;;RevEd_11LC020;;RevEd_11LC020
+10003;11LC040;fritzing;EEPROM;;RevEd_11LC040;;RevEd_11LC040
+10004;11LC080;fritzing;EEPROM;;RevEd_11LC080;;RevEd_11LC080
+10005;11LC160;fritzing;EEPROM;;RevEd_11LC160;;RevEd_11LC160
+10006;16-segment display;fritzing;Character Display;;c8994c24e2a6d9182a55c653b6bbefed;;c8994c24e2a6d9182a55c653b6bbefed
+10007;174917_DENSO-ECU-socket_48pin-040-070;fritzing;DENSO;;DENSO 174917 ECU socket 48pin_c9a68151309697733439e70b6fbd83fd_1;;DENSO 174917 ECU socket 48pin_c9a68151309697733439e70b6fbd83fd_1
+10008;20mm 8x8 dot matrix column cathode led display with standard pcb pads;fritzing;Matrix Display;;20mm_8x8_dot_matrix_column_cathode_led_display;;20mm_8x8_dot_matrix_column_cathode_led_display
+10009;20mm 8x8 dot matrix column cathode led display with narrow pcb pads;fritzing;Matrix Display;;20mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;;20mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad
+10010;20mm 8x8 dot matrix row cathode led display with standard pcb pads;fritzing;Matrix Display;;20mm_8x8_dot_matrix_row_cathode_led_display;;20mm_8x8_dot_matrix_row_cathode_led_display
+10011;20mm 8x8 dot matrix row cathode led display with narrow pcb pads;fritzing;Matrix Display;;20mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;;20mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad
+10012;23LCV1024;fritzing;Memory;;23LCV1024_24357530b44412a899aa27521bf5766d_1;;23LCV1024_24357530b44412a899aa27521bf5766d_1
+10013;24LC01;fritzing;EEPROM;;RevEd_24LC01;;RevEd_24LC01
+10014;24LC02;fritzing;EEPROM;;RevEd_24LC02;;RevEd_24LC02
+10015;24LC04;fritzing;EEPROM;;RevEd_24LC04;;RevEd_24LC04
+10016;24LC08;fritzing;EEPROM;;RevEd_24LC08;;RevEd_24LC08
+10017;24LC1025;fritzing;EEPROM;;RevEd_24LC1025;;RevEd_24LC1025
+10018;24LC128;fritzing;EEPROM;;RevEd_24LC128;;RevEd_24LC128
+10019;24LC16;fritzing;EEPROM;;RevEd_24LC16;;RevEd_24LC16
+10020;24LC256;fritzing;EEPROM;;RevEd_24LC256;;RevEd_24LC256
+10021;24LC32;fritzing;EEPROM;;RevEd_24LC32;;RevEd_24LC32
+10022;24LC512;fritzing;EEPROM;;RevEd_24LC512;;RevEd_24LC512
+10023;24LC64;fritzing;EEPROM;;RevEd_24LC64;;RevEd_24LC64
+10024;25LC010;fritzing;EEPROM;;RevEd_25LC010;;RevEd_25LC010
+10025;25LC020;fritzing;EEPROM;;RevEd_25LC020;;RevEd_25LC020
+10026;25LC040;fritzing;EEPROM;;RevEd_25LC040;;RevEd_25LC040
+10027;25LC080;fritzing;EEPROM;;RevEd_25LC080;;RevEd_25LC080
+10028;25LC1024;fritzing;EEPROM;;RevEd_25LC1024;;RevEd_25LC1024
+10029;25LC128;fritzing;EEPROM;;RevEd_25LC128;;RevEd_25LC128
+10030;25LC160;fritzing;EEPROM;;RevEd_25LC160;;RevEd_25LC160
+10031;25LC256;fritzing;EEPROM;;RevEd_25LC256;;RevEd_25LC256
+10032;25LC320;fritzing;EEPROM;;RevEd_25LC320;;RevEd_25LC320
+10033;25LC512;fritzing;EEPROM;;RevEd_25LC512;;RevEd_25LC512
+10034;25LC640;fritzing;EEPROM;;RevEd_25LC640;;RevEd_25LC640
+10035;32mm 8x8 dot matrix column cathode led display with standard pcb pads;fritzing;Matrix Display;;32mm_8x8_dot_matrix_column_cathode_led_display;;32mm_8x8_dot_matrix_column_cathode_led_display
+10036;32mm 8x8 dot matrix column cathode led display with narrow pcb pads;fritzing;Matrix Display;;32mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;;32mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad
+10037;32mm 8x8 dot matrix row cathode led display with standard pcb pads;fritzing;Matrix Display;;32mm_8x8_dot_matrix_row_cathode_led_display;;32mm_8x8_dot_matrix_row_cathode_led_display
+10038;32mm 8x8 dot matrix row cathode led display with narrow pcb pads;fritzing;Matrix Display;;32mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;;32mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad
+10039;38mm 8x8 dot matrix column cathode led display with standard pcb pads;fritzing;Matrix Display;;38mm_8x8_dot_matrix_column_cathode_led_display;;38mm_8x8_dot_matrix_column_cathode_led_display
+10040;38mm 8x8 dot matrix column cathode led display with narrow pcb pads;fritzing;Matrix Display;;38mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;;38mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad
+10041;38mm 8x8 dot matrix row cathode led display with standard pcb pads;fritzing;Matrix Display;;38mm_8x8_dot_matrix_row_cathode_led_display;;38mm_8x8_dot_matrix_row_cathode_led_display
+10042;38mm 8x8 dot matrix row cathode led display with narrow pcb pads;fritzing;Matrix Display;;38mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;;38mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad
+10043;3-Axis Accelerometer Breakout - MMA8452Q;fritzing;Accelerometers;;3_Axis_Accelerometer_Breakout___MMA8452Q;;3_Axis_Accelerometer_Breakout___MMA8452Q
+10044;4 x AAA Battery Mount;fritzing;Battery;;c7c8e292b3beec531de0c51f2576d329;;c7c8e292b3beec531de0c51f2576d329
+10045;4001 4 x 2 Input NOR Gate;fritzing;40xx 4x2 input logic gate (multi-part);;4001_4_x_2_input_NOR_gate_multipart;;4001_4_x_2_input_NOR_gate_multipart
+10046;4001 4 x 2 Input NOR Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4001_4_x_2_input_NOR_gate_single;;4001_4_x_2_input_NOR_gate_single
+10047;4011 4 x 2 Input NAND Gate, multi-part;fritzing;40xx 4x2 input logic gate (multi-part);;4011_4_x_2_input_NAND_gate_multipart;;4011_4_x_2_input_NAND_gate_multipart
+10048;4011 4 x 2 Input NAND Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4011_4_x_2_input_NAND_gate_single;;4011_4_x_2_input_NAND_gate_single
+10049;4060;fritzing;counter;;4060_e09d902e037fab8d3ef620cfedcb2d7d_1;;4060_e09d902e037fab8d3ef620cfedcb2d7d_1
+10050;HCF 4067;fritzing;4000 series;;4067 HCF;;4067 HCF
+10051;4070 4 x 2 Input XOR Gate, multi-part;fritzing;40xx 4x2 input logic gate (multi-part);;4070_4_x_2_input_XOR_gate_multipart;;4070_4_x_2_input_XOR_gate_multipart
+10052;4070 4 x 2 Input XOR Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4070_4_x_2_input_XOR_gate_single;;4070_4_x_2_input_XOR_gate_single
+10053;4071 4 x 2 Input OR Gate, multi-part;fritzing;40xx 4x2 input logic gate (multi-part);;4071_4_x_2_input_OR_gate_multipart;;4071_4_x_2_input_OR_gate_multipart
+10054;4071 4 x 2 Input OR Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4071_4_x_2_input_OR_gate_single;;4071_4_x_2_input_OR_gate_single
+10055;4077 4 x 2 Input XNOR Gate, multi-part;fritzing;40xx 4x2 input logic gate (multi-part);;4077_4_x_2_input_XNOR_gate_multipart;;4077_4_x_2_input_XNOR_gate_multipart
+10056;4077 4 x 2 Input XNOR Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4077_4_x_2_input_XNOR_gate_single;;4077_4_x_2_input_XNOR_gate_single
+10057;4081 4 x 2 Input AND Gate, multi-part;fritzing;40xx 4x2 input logic gate (multi-part);;4081_4_x_2_input_AND_gate_multipart;;4081_4_x_2_input_AND_gate_multipart
+10058;4081 4 x 2 Input AND Gate, single part;fritzing;40xx 4x2 input logic gate (single part);;4081_4_x_2_input_AND_gate_single;;4081_4_x_2_input_AND_gate_single
+10059;555 Timer;fritzing;Timer IC;;1001AAAB555Timer;;1001AAAB555Timer
+10061;60mm 8x8 dot matrix column cathode led display with standard pcb pads;fritzing;Matrix Display;;60mm_8x8_dot_matrix_column_cathode_led_display;;60mm_8x8_dot_matrix_column_cathode_led_display
+10062;60mm 8x8 dot matrix column cathode led display with narrow pcb pads;fritzing;Matrix Display;;60mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;;60mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad
+10063;60mm 8x8 dot matrix row cathode led display with standard pcb pads;fritzing;Matrix Display;;60mm_8x8_dot_matrix_row_cathode_led_display;;60mm_8x8_dot_matrix_row_cathode_led_display
+10064;60mm 8x8 dot matrix row cathode led display with narrow pcb pads;fritzing;Matrix Display;;60mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;;60mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad
+10066;7-Segment LED Display;fritzing;Character Display;;f2341c24e2a6d9182a55c653b6bbefed;;f2341c24e2a6d9182a55c653b6bbefed
+10067;74HC139N;fritzing;74xx;;74HC139N_fa229dffcda5c58d9e589070e2239d6d_1;;74HC139N_fa229dffcda5c58d9e589070e2239d6d_1
+10069;74HC595;fritzing;74xx Series;;1a7828b6466fac9fd042221e931124c4;;1a7828b6466fac9fd042221e931124c4
+10070;7 Segment Display;fritzing;Character Display;;7segment100an;;7segment100an
+10071;7 Segment Display;fritzing;Character Display;;7segment100cat;;7segment100cat
+10072;7 Segment Display;fritzing;Character Display;;7segment13an;;7segment13an
+10073;7 Segment Display;fritzing;Character Display;;7segment13cat;;7segment13cat
+10074;7 Segment Display;fritzing;Character Display;;7segment20an;;7segment20an
+10075;7 Segment Display;fritzing;Character Display;;7segment20cat;;7segment20cat
+10076;7 Segment Display;fritzing;Character Display;;7segment56,9an;;7segment56,9an
+10077;7 Segment Display;fritzing;Character Display;;7segment56,9cat;;7segment56,9cat
+10078;7 Segment Display;fritzing;Character Display;;7segment10an;;7segment10an
+10079;7 Segment Display;fritzing;Character Display;;7segment10cat;;7segment10cat
+10080;888H-1CC-F-C E;fritzing;relay;;888H-1CC-F-C E_2c587b2bac849b62c1c8ed5abf5ea53c_11;;888H-1CC-F-C E_2c587b2bac849b62c1c8ed5abf5ea53c_11
+10081;888H-1CC-F-C E;fritzing;relay;;888H-1CC-F-C_E;;888H-1CC-F-C_E
+10082;96boards Consumer Edition;fritzing;cpu board (96boards);;96boards_CE_fixed;;96boards_CE_fixed
+10084;A4950;fritzing;motor driver;;A4950_f96ca75d4706a24394f9603716d558ed_37;;A4950_f96ca75d4706a24394f9603716d558ed_37
+10086;AD5206 Digital Potentiometer;fritzing;IC-Poti;;c7acdd26c5e6355cb2e7e05c0aa975c0PotentiometerModuleID;;c7acdd26c5e6355cb2e7e05c0aa975c0PotentiometerModuleID
+10087;AD22100 - Voltage Output Temperature Sensor with Signal Conditioning;fritzing;ADI-Temp;;AnalogDevices_AD22100KTZ;;AnalogDevices_AD22100KTZ
+10088;AD22151 - Linear Output Magnetic Field Sensor;fritzing;ADI-MagField;;AnalogDevices_AD22151YRZ;;AnalogDevices_AD22151YRZ
+10089;AD584 - Pin Programmable Precision Voltage Reference;fritzing;ADI-VREF;;AnalogDevices_AD584JNZ;;AnalogDevices_AD584JNZ
+10090;AD654 - Low Cost Monolithic Voltage-to-Frequency Converter;fritzing;ADI-VtoF;;AnalogDevices_AD654JNZ;;AnalogDevices_AD654JNZ
+10091;AD8210 - High Voltage Birdirectional Current Shunt Monitor;fritzing;ADI-Imon;;AnalogDevices_AD8210YRZ;;AnalogDevices_AD8210YRZ
+10092;AD8226 - Rail-to-Rail output Instrumentation Amplifier;fritzing;ADI-InAmp;;AnalogDevices_AD8226ARZ;;AnalogDevices_AD8226ARZ
+10093;AD8541 - CMOS Rail-to-Rail Op Amp;fritzing;ADI-OpAmp;;AnalogDevices_AD8541ARZ;;AnalogDevices_AD8541ARZ
+10094;AD8561 - Ultrafast 7ns Single Supply Comparator;fritzing;ADI-Comp;;AnalogDevices_AD8561ANZ;;AnalogDevices_AD8561ANZ
+10095;ADMP504 - Ultralow Noise Microphone with Bottom Port and Analog Output;fritzing;ADI-Mic;;AnalogDevices_ADMP504CEZ;;AnalogDevices_ADMP504CEZ
+10096;ADP3300 - High Accuracy 50mA Low Dropout Linear Regulator;fritzing;ADI-LDO;;AnalogDevices_ADP3300ARTZ;;AnalogDevices_ADP3300ARTZ
+10097;ADTL082 - Dual JFET Input Op Amps;fritzing;ADI-OpAmp-Dual;;AnalogDevices_ADTL082ARZ;;AnalogDevices_ADTL082ARZ
+10098;ADXL327 - Small, Low Power, #-Axis +/-2G Accelerometer;fritzing;ADI-XL;;AnalogDevices_ADXL327CPZ;;AnalogDevices_ADXL327CPZ
+10099;OP27 - Low Noise, Precision Op Amp;fritzing;ADI-OpAmp;;AnalogDevices_OP27GPZ;;AnalogDevices_OP27GPZ
+10100;OP37 - Low Noise, Precision, High Speed Op Amp;fritzing;ADI-OpAmp;;AnalogDevices_OP37GPZ;;AnalogDevices_OP37GPZ
+10101;OP482 - Low Power, High Speed JFET Quad Operational Amplifier;fritzing;ADI-OpAmp-Quad;;AnalogDevices_OP482GPZ;;AnalogDevices_OP482GPZ
+10102;SSM2212 - Audio Dual Matched NPN Transistor;fritzing;ADI-Transistor;;AnalogDevices_SSM2212RZ;;AnalogDevices_SSM2212RZ
+10103;SSM2220 - Audio Dual Matched PNP Transistor;fritzing;ADI-Transistor;;AnalogDevices_SSM2220S;;AnalogDevices_SSM2220S
+10104;TMP01 - Low Power, Programmable Temperature Controller;fritzing;ADI-TempCont;;AnalogDevices_TMP01FPZ;;AnalogDevices_TMP01FPZ
+10107;AMPHENOL - ACJS-MHDR;fritzing;JACK;;AMPHENOL-ACJS-MHDR;;AMPHENOL-ACJS-MHDR
+10108;AMT103;fritzing;rotary encoders;;AMT103_1;;AMT103_1
+10109;Hexadecimal Rotary Encoder;fritzing;APEM-PT65;;APEM-PT65-303_Rotary_coded_hexadecimal_switch;;APEM-PT65-303_Rotary_coded_hexadecimal_switch
+10110;ATMEGA32U4;fritzing;Microcontroller;;ATmega32U4_8ccac0f2d3ec46a8b70512c3cbe9812d_2;;ATmega32U4_8ccac0f2d3ec46a8b70512c3cbe9812d_2
+10111;ATmega644;fritzing;Microcontroller;;8606aaeac6ae43adf3f4ee2ce89b9d0b;;8606aaeac6ae43adf3f4ee2ce89b9d0b
+10112;attiny85;fritzing;Microcontroller;;91c6fc103d5e4575e7164fa1230d1621;;91c6fc103d5e4575e7164fa1230d1621
+10113;Adafruit Atmega32u4 Breakout Board;fritzing;Microcontroller Board;;Adafruit_Atmega32u4_Breakout;;Adafruit_Atmega32u4_Breakout
+10115;Amica NodeMCU DEVKIT 1.0;fritzing;Microcontroller Board (ESP8266);;Amica_NodeMCU_DEVKIT_1.0;;Amica_NodeMCU_DEVKIT_1.0
+10117;Antenna;fritzing;Antenna;;6d07f5eae4523283f5da4171f9c54e25;;6d07f5eae4523283f5da4171f9c54e25
+10132;Arduino Sensor Shield v5.0;fritzing;Arduino Sensor Shield;;Arduino-Sensor-Shield-v5_1;;Arduino-Sensor-Shield-v5_1
+10133;Arduino NANO RP2040 CONNECT with headers;fritzing;microcontroller board (arduino);;02_Arduino-nano-rp2040-tht_1;;02_Arduino-nano-rp2040-tht_1
+10135;Arduino Mega ADK (Rev3);fritzing;microcontroller board (arduino);;Arduino_ADK_MEGA_2560-Rev3(fix);;Arduino_ADK_MEGA_2560-Rev3(fix)
+10136;Arduino Mega ADK (Rev3);fritzing;microcontroller board (arduino);;Arduino_ADK_MEGA_2560-Rev3(iscp);;Arduino_ADK_MEGA_2560-Rev3(iscp)
+10137;Arduino Due (Rev2b);fritzing;microcontroller board (arduino);;Arduino DUE V02b;;Arduino DUE V02b
+10138;Arduino Esplora (Rev4);fritzing;microcontroller board (arduino);;Arduino_Esplora;;Arduino_Esplora
+10139;Arduino Board Ethernet;fritzing;microcontroller board (arduino);;Arduino_Ethernet;;Arduino_Ethernet
+10143;Arduino Motor Shield (Rev3);fritzing;arduino shield;;Arduino Motor Shield rev3;;Arduino Motor Shield rev3
+10144;Arduino Pro;fritzing;microcontroller board (arduino);;Arduino Pro;;Arduino Pro
+10147;BASIC Stamp 1;fritzing;Microcontroller Board (Basic Stamp);;c624c0ff7a2eb1ca7994123ee87f58fb;;c624c0ff7a2eb1ca7994123ee87f58fb
+10148;BASIC Stamp 2 sx;fritzing;Microcontroller Board (Basic Stamp);;760832bc79fe1f34e99f420ad872a0b8;;760832bc79fe1f34e99f420ad872a0b8
+10149;BASIC Stamp 2e;fritzing;Microcontroller Board (Basic Stamp);;2d3cbb853835749c51cc0d6e4bfd2c90;;2d3cbb853835749c51cc0d6e4bfd2c90
+10150;BASIC Stamp 2p24;fritzing;Microcontroller Board (Basic Stamp);;4d5dcc6408079f54cbda4d35e4d0b8fa;;4d5dcc6408079f54cbda4d35e4d0b8fa
+10151;BASIC Stamp 2p 40-Pin;fritzing;Microcontroller Board (Basic Stamp);;5f7b51547fafb902305f5b3cbb81bb74;;5f7b51547fafb902305f5b3cbb81bb74
+10152;BASIC Stamp 2pe;fritzing;Microcontroller Board (Basic Stamp);;f0d627984e1614e5c1c797471f529619;;f0d627984e1614e5c1c797471f529619
+10153;BASIC Stamp 2px24;fritzing;Microcontroller Board (Basic Stamp);;5cc9de9cdfa593d8e073514cde1c7c77;;5cc9de9cdfa593d8e073514cde1c7c77
+10154;BASIC Stamp 2sx;fritzing;Microcontroller Board (Basic Stamp);;145b5412a0ffbe91a876166139419e15;;145b5412a0ffbe91a876166139419e15
+10156;Barometric Pressure Sensor;fritzing;Pressure Sensors;;ad901601e6d29266846fc9e4568504b6;;ad901601e6d29266846fc9e4568504b6
+10157;Battery block 9V;fritzing;Battery;;77c36646df552e9fe72f360837f556ccleg;;77c36646df552e9fe72f360837f556ccleg
+10161;CAR RELAY;fritzing;relay;;daf5c6f3ee7e6da72522d1ea59fca803_65;;daf5c6f3ee7e6da72522d1ea59fca803_65
+10162;CAY17;fritzing;resistor network;;CAY17;;CAY17
+10163;CD4048B;fritzing;Logic IC;;CD4048B_64153d6304720c78495cf70ab817988e_1;;CD4048B_64153d6304720c78495cf70ab817988e_1
+10164;CRYSTAL - kHz;fritzing;oscillator;;kHzCrystalModuleID;;kHzCrystalModuleID
+10165;Calliope Mini V 1.0;fritzing;Calliope;;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_10;;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_10
+10166;Calliope Mini V 1.3;fritzing;Calliope;;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_9;;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_9
+10167;Camdenboss CTB0158-10;fritzing;CTB01x8;;Camdenboss_CTB0158-10_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-10_5_08mm_pitch_90deg_terminals
+10168;Camdenboss CTB0158-11;fritzing;CTB01x8;;Camdenboss_CTB0158-11_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-11_5_08mm_pitch_90deg_terminals
+10169;Camdenboss CTB0158-12;fritzing;CTB01x8;;Camdenboss_CTB0158-12_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-12_5_08mm_pitch_90deg_terminals
+10170;Camdenboss CTB0158-2;fritzing;CTB01x8;;Camdenboss_CTB0158-2_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-2_5_08mm_pitch_90deg_terminals
+10171;Camdenboss CTB0158-3;fritzing;CTB01x8;;Camdenboss_CTB0158-3_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-3_5_08mm_pitch_90deg_terminals
+10172;Camdenboss CTB0158-4;fritzing;CTB01x8;;Camdenboss_CTB0158-4_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-4_5_08mm_pitch_90deg_terminals
+10173;Camdenboss CTB0158-5;fritzing;CTB01x8;;Camdenboss_CTB0158-5_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-5_5_08mm_pitch_90deg_terminals
+10174;Camdenboss CTB0158-6;fritzing;CTB01x8;;Camdenboss_CTB0158-6_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-6_5_08mm_pitch_90deg_terminals
+10175;Camdenboss CTB0158-7;fritzing;CTB01x8;;Camdenboss_CTB0158-7_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-7_5_08mm_pitch_90deg_terminals
+10176;Camdenboss CTB0158-8;fritzing;CTB01x8;;Camdenboss_CTB0158-8_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-8_5_08mm_pitch_90deg_terminals
+10177;Camdenboss CTB0158-9;fritzing;CTB01x8;;Camdenboss_CTB0158-9_5_08mm_pitch_90deg_terminals;;Camdenboss_CTB0158-9_5_08mm_pitch_90deg_terminals
+10178;Cherry MX Keyswitch;fritzing;button;;Cherry-MX-Keyswitch;;Cherry-MX-Keyswitch
+10179;Chirp! Soil Moisture Sensor v2.7.3;fritzing;Soil Moisture Sensors;;ChirpSoilMoistureSensor_v2-7-3_5e0f232f847b53721953b7dbd6838518_9;;ChirpSoilMoistureSensor_v2-7-3_5e0f232f847b53721953b7dbd6838518_9
+10181;Color Sensor Breakout ADJD-S311;fritzing;Color Breakout;;17e42b0f30876b6ca457314cbd7e5847;;17e42b0f30876b6ca457314cbd7e5847
+10182;DB25F;fritzing;Sub-D;;DB25F;;DB25F
+10183;DB25M;fritzing;Sub-D;;DB25Med113b6de2954d12b481954e2ef4e0f7;;DB25Med113b6de2954d12b481954e2ef4e0f7
+10184;DFRobot DFPlayer Mini;fritzing;DFRobot DFPlayer Mini;;DFRobot_DFPlayer_Mini;;DFRobot_DFPlayer_Mini
+10185;PH meter;fritzing;PH sensor;;prefix0000_642e08dceb3d1de4c31ea2bcfb635c6f_1;;prefix0000_642e08dceb3d1de4c31ea2bcfb635c6f_1
+10186;DIP-Relay-D31A;fritzing;Relay;;DIPRelay170495d155b24134b5d3f59be2e098ed;;DIPRelay170495d155b24134b5d3f59be2e098ed
+10187;DRV 8825 Stepper Motor Carrier, High Current;fritzing;Stepper Motor Driver;;DRV8825b0e1e3ce3d3474cd0b68565b7efb3bdaf;;DRV8825b0e1e3ce3d3474cd0b68565b7efb3bdaf
+10188;DS1302;fritzing;RTC;;RevEd_DS1302;;RevEd_DS1302
+10189;DS1307;fritzing;RTC;;RevEd_DS1307;;RevEd_DS1307
+10190;DS18B20 1-Wire Temperature Sensor;fritzing;sensor;;DS18B20_fixed;;DS18B20_fixed
+10191;DS2Y-5-DC5V;fritzing;Relay;;DS2Y5DC5V;;DS2Y5DC5V
+10192;DUO LED RG;fritzing;LED;;DUO_LED_RG;;DUO_LED_RG
+10193;DUO LED RW;fritzing;LED;;DUO_LED_RW_8mm;;DUO_LED_RW_8mm
+10194;Dagu DGServo 9g (End View);fritzing;Dagu DGServo 9g;;Dagu_DGServo_9g_End_view;;Dagu_DGServo_9g_End_view
+10195;Dagu DGServo 9g (Pan and tilt);fritzing;Dagu DGServo 9g;;Dagu_DGServo_9g_Pan_and_tilt;;Dagu_DGServo_9g_Pan_and_tilt
+10196;Dagu DGServo 9g (Top view);fritzing;Dagu DGServo 9g;;Dagu_DGServo_9g_Top_view;;Dagu_DGServo_9g_Top_view
+10197;Dagu DGServo 9g PCB mounting holes;fritzing;Dagu DGServo 9g;;Dagu_DGServo_9g_PCB_mounting_holes;;Dagu_DGServo_9g_PCB_mounting_holes
+10198;Dagu DGServo 9g header (male);fritzing;Dagu DGServo 9g header;;Dagu_DGServo_9g_header_male;;Dagu_DGServo_9g_header_male
+10199;Dagu DGServo 9g header connector (female);fritzing;Dagu DGServo 9g header;;Dagu_DGServo_9g_header_connector_female;;Dagu_DGServo_9g_header_connector_female
+10201;Digital Panel Meter, Voltage, DMS-20PC;fritzing;Fritzing;;7e3598758afd7c1363215b7f0c124af8;;7e3598758afd7c1363215b7f0c124af8
+10202;Dual VNH2SP30 Motor Driver;fritzing;H-bridge motor driver;;DualVNH2311acd0be31c4d7cbd909ecf39e39784;;DualVNH2311acd0be31c4d7cbd909ecf39e39784
+10203;EDGY Analog In;fritzing;Fritzing;;8ca227160f651d06d5d89a6e8ed3a35f;;8ca227160f651d06d5d89a6e8ed3a35f
+10204;EDGY;fritzing;EDGY;;EDGY_motor_control;;EDGY_motor_control
+10206;ESP8266 WiFi Module;fritzing;ESP8266;;ESP8266_7;;ESP8266_7
+10207;ESP8266 WiFi Module;fritzing;ESP8266;;ESP8266_module_antenna;;ESP8266_module_antenna
+10209;Espruino Pico;fritzing;Espruino;;EspruinoPico;;EspruinoPico
+10210;FRM010;fritzing;Serial Interface;;RevEd_FRM010;;RevEd_FRM010
+10211;FRM050;fritzing;Motor Driver;;RevEd_FRM050;;RevEd_FRM050
+10212;FT230XQ;fritzing;USB to serial UART;;FT230XQ_df1159ec8af0eb336d7fbe6068d3aed4_2;;FT230XQ_df1159ec8af0eb336d7fbe6068d3aed4_2
+10216;MBR745 Schottky;fritzing;Semiconductor;;Fairchild_MBR745;;Fairchild_MBR745
+10217;STM32F40x;fritzing;Microcontroller;;Frode_3fbd71bd2aded84aad94c91d960efcc1_1;;Frode_3fbd71bd2aded84aad94c91d960efcc1_1
+10218;Fuse with Handler;fritzing;Fuse;;fuse_with_handler_cff5;;fuse_with_handler_cff5
+10219;128 x 64 Graphic LCD;fritzing;Display;;GLCD128x64;;GLCD128x64
+10223;Gizwits WiFi Witty ESP-12F;fritzing;Gizwits WiFi Witty ESP-12F;;Gizwits_WiFi_Witty_ESP_12F;;Gizwits_WiFi_Witty_ESP_12F
+10224;Bluetooth HC-05 Macho;fritzing;wireless;;HC-05-male_fix;;HC-05-male_fix
+10225;HCMS-29xx;fritzing;LED Display;;0b6deb11c8005423ea8d84452203654d;;0b6deb11c8005423ea8d84452203654d
+10226;HEF4094;fritzing;4000 series;;HEF4094;;HEF4094
+10228;HLK-PM01;fritzing;Power Converters;;HLK-PM01_f3fff412ac55f21b5b3168355aacbaa9_1;;HLK-PM01_f3fff412ac55f21b5b3168355aacbaa9_1
+10229;HLK-PM12;fritzing;power converters;;gersilex_6029df651d2c995e851e966fd50cdd47_2;;gersilex_6029df651d2c995e851e966fd50cdd47_2
+10232;Half breadboard;fritzing;Breadboard;;0152b316-ca6e-11ee-a6fa-8be78db221f8BreadboardModuleID;;0152b316-ca6e-11ee-a6fa-8be78db221f8BreadboardModuleID
+10233;Heltec WiFi LoRa 32 V2;fritzing;Microcontroller Board (ESP32);;Heltec_WiFi_LoRa_32_V2;;Heltec_WiFi_LoRa_32_V2
+10234;HiFive1;fritzing;microcontroller board (arduino);;HiFive1-v3_9a5f35647dae280cf5accd34fb5f0916_3;;HiFive1-v3_9a5f35647dae280cf5accd34fb5f0916_3
+10235;Humidity Temperature Sensor SHT15;fritzing;Humidity Breakout;;bf73a00d2ecd04be25675ebfb2d130c0;;bf73a00d2ecd04be25675ebfb2d130c0
+10236;Humidity and Temperature Sensor RHT03;fritzing;MaxDetect Technology;;Humidity_and_Temperature_Sensor_RHT03_6;;Humidity_and_Temperature_Sensor_RHT03_6
+10237;I2C level shifter bidirectional;fritzing;level shifter;;I2C_level_converter_444e27d4b4b231371fe2ccfc428902c1_1;;I2C_level_converter_444e27d4b4b231371fe2ccfc428902c1_1
+10238;IFR520 MOS module;fritzing;mosfet driver module;;IRF520_mos_module_7115327c8b8b62b1ba195a98bd66e077_5;;IRF520_mos_module_7115327c8b8b62b1ba195a98bd66e077_5
+10243;IchigoJam T;fritzing;CPU board (IchigoJam T);;IchigoJamT;;IchigoJamT
+10244;BLDC-SHIELD_IFX007T;fritzing;Motor Driver;;Infineon_BLDC-SHIELD_IFX007T;;Infineon_BLDC-SHIELD_IFX007T
+10245;CY8CKIT-062S2-AI;fritzing;Microcontroller;;Infineon_CY8CKIT-062S2-AI;;Infineon_CY8CKIT-062S2-AI
+10246;CY8CPROTO-062-4343W;fritzing;PSOC™ 62x8 Microcontroller,PSOC™ 62xA Microcontroller,PSOC™ 61x8 Microcontroller,PSOC™ 61xA Microcontroller,AIROC™ CYW4343W Wi-Fi+Bluetooth® Combo;;Infineon_CY8CPROTO-062-4343W;;Infineon_CY8CPROTO-062-4343W
+10247;H-BRIDGE_KIT2GO;fritzing;Motor Driver;;Infineon_H-BRIDGE_KIT2GO;;Infineon_H-BRIDGE_KIT2GO
+10248;KIT_XMC11_BOOT_001;fritzing;Microcontroller;;Infineon_KIT_XMC11_BOOT_001;;Infineon_KIT_XMC11_BOOT_001
+10249;KIT_XMC14_2GO;fritzing;"Microcontroller ; XMC 1400";;KIT_XMC14_2GO;;KIT_XMC14_2GO
+10250;INFINEON_KIT_XMC47_RELAX_V1;fritzing;Microcontroller;;INFINEON_KIT_XMC47_RELAX_V1;;INFINEON_KIT_XMC47_RELAX_V1
+10251;MY_IOT_ADAPTER;fritzing;Security;;Infineon_MY_IOT_ADAPTER;;Infineon_MY_IOT_ADAPTER
+10252;Infineon_Infineon_TLE493D-P2B6_MS2GO;fritzing;Sensors;;Infineon_TLE493D-P2B6_MS2GO;;Infineon_TLE493D-P2B6_MS2GO
+10253;InvenSense MPU6050;fritzing;sensor;;MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9;;MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9
+10254;JST-03JQ-BT;fritzing;JST connector;;JST-JQ-BT;;JST-JQ-BT
+10255;JST-B3P-VH;fritzing;JST VH Pin Header;;JST-B3P-VH;;JST-B3P-VH
+10256;JST-VHR-3N;fritzing;JST VH Pin Header;;JST-VHR-3N;;JST-VHR-3N
+10259;KA78R05 Low Dropout Voltage Regulator;fritzing;Voltage Regulator;;KA78R05L035700a2cdcd47b284953d1e7f90f4bd;;KA78R05L035700a2cdcd47b284953d1e7f90f4bd
+10260;L293D;fritzing;Motor Driver;;RevEd_L293D;;RevEd_L293D
+10262;LDH-45-350B;fritzing;LED Driver;;LDH-45-350B;;LDH-45-350B
+10263;Photocell (LDR);fritzing;Photo-Resistor;;2010BBCD20113PhotocellModuleID;;2010BBCD20113PhotocellModuleID
+10264;LED Tactile Button Breakout v10;fritzing;LED Tactile Button Breakout;;Button-LED-Breakout-v10;;Button-LED-Breakout-v10
+10265;Red LED - 3mm;fritzing;LED;;3mmColorLEDModuleID;;3mmColorLEDModuleID
+10266;Red LED - 5mm;fritzing;LED;;LED-genedb611bf8177f41ac9c325217070f0c62ColorLEDModuleID;;LED-genedb611bf8177f41ac9c325217070f0c62ColorLEDModuleID
+10267;LED Dot Matrix 18mm (0.7 INCH);fritzing;LED Display;;LED_Matrix_Kingbright_TA07-11;;LED_Matrix_Kingbright_TA07-11
+10268;LED Dot Matrix 18mm (0.7 INCH);fritzing;LED Display;;LED_Matrix_Kingbright_TC07-11;;LED_Matrix_Kingbright_TC07-11
+10269;Prolight RGB 3 Watt Star;fritzing;LED module;;Prolight RGB 3 Watt Star;;Prolight RGB 3 Watt Star
+10270;LM124-324 Quad Opamp;fritzing;Quad Opamp;;849f978c8022bc21e03c01a989238882;;849f978c8022bc21e03c01a989238882
+10271;Quad Comparator;fritzing;LM2xx 4x4 input Quad Comparator;;LM239_383e0df5e7311423c672919352eb812d_8;;LM239_383e0df5e7311423c672919352eb812d_8
+10273;LTC3105;fritzing;DC/DC converter;;LTC3105;;LTC3105
+10276;LHi958;fritzing;sensors;;lhi958;;lhi958
+10290;Lilypad Vibe Motor;fritzing;microcontroller board (lilypad);;LilyPad Vibe Motor;;LilyPad Vibe Motor
+10292;M5450 LED Driver;fritzing;IC;;M5450_LED_Driver;;M5450_LED_Driver
+10296;Altitude/Pressure Sensor - MPL3115A2 Breakout;fritzing;Weather;;MPL3115A2;;MPL3115A2
+10298;MPX2010 pressure sensor;fritzing;Motorola;;d63bf67236bb974ced6c30c1d9f152a9_18;;d63bf67236bb974ced6c30c1d9f152a9_18
+10299;MPX4250AP pressure sensor;fritzing;Motorola;;MPX4250AP_60bfc397c54bae166e67461339be2ca8_4;;MPX4250AP_60bfc397c54bae166e67461339be2ca8_4
+10301;Meadow F7 Micro;fritzing;Meadow F7;;Meadow_F7_1;;Meadow_F7_1
+10304;Micro Python pyboard;fritzing;Microcontroller;;Micro-Python-pyboard-PYBv10b_fix;;Micro-Python-pyboard-PYBv10b_fix
+10305;MicroCrossDVI connector molex;fritzing;Display Connector;;MicroCrossDVI_connector_molex;;MicroCrossDVI_connector_molex
+10307;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0219_smd-2p-h;;Molex-Picoblade-53261-0219_smd-2p-h
+10308;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0319_smd-3p-h;;Molex-Picoblade-53261-0319_smd-3p-h
+10309;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0419_smd-4p-h;;Molex-Picoblade-53261-0419_smd-4p-h
+10310;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0519_smd-5p-h;;Molex-Picoblade-53261-0519_smd-5p-h
+10311;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0619_smd-6p-h;;Molex-Picoblade-53261-0619_smd-6p-h
+10312;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0719_smd-7p-h;;Molex-Picoblade-53261-0719_smd-7p-h
+10313;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53261-0819_smd-8p-h;;Molex-Picoblade-53261-0819_smd-8p-h
+10314;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0271_smd-2p-v;;Molex-Picoblade-53398-0271_smd-2p-v
+10315;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0371_smd-3p-v;;Molex-Picoblade-53398-0371_smd-3p-v
+10316;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0471_smd-4p-v;;Molex-Picoblade-53398-0471_smd-4p-v
+10317;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0571_smd-5p-v;;Molex-Picoblade-53398-0571_smd-5p-v
+10318;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0671_smd-6p-v;;Molex-Picoblade-53398-0671_smd-6p-v
+10319;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0771_smd-7p-v;;Molex-Picoblade-53398-0771_smd-7p-v
+10320;Molex Picoblade Series Header;fritzing;Molex Picoblade;;Molex-Picoblade-53398-0871_smd-8p-v;;Molex-Picoblade-53398-0871_smd-8p-v
+10327;NRF24L01+ Breakout Board;fritzing;2.4ghz transceiver;;NRF24L01+_breakout;;NRF24L01+_breakout
+10328;NRF24L01;fritzing;radio;;NRF24L01_fix;;NRF24L01_fix
+10329;Netduino;fritzing;Microcontroller Board (Netduino);;42D46DE18C0F4AD2B55547E24C93125A;;42D46DE18C0F4AD2B55547E24C93125A
+10330;Netduino Mini;fritzing;Microcontroller Board (Netduino);;37E5C8D507334A9E94A6DE1EBB3D272F;;37E5C8D507334A9E94A6DE1EBB3D272F
+10331;Netduino Plus;fritzing;Microcontroller Board (Netduino);;710CCDDF9B0340C2977584EE6F1F98F7;;710CCDDF9B0340C2977584EE6F1F98F7
+10332;Netduino Plus2;fritzing;Microcontroller Board (Netduino);;Netduino_plus_2;;Netduino_plus_2
+10333;Aries 28-6574-10 28W ZIF Socket;fritzing;Socket;;f8477da496e76ed482ce093edb0a6933;;f8477da496e76ed482ce093edb0a6933
+10335;OMRON PCB Power Relay – G5LE;fritzing;relay;;144096d13637627703324c683e3211ec_40;;144096d13637627703324c683e3211ec_40
+10336;RELAY;fritzing;Relay;;OmronG5V68f766ba7b39403faf52f76998823b5d;;OmronG5V68f766ba7b39403faf52f76998823b5d
+10339;TLP621;fritzing;Optocoupler;;Opt-TLP621;;Opt-TLP621
+10340;PCF8574;fritzing;pcf8574;;PCF8574A_f92705dc5bbcb278fb8f55ff08c7872a_1;;PCF8574A_f92705dc5bbcb278fb8f55ff08c7872a_1
+10341;PCM;fritzing;FRC PCM;;PCM_1;;PCM_1
+10342;PDP;fritzing;FRC PDP;;PDP_1;;PDP_1
+10343;Photon;fritzing;microcontroller board (arduino compatible);;PHOTON_fix;;PHOTON_fix
+10344;PICAXE-08;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_08;;RevEd_PICAXE_08
+10345;PICAXE-08M;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_08M;;RevEd_PICAXE_08M
+10346;PICAXE-14M;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_14M;;RevEd_PICAXE_14M
+10347;PICAXE-18;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_18;;RevEd_PICAXE_18
+10348;PICAXE-18A;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_18A;;RevEd_PICAXE_18A
+10349;PICAXE-18M;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_18M;;RevEd_PICAXE_18M
+10350;PICAXE-18X;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_18X;;RevEd_PICAXE_18X
+10351;PICAXE-20M;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_20M;;RevEd_PICAXE_20M
+10352;PICAXE-20X2;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_20X2;;RevEd_PICAXE_20X2
+10353;PICAXE-28;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28;;RevEd_PICAXE_28
+10354;PICAXE-28A;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28A;;RevEd_PICAXE_28A
+10355;PICAXE-28X;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28X;;RevEd_PICAXE_28X
+10356;PICAXE-28X1;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28X1;;RevEd_PICAXE_28X1
+10357;PICAXE-28X2;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28X2;;RevEd_PICAXE_28X2
+10358;PICAXE-28X2-3V;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_28X2_3V;;RevEd_PICAXE_28X2_3V
+10359;PICAXE-40X;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_40X;;RevEd_PICAXE_40X
+10360;PICAXE-40X1;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_40X1;;RevEd_PICAXE_40X1
+10361;PICAXE-40X2;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_40X2;;RevEd_PICAXE_40X2
+10362;PICAXE-40X2-3V;fritzing;Microcontroller Board (PICAXE);;RevEd_PICAXE_40X2_3V;;RevEd_PICAXE_40X2_3V
+10363;PIC 16F877A;fritzing;Microcontroller Board (PICAXE);;83fdcaa81d3a1b40d252954136f96f24;;83fdcaa81d3a1b40d252954136f96f24
+10365;Peppermill Power Board;fritzing;Fritzing;;cb9c6041c0b15c9c1a63560527d7693a;;cb9c6041c0b15c9c1a63560527d7693a
+10366;PocketBeagle;fritzing;Computer;;PocketBeagle;;PocketBeagle
+10368;Power plug;fritzing;Power Plug;;d8f570d723ea4d14f9b61b34575a9699;;d8f570d723ea4d14f9b61b34575a9699
+10369;PowerBoost 500 Charger;fritzing;PowerBoost;;PowerBoost 500C - Adafruit;;PowerBoost 500C - Adafruit
+10377;Round Pushbutton;fritzing;Switch - 2 pin;;33b94ebdb1ef4e7cf0f8425956cfca60;;33b94ebdb1ef4e7cf0f8425956cfca60
+10379;RFM12B Transceiver DIP Package;fritzing;RFM12;;2bbfed89356b4ec4a94ac6cee00e301f;;2bbfed89356b4ec4a94ac6cee00e301f
+10380;RFM12b HopeRF Transceiver;fritzing;RFM12B Transreceiver;;RFM12b_hope_fix;;RFM12b_hope_fix
+10381;RFM23BP;fritzing;lehoop;;RFM23BP;;RFM23BP
+10382;RFduino SMD;fritzing;rfduino;;RFduinoSMD_fix;;RFduinoSMD_fix
+10384;RJ45-TRXCOM;fritzing;RJ;;RJ45_TRXCOM;;RJ45_TRXCOM
+10386;RS Pro 1-row ab male 32 pins;fritzing;RS Pro;;RS_Pro_32_1-row_ab_male;;RS_Pro_32_1-row_ab_male
+10387;RS Pro 1-row straight female 32 pins;fritzing;RS Pro;;RS_Pro_32_1-row_straight_female;;RS_Pro_32_1-row_straight_female
+10388;Raspberry Pi 3;fritzing;cpu board (raspberry pi);;raspberry_pi_3_rev-1.2;;raspberry_pi_3_rev-1.2
+10389;Raspberry Pi 2;fritzing;CPU Board (Raspberry Pi);;Raspberry_Pi_2_v1.1;;Raspberry_Pi_2_v1.1
+10390;Raspberry Pi A;fritzing;CPU Board (Raspberry Pi);;Raspberry Pi A;;Raspberry Pi A
+10391;Raspberry Pi B rev1;fritzing;CPU Board (Raspberry Pi);;Raspberry Pi B(rev1);;Raspberry Pi B(rev1)
+10392;Raspberry Pi B rev2;fritzing;CPU Board (Raspberry Pi);;Raspberry Pi B(rev2);;Raspberry Pi B(rev2)
+10393;Raspberry Pi B+;fritzing;CPU Board (Raspberry Pi);;Raspberry Pi B+;;Raspberry Pi B+
+10394;Raspberry Pi Zero;fritzing;cpu board (raspberry pi);;Raspberry_Pi_Zero_rev1.1;;Raspberry_Pi_Zero_rev1.1
+10395;Real Time Clock Module - DS1307 RTC Breakout Board;fritzing;Real Time Clock Breakout;;Real_Time_Clock_Module___DS1307_RTC_Breakout_Board;;Real_Time_Clock_Module___DS1307_RTC_Breakout_Board
+10396;Rectifier Diode 10A;fritzing;diode;;P1000K_laydown;;P1000K_laydown
+10397;P1000K;fritzing;diode;;P1000K_standup;;P1000K_standup
+10398;RioRand LM2596;fritzing;converter;;RioRand_LM2596_94ce9810d0922bc731e2f315085d46ab_1;;RioRand_LM2596_94ce9810d0922bc731e2f315085d46ab_1
+10399;Rotary Encoder;fritzing;rotary encoder;;alps_stec12e07_fix;;alps_stec12e07_fix
+10400;Rotary_Switch_12x1;fritzing;switch;;Rotary_Switch_12x1_6ea97bf52c0dd3f7e91820cbb831579b_2;;Rotary_Switch_12x1_6ea97bf52c0dd3f7e91820cbb831579b_2
+10402;Square Pushbutton;fritzing;Switch - 2 pin;;f75fce820d6290130b78084babcfe946;;f75fce820d6290130b78084babcfe946
+10403;S1133 Si Photodiode;fritzing;Photodiode;;S1133;;S1133
+10404;SCW05B-05;fritzing;DC-DC Converter;;SCW05B05;;SCW05B05
+10407;SIM800L;fritzing;GSM;;SIM800L_ffc8b43381ee538161803713ee68337c_5;;SIM800L_ffc8b43381ee538161803713ee68337c_5
+10409;StrawberryLinux SHT25 Sensor module;fritzing;SHT;;SL-SHT-25-DIP_0764396493207601fe5d973e55dd9b62_13;;SL-SHT-25-DIP_0764396493207601fe5d973e55dd9b62_13
+10410;StrawberryLinux SHT25 Sensor module;fritzing;SHT;;SL-SHT-25-RealSize_4be6181ca26c416ea6944fbbfc5094eb_2;;SL-SHT-25-RealSize_4be6181ca26c416ea6944fbbfc5094eb_2
+10411;SM130;fritzing;Tranceiver;;SM130_fix;;SM130_fix
+10412;24LC01;fritzing;EEPROM;;afdgarRevEd_24LC01;;afdgarRevEd_24LC01
+10413;74HC595 SMD;fritzing;Logic IC;;a7b011d4-01c1-4879-bb6a-93483b7c211c4;;a7b011d4-01c1-4879-bb6a-93483b7c211c4
+10414;AD5206 Digital Potentiometer;fritzing;IC-Poti;;c7acdd26ccb2e7e05c0ayxcva975c0afdsaPotentiometerModuleID;;c7acdd26ccb2e7e05c0ayxcva975c0afdsaPotentiometerModuleID
+10415;NPN-Transistor;fritzing;Bipolar Transistor;;d91235e0-47e7-407c-ae93-15b2e2c482c8;;d91235e0-47e7-407c-ae93-15b2e2c482c8
+10416;PNP-Transistor;fritzing;Bipolar Transistor;;d3c0d44a-0983-4dc2-8ac1-95b91148f82a;;d3c0d44a-0983-4dc2-8ac1-95b91148f82a
+10417;DS1302;fritzing;RTC;;asdfRevEd_DS1302;;asdfRevEd_DS1302
+10418;Rectifier Diode;fritzing;Diode;;4a300fed-afa9-4e78-a643-ec209be7e3b8;;4a300fed-afa9-4e78-a643-ec209be7e3b8
+10419;Rectifier Diode;fritzing;Diode;;rectifier do-213aa;;rectifier do-213aa
+10420;Schottky Diode;fritzing;Diode;;e92ccfe0-3e83-4646-89d9-916162578685;;e92ccfe0-3e83-4646-89d9-916162578685
+10421;Zener Diode;fritzing;Diode;;439632e4-b865-415e-9bda-daf63cb97dbcZenerDiodeModuleID;;439632e4-b865-415e-9bda-daf63cb97dbcZenerDiodeModuleID
+10424;Blue smd LED;fritzing;LED;;603ColorLEDModuleID;;603ColorLEDModuleID
+10425;Blue smd LED;fritzing;LED;;805ColorLEDModuleID;;805ColorLEDModuleID
+10426;Blue smd LED;fritzing;LED;;1206ColorLEDModuleID;;1206ColorLEDModuleID
+10429;Basic FET N-Channel;fritzing;FET-Transistor;;034578dd-8cbd-41f9-a9c1-5aee236347ce;;034578dd-8cbd-41f9-a9c1-5aee236347ce
+10430;Basic FET N-Channel;fritzing;FET-Transistor;;034578dd-8cbd-41f9-a9c1-5aee236347ce-DPak;;034578dd-8cbd-41f9-a9c1-5aee236347ce-DPak
+10431;555 Timer;fritzing;Timer IC;;1001AAfdgfgcAB555Timer;;1001AAfdgfgcAB555Timer
+10432;Basic FET P-Channel;fritzing;FET-Transistor;;2c9e5d66-f353-4a21-8f61-adcea17c88ca;;2c9e5d66-f353-4a21-8f61-adcea17c88ca
+10433;Basic FET P-Channel;fritzing;FET-Transistor;;2c9e5d66-f353-4a21-8f61-adcea17c88ca-DPak;;2c9e5d66-f353-4a21-8f61-adcea17c88ca-DPak
+10442;SO-28W;fritzing;Generic IC;;SO-28W;;SO-28W
+10444;SO-32W;fritzing;Generic IC;;SO-32W;;SO-32W
+10446;SO-36w;fritzing;Generic IC;;SO-36w;;SO-36w
+10447;SO-36x;fritzing;Generic IC;;SO-36x;;SO-36x
+10450;SO08w;fritzing;Generic IC;;SO08w;;SO08w
+10451;SO14;fritzing;Generic IC;;SO14;;SO14
+10454;SO16w;fritzing;Generic IC;;SO16w;;SO16w
+10466;ULN2003A;fritzing;Darlington Transistor Driver;;adsfRevEd_ULN2003A;;adsfRevEd_ULN2003A
+10467;Voltage Regulator - 5V;fritzing;Voltage Regulator;;1238DBdfgDC00-vofdghfhjaer;;1238DBdfgDC00-vofdghfhjaer
+10468;atmega168 smd;fritzing;Microcontroller;;C74DAFDC-B12B-4759-AC52-27344fdgsfA2C2209;;C74DAFDC-B12B-4759-AC52-27344fdgsfA2C2209
+10469;Crystal;fritzing;oscillator;;SMDCrystalModuleID;;SMDCrystalModuleID
+10470;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID;;9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID
+10471;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID;;f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID
+10472;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID;;e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID
+10473;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID;;fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID
+10474;Inductor;fritzing;air-core inductor;;603InductorModuleID;;603InductorModuleID
+10475;Inductor;fritzing;air-core inductor;;805InductorModuleID;;805InductorModuleID
+10476;Inductor;fritzing;air-core inductor;;1206InductorModuleID;;1206InductorModuleID
+10477;LM 358 Dual Op-Amp;fritzing;Op-Amp IC;;c27f4ada-fa5c-46ad-9946-a7defxyg687faba7;;c27f4ada-fa5c-46ad-9946-a7defxyg687faba7
+10478;Ceramic Capacitor;fritzing;Capacitor [bidirectional];;a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID;;a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID
+10479;Ceramic Capacitor;fritzing;Capacitor [bidirectional];;75f728f5-a5d6-435d-8790-d57fd4f5cafeCapacitorModuleID;;75f728f5-a5d6-435d-8790-d57fd4f5cafeCapacitorModuleID
+10480;Ceramic Capacitor;fritzing;Capacitor [bidirectional];;1e1cbd15-a784-4e41-a3e7-fd0ce4380a2cCapacitorModuleID;;1e1cbd15-a784-4e41-a3e7-fd0ce4380a2cCapacitorModuleID
+10481;Pushbutton;fritzing;Switch;;20A9BBasdfEEasdf34_ST;;20A9BBasdfEEasdf34_ST
+10482;220 Ω Resistor;fritzing;Resistor;;SparkFun-Passives-RESISTOR-0402-ResistorModuleID;;SparkFun-Passives-RESISTOR-0402-ResistorModuleID
+10483;220 Ω Resistor;fritzing;Resistor;;lijaenargnn-ResistorModuleID;;lijaenargnn-ResistorModuleID
+10484;220 Ω Resistor;fritzing;Resistor;;lijae56546nar346gnn-ResistorModuleID;;lijae56546nar346gnn-ResistorModuleID
+10485;220 Ω Resistor;fritzing;Resistor;;lijaeag5654yx6narfd346gnn-ResistorModuleID;;lijaeag5654yx6narfd346gnn-ResistorModuleID
+10486;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;fd80c64b-5cb0-4ae6-8254-6db49f6504ebCapacitorModuleID;;fd80c64b-5cb0-4ae6-8254-6db49f6504ebCapacitorModuleID
+10487;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;6c575724-27cc-446c-a1f0-febb6321a5c9CapacitorModuleID;;6c575724-27cc-446c-a1f0-febb6321a5c9CapacitorModuleID
+10488;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;89068509-60af-45bf-a80d-a6a3b79f787fCapacitorModuleID;;89068509-60af-45bf-a80d-a6a3b79f787fCapacitorModuleID
+10489;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;788a4e21-da42-4423-b1af-fcd61c29b057CapacitorModuleID;;788a4e21-da42-4423-b1af-fcd61c29b057CapacitorModuleID
+10490;Hex Inverter Schmitt Trigger SN74HC14;fritzing;Inverter Schmitt Trigger;;27369186df1356095c40b1ee42161406;;27369186df1356095c40b1ee42161406
+10491;SN74LS14N;fritzing;74xx Series;;6c827eae3a7dcd0ffcc417254b4159b0;;6c827eae3a7dcd0ffcc417254b4159b0
+10492;SN74LS20N;fritzing;74xx Series;;961807c738804558a7a2-403120c513dc;;961807c738804558a7a2-403120c513dc
+10493;SN74LS21N;fritzing;74xx Series;;f5a254ffda17133e1a1e658278e5abce;;f5a254ffda17133e1a1e658278e5abce
+10494;SN74LS32N;fritzing;74xx Series;;37cd03ff9ef946e7aa6617af82fc08fa;;37cd03ff9ef946e7aa6617af82fc08fa
+10495;SN74LVC2G14DBVR;fritzing;inverting schmitt trigger;;SN74LVC2G14DBVR_fdd88c7268b73ebcc4ab7e9b12fb8353_2;;SN74LVC2G14DBVR_fdd88c7268b73ebcc4ab7e9b12fb8353_2
+10496;Spark Core (v1.0);fritzing;microcontroller board (arduino compatible);;SPARKCORE_v1_fix;;SPARKCORE_v1_fix
+10497;STM32F103;fritzing;IC;;22b3bd892734fe28cfbcd54edd4c2a6a;;22b3bd892734fe28cfbcd54edd4c2a6a
+10498;STM32F103C8T6 blue mini board;fritzing;microcontroller board (blue pill);;STM32F103C8T6_blue_mini_db4c63b0e434949d3cc651e6f45c9298_3;;STM32F103C8T6_blue_mini_db4c63b0e434949d3cc651e6f45c9298_3
+10499;STM32 Nucleo boards;fritzing;NucleoBoard;;STM32_Nucleo_board;;STM32_Nucleo_board
+10500;LinkIt ONE board;fritzing;microcontroller board (seed studio);;Linit_One_Board_94e356fb7a34b9386a6476cf67d34c6a_12;;Linit_One_Board_94e356fb7a34b9386a6476cf67d34c6a_12
+10501;Sharp PC817;fritzing;Optocoupler;;PC817_a466caa54dc5d95f2da2ae11f1fcef1b_3;;PC817_a466caa54dc5d95f2da2ae11f1fcef1b_3
+10502;Sharp PC847X;fritzing;Optocoupler;;PC847X_7eb43b60a64029b53561d2a746e15e5e_1;;PC847X_7eb43b60a64029b53561d2a746e15e5e_1
+10505;Sony's Spresense Extension Board;fritzing;Spresense;;Sony_Spresense_Extension_CXD5602PWBEXT1_002;;Sony_Spresense_Extension_CXD5602PWBEXT1_002
+10506;Sony's Spresense Camera Board;fritzing;Spresense;;Sony_Spresense_CXD5602PWDCAM1_002;;Sony_Spresense_CXD5602PWDCAM1_002
+10507;Sony's Spresense LTE Extension Board;fritzing;Spresense;;SonySpresense_CXD5602PWBLM1_003;;SonySpresense_CXD5602PWBLM1_003
+10508;Sony's Spresense Main Board;fritzing;Spresense;;Sony_Spresense_CXD5602PWDMAIN1_003;;Sony_Spresense_CXD5602PWDMAIN1_003
+10518;SparkFun IMU Breakout - MPU-9250;fritzing;IMU Sensor;;SparkfunIMUBreakoutMPU-9250;;SparkfunIMUBreakoutMPU-9250
+10519;SparkFun RPI-1031 Tilt-a-Whirl Breakout;fritzing;SparkFun Breakout Boards;;Sparkfun_TiltaWhirl;;Sparkfun_TiltaWhirl
+10520;RM-series Subminiature Rotary Switch;fritzing;rotary switch;;Subminiature_Rotary_Switch_RM-series;;Subminiature_Rotary_Switch_RM-series
+10522;RELAY;fritzing;TE General Purpose Relays;;TE_RELAY;;TE_RELAY
+10523;TI Launchpad MSP430G2;fritzing;microcontroller board (texas instruments);;ti_launchpad-rev1.5;;ti_launchpad-rev1.5
+10525;TPA2000D1 Audio Amplifier;fritzing;Amplifier IC;;1de0685180965d3848aca197945d624e;;1de0685180965d3848aca197945d624e
+10526;TPA2000D1 Audio Amplifier;fritzing;Amplifier IC;;5613072d61faed3e547f73435c9afc67;;5613072d61faed3e547f73435c9afc67
+10527;TPA2000D1 Audio Amplifier;fritzing;Amplifier IC;;0c318f344d393b9643efec3bcc0a8fc1;;0c318f344d393b9643efec3bcc0a8fc1
+10529;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;fritzing;Taiway 100 series Switch;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch
+10530;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;fritzing;Taiway 100 series Switch;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_actuator;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_actuator
+10531;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;fritzing;Taiway 100 series Switch;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_body;;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_body
+10532;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;fritzing;Taiway 100 series Switch;;Taiway-100-SP-X-T1-X-X-B1-M2_SPDT_miniature_toggle_switch;;Taiway-100-SP-X-T1-X-X-B1-M2_SPDT_miniature_toggle_switch
+10533;Talon SRX;fritzing;FRC;;TalonSRX_1;;TalonSRX_1
+10534;Teensy++ 2.0;fritzing;Microcontroller Board (Teensy);;288ea56ea458fbe4774256402d9b0e34;;288ea56ea458fbe4774256402d9b0e34
+10535;Teensy 2.0;fritzing;Microcontroller Board (Teensy);;a0bc75e3536cc51ac28b344cead00745;;a0bc75e3536cc51ac28b344cead00745
+10536;Teensy 3.0;fritzing;microcontroller board (teensy);;Teensy3.0+pads;;Teensy3.0+pads
+10537;Teensy 3.0;fritzing;microcontroller board (teensy);;Teensy3.0;;Teensy3.0
+10538;Textile Pushbutton;fritzing;Textile Sensor;;4d1eb8f243c1aba7afe676122ea516cc_2;;4d1eb8f243c1aba7afe676122ea516cc_2
+10539;Tilt Switch;fritzing;Tilt Switch;;d206ca0d70364191f0b3fd30d5e53c5d;;d206ca0d70364191f0b3fd30d5e53c5d
+10543;ULN2003A;fritzing;Darlington Transistor Driver;;RevEd_ULN2003A;;RevEd_ULN2003A
+10544;ULN2803A;fritzing;Darlington Transistor Driver;;RevEd_ULN2803A;;RevEd_ULN2803A
+10545;US-100 Ultrasonic Distance Sensor;fritzing;distance sensor;;US-100;;US-100
+10546;USB connector;fritzing;USB Connector;;5e3b9f7a14a1627168e700bfc9a03b3c;;5e3b9f7a14a1627168e700bfc9a03b3c
+10548;VRM;fritzing;frc;;VRM_1;;VRM_1
+10549;WIZ820io;fritzing;networkmodule;;WIZ820io_fix;;WIZ820io_fix
+10550;WeIO;fritzing;microcontroller board;;FINALWEIO_ff7656622014dbb325626f2fefde52eb_1;;FINALWEIO_ff7656622014dbb325626f2fefde52eb_1
+10551;WeMos D1 Mini 1 Button Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_1_Button_Shield_no_headers;;WeMos_D1_Mini_1_Button_Shield_no_headers
+10552;WeMos D1 Mini Battery Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Battery_Shield_no_headers;;WeMos_D1_Mini_Battery_Shield_no_headers
+10553;WeMos D1 Mini Dual Base Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Dual_Base_Shield_no_headers;;WeMos_D1_Mini_Dual_Base_Shield_no_headers
+10554;WeMos D1 Mini Micro SD Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Micro_SD_Shield_no_headers;;WeMos_D1_Mini_Micro_SD_Shield_no_headers
+10555;WeMos D1 Mini Motor Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Motor_Shield_no_headers;;WeMos_D1_Mini_Motor_Shield_no_headers
+10556;WeMos D1 Mini OLED Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_OLED_Shield_no_headers;;WeMos_D1_Mini_OLED_Shield_no_headers
+10557;WeMos D1 Mini Protoboard Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Protoboard_Shield_no_headers;;WeMos_D1_Mini_Protoboard_Shield_no_headers
+10558;WeMos D1 Mini Relay Shield V2;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Relay_Shield_V2_no_headers;;WeMos_D1_Mini_Relay_Shield_V2_no_headers
+10559;WeMos D1 Mini Relay Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_Relay_Shield_no_headers;;WeMos_D1_Mini_Relay_Shield_no_headers
+10560;WeMos D1 Mini WS2812B RGB Shield;fritzing;WeMos D1 Mini Shield;;WeMos_D1_Mini_WS2812B_RGB_Shield_no_headers;;WeMos_D1_Mini_WS2812B_RGB_Shield_no_headers
+10561;WeMos D1 Mini;fritzing;WeMos D1 Mini;;WeMos_D1_mini_fixed;;WeMos_D1_mini_fixed
+10562;WeMos D1 Mini;fritzing;WeMos D1 Mini;;WeMos_D1_mini_male_headers_above_fix;;WeMos_D1_mini_male_headers_above_fix
+10565;Wiring S;fritzing;Microcontroller Board (Wiring);;b7c86ac27f1d86eafa64253206dff603;;b7c86ac27f1d86eafa64253206dff603
+10567;DC_DC_XL4016;fritzing;dc-dc convertor;;xl4016_34b86ee4d060887cc6ea26a024730a87_1;;xl4016_34b86ee4d060887cc6ea26a024730a87_1
+10568;YumoE6B2;fritzing;rotary encoder;;YumoE6B2_1;;YumoE6B2_1
+10570;Aisler Cloud;fritzing;Donut;;aisler_cloud_donuts;;aisler_cloud_donuts
+10571;Breakout Board for Electret Microphone;fritzing;Microphone Breakout;;amplifiec282e335760549a2a23809e026cc5450;;amplifiec282e335760549a2a23809e026cc5450
+10572;APZ3013PI;fritzing;voltage regulator;;aoz3013pi_0671c5779d4831e9bb583672ac1d7afe_1;;aoz3013pi_0671c5779d4831e9bb583672ac1d7afe_1
+10573;APZ3018PI;fritzing;voltage regulator;;aoz3018pi_4b4d7335497bbf379c232d88829b4eaf_1;;aoz3018pi_4b4d7335497bbf379c232d88829b4eaf_1
+10574;Arduino Intel Galileo Shield/2 PCB;fritzing;Plain Vanilla PCB;;pcb-arduino-intel-galileo-half-pcb;;pcb-arduino-intel-galileo-half-pcb
+10575;Arduino Intel Galileo Shield PCB;fritzing;Plain Vanilla PCB;;pcb-arduino-intel-galileo-pcb;;pcb-arduino-intel-galileo-pcb
+10576;Arduino Mega Shield PCB;fritzing;Plain Vanilla PCB;;one_layer_Arduino_Mega_R3_PCB;;one_layer_Arduino_Mega_R3_PCB
+10577;Arduino Mega Shield PCB;fritzing;Plain Vanilla PCB;;Arduino_Mega_Rev3_PCB;;Arduino_Mega_Rev3_PCB
+10578;Arduino Shield PCB;fritzing;Plain Vanilla PCB;;423120090505;;423120090505
+10579;Arduino Shield PCB;fritzing;Plain Vanilla PCB;;pcb-arduino-r3-shield;;pcb-arduino-r3-shield
+10580;Arduino R4 Shield PCB;fritzing;Plain Vanilla PCB;;pcb-arduino-r4wifi-shield;;pcb-arduino-r4wifi-shield
+10582;Arduino Uno (Rev3);fritzing;microcontroller board (arduino);;arduino_Uno_Rev3(fix);;arduino_Uno_Rev3(fix)
+10583;Arduino Yun;fritzing;microcontroller board (arduino);;arduino_Yun(rev1)_v1;;arduino_Yun(rev1)_v1
+10584;Arduino Mega Sensor Shield v2.0;fritzing;arduino shield;;arduino_mega_sensor_shield_v20_bd1049fc611e766457ee7b1378778293_10;;arduino_mega_sensor_shield_v20_bd1049fc611e766457ee7b1378778293_10
+10585;Arduino Uno (Rev3) - ICSP;fritzing;microcontroller board (arduino);;arduino_uno(rev3)-icsp_only;;arduino_uno(rev3)-icsp_only
+10586;Arduino Uno (Rev3) - ICSP;fritzing;microcontroller board (arduino);;arduino_uno(rev3)-icsp;;arduino_uno(rev3)-icsp
+10587;Conductivity Circuit;fritzing;Conductivity;;atlas-sientific_Conductivity Circuit;;atlas-sientific_Conductivity Circuit
+10588;D.O. Circuit;fritzing;"Dissolved
+Oxygen";;atlas-sientific_D.O. Circuit;;atlas-sientific_D.O. Circuit
+10589;Debugger;fritzing;Connector;;atlas-sientific_Debugger;;atlas-sientific_Debugger
+10590;ENV-32X Flash Memory Data Logger;fritzing;Memory;;atlas-sientific_ENV-32X;;atlas-sientific_ENV-32X
+10591;FLO-30 Circuit;fritzing;Flow;;atlas-sientific_FLO-30 Circuit;;atlas-sientific_FLO-30 Circuit
+10592;ORP Circuit;fritzing;ORP;;atlas-sientific_ORP Circuit;;atlas-sientific_ORP Circuit
+10593;PWR-SNS;fritzing;Power;;atlas-sientific_PWR-SNS;;atlas-sientific_PWR-SNS
+10594;Pre-Assembled Female BNC;fritzing;Atlas;;atlas-sientific_Pre-AssembledFemaleBNC;;atlas-sientific_Pre-AssembledFemaleBNC
+10595;RJ-11 Connector with Breakout Board;fritzing;Flow;;atlas-sientific_RJ-11;;atlas-sientific_RJ-11
+10596;Serial Port Connector;fritzing;Connector;;atlas-sientific_Serial Port Connector;;atlas-sientific_Serial Port Connector
+10597;pH Circuit;fritzing;pH;;atlas-sientific_pH Circuit;;atlas-sientific_pH Circuit
+10598;atmega168;fritzing;Microcontroller;;8e4b4f3e54f56b3f712afc6a8e6a8a71;;8e4b4f3e54f56b3f712afc6a8e6a8a71
+10599;ATmega328;fritzing;Microcontroller;;atmega328-tqfp;;atmega328-tqfp
+10600;atmega328;fritzing;Microcontroller;;8e4b4f3e54f56b3f712afc6a8e6a8a71328;;8e4b4f3e54f56b3f712afc6a8e6a8a71328
+10601;Audio Jack (TRRS) 3.5mm;fritzing;Audio Connector;;f43b34feed8ba4cccf5782691a06147f;;f43b34feed8ba4cccf5782691a06147f
+10603;AVR 10-pin ICSP Header;fritzing;sparkfun ICSP Header;;AVR_SPI_PROG-PTH;;AVR_SPI_PROG-PTH
+10604;Bare Conductive Touch Board;fritzing;microcontroller board;;bareconductive_touchboard;;bareconductive_touchboard
+10605;Relay;fritzing;Relay;;basic-re0750cfe91b854b78be2154ffc8101a37;;basic-re0750cfe91b854b78be2154ffc8101a37
+10606;Toggle Switch;fritzing;Switch - 3 pin;;1238DBDC00-toggle-switch;;1238DBDC00-toggle-switch
+10607;Toggle Switch;fritzing;Switch - 3 pin;;1238DBDC00-toggle-switch_pressed;;1238DBDC00-toggle-switch_pressed
+10608;Basic FET N-Channel;fritzing;FET-Transistor;;1001ABDC04;;1001ABDC04
+10609;Basic FET P-Channel;fritzing;FET-Transistor;;1001ABDC27;;1001ABDC27
+10610;npn-Powertransistor;fritzing;Bipolar Transistor;;1238DBDC00;;1238DBDC00
+10611;pnp-Powertransistor;fritzing;Bipolar Transistor;;1237DBDC00;;1237DBDC00
+10612;Battery;fritzing;Battery;;1000AFDF10011leg;;1000AFDF10011leg
+10613;Blend Micro v1.0;fritzing;Blend Micro;;Blend_Micro_1.0;;Blend_Micro_1.0
+10615;Barometric Pressure Sensor - BMP180 Breakout (GY-68);fritzing;pressure sensor breakout;;bmp180_breakout;;bmp180_breakout
+10616;Generic Bajillion Hole Breadboard;fritzing;Breadboard;;BreadboardModuleID;;BreadboardModuleID
+10617;RSR 03MB102 Breadboard;fritzing;Breadboard;;Breadboard-RSR03MB102-ModuleID;;Breadboard-RSR03MB102-ModuleID
+10618;Calliope mini 3;fritzing;Calliope mini 3;;calliope-mini-3_2;;calliope-mini-3_2
+10620;Ceramic Capacitor;fritzing;Capacitor [bidirectional];;100milCeramicCapacitorModuleID;;100milCeramicCapacitorModuleID
+10621;Ceramic Capacitor;fritzing;Capacitor [bidirectional];;200milCeramicCapacitorModuleID;;200milCeramicCapacitorModuleID
+10622;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;LargeElectrolyticCapacitorModuleID;;LargeElectrolyticCapacitorModuleID
+10623;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;MediumElectrolyticCapacitorModuleID;;MediumElectrolyticCapacitorModuleID
+10624;Electrolytic Capacitor;fritzing;Capacitor [unidirectional];;SmallElectrolyticCapacitorModuleID;;SmallElectrolyticCapacitorModuleID
+10625;Electrolytic Capacitor;fritzing;capacitor [unidirectional];;capacitor_elko_goldcap_4.0F_92eef0d1d2f548b9db9918a1769107d3_2;;capacitor_elko_goldcap_4.0F_92eef0d1d2f548b9db9918a1769107d3_2
+10626;Film/Foil Capacitor;fritzing;Capacitor [pp];;10mmPPCapacitor_CapacitorModuleID;;10mmPPCapacitor_CapacitorModuleID
+10627;Film/Foil Capacitor;fritzing;Capacitor [pp];;15mmPPCapacitor_CapacitorModuleID;;15mmPPCapacitor_CapacitorModuleID
+10628;Film/Foil Capacitor;fritzing;Capacitor [pp];;22.5mmPPCapacitor_CapacitorModuleID;;22.5mmPPCapacitor_CapacitorModuleID
+10629;Film/Foil Capacitor;fritzing;Capacitor [pp];;27.5mmPPCapacitor_CapacitorModuleID;;27.5mmPPCapacitor_CapacitorModuleID
+10630;Film/Foil Capacitor;fritzing;Capacitor [pp];;37.5mmPPCapacitor_CapacitorModuleID;;37.5mmPPCapacitor_CapacitorModuleID
+10631;Film/Foil Capacitor;fritzing;Capacitor [pp];;5mmPPCapacitor_CapacitorModuleID;;5mmPPCapacitor_CapacitorModuleID
+10632;Film/Foil Capacitor;fritzing;Capacitor [pp];;7.5mmPPCapacitor_CapacitorModuleID;;7.5mmPPCapacitor_CapacitorModuleID
+10633;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;100milTantalumCapacitorModuleID;;100milTantalumCapacitorModuleID
+10634;Tantalum Capacitor;fritzing;Capacitor [unidirectional];;200milTantalumCapacitorModuleID;;200milTantalumCapacitorModuleID
+10636;chipKIT Basic I/O Shield;fritzing;chipKIT;;chipkit_BasicIOShield;;chipkit_BasicIOShield
+10637;chipKIT™Pro MX4;fritzing;chipKIT;;chipkit_MX4;;chipkit_MX4
+10638;chipKIT Motor Shield;fritzing;chipKIT;;chipkit_MotorShield;;chipkit_MotorShield
+10639;chipKIT WF32;fritzing;chipKIT;;chipkit_WF32;;chipkit_WF32
+10640;mbed;fritzing;Microcontroller Board (MBED);;346b613c666d64fc5ac622407ace7130;;346b613c666d64fc5ac622407ace7130
+10641;Modified Pico;fritzing;Microcontroller Board (Arduino);;0d68adbdf34156383180850897173015;;0d68adbdf34156383180850897173015
+10642;Parallax Propeller D40;fritzing;Microcontroller (Propeller);;d30f97b6fbe1asdad59ea7f0d636a7a;;d30f97b6fbe1asdad59ea7f0d636a7a
+10643;Wiring;fritzing;Microcontroller Board (Wiring);;2c9d427b475ef8d07dc752a4362af0ae;;2c9d427b475ef8d07dc752a4362af0ae
+10644;Wiring Mini;fritzing;Microcontroller Board (Wiring);;9801da71ed31be24b64d311bc9a1b0b0;;9801da71ed31be24b64d311bc9a1b0b0
+10645;OSCILLATOR;fritzing;sparkfun Oscillator;;FreqCtrl-OSCILLATOR-3225;;FreqCtrl-OSCILLATOR-3225
+10646;Crystal;fritzing;oscillator;;CrystalModuleID;;CrystalModuleID
+10647;DC Motor;fritzing;DC Motor;;1000FADF10011leg;;1000FADF10011leg
+10648;DC Pulse;fritzing;voltage source;;DCPulseSourceModuleID;;DCPulseSourceModuleID
+10649;DIAC Diode;fritzing;diode;;diac_db3_d93f6c1a94ffd52562268be2e62b9775_9;;diac_db3_d93f6c1a94ffd52562268be2e62b9775_9
+10650;DIN-5 jack (MIDI);fritzing;DIN connector;;c04a5dd707ca537800655cb3aa4b2048;;c04a5dd707ca537800655cb3aa4b2048
+10651;Rectifier Diode;fritzing;Diode;;3254CBFC44diode;;3254CBFC44diode
+10652;Schottky Diode;fritzing;Diode;;145554CBFC44diode;;145554CBFC44diode
+10653;Zener Diode;fritzing;Diode;;xc307sadf951b6bdd0d67c0d2ad67eabZenerDiodeModuleID;;xc307sadf951b6bdd0d67c0d2ad67eabZenerDiodeModuleID
+10654;dquidio board;fritzing;Microcontrollerboard (DquidIO);;dquidio;;dquidio
+10655;dquidio_GPRS board;fritzing;Microcontrollerboard (DquidIO);;dquidio_GPRS;;dquidio_GPRS
+10656;DS1809;fritzing;DS1806;;ds1809_ic_dip;;ds1809_ic_dip
+10657;BATTERY-2;fritzing;sparkfun Battery Holder;;Electromechanical-BATTERY-2-AA;;Electromechanical-BATTERY-2-AA
+10658;BATTERY-2;fritzing;sparkfun Battery Holder;;Electromechanical-BATTERY-2-AAA;;Electromechanical-BATTERY-2-AAA
+10659;Battery Holders;fritzing;sparkfun Battery Holder;;Electromechanical-BATTERY-AA-KIT;;Electromechanical-BATTERY-AA-KIT
+10660;Battery Holders;fritzing;sparkfun Battery Holder;;Electromechanical-BATTERY-AA;;Electromechanical-BATTERY-AA
+10661;Battery Holders;fritzing;sparkfun Battery Holder;;Electromechanical-BATTERY-AAA;;Electromechanical-BATTERY-AAA
+10662;Electron;fritzing;microcontroller board (arduino compatible);;electron_board;;electron_board
+10663;fc-51;fritzing;Line sensor;;fc-51_85d98481ce3be6f2e9b641181c0f798b_1;;fc-51_85d98481ce3be6f2e9b641181c0f798b_1
+10664;fc-51;fritzing;Line sensor;;fc-51_85d98481ce3be6f2e9b641181c0f798b_2;;fc-51_85d98481ce3be6f2e9b641181c0f798b_2
+10666;Basic Flex Resistor;fritzing;FSR;;force_sensor_resistor_025in_6in_5_FsrModuleID;;force_sensor_resistor_025in_6in_5_FsrModuleID
+10667;Basic Force Sensing Resistor (FSR);fritzing;FSR;;force_sensor_resistor_circular_05in_5_FsrModuleID;;force_sensor_resistor_circular_05in_5_FsrModuleID
+10668;Fritzing Logo;fritzing;Donut;;fritzing_donuts-white.fzp;;fritzing_donuts-white.fzp
+10669;Fritzing Logo;fritzing;Donut;;fritzing_donuts;;fritzing_donuts
+10670;gear-motor;fritzing;DC Motor;;gear-motor_2;;gear-motor_2
+10671;SIP - 2 pins;fritzing;Generic IC;;generic_sip_2_300mil;;generic_sip_2_300mil
+10672;Small 6V Solar Panel;fritzing;Solar Panel;;generic_small_6V_solar_panel_2;;generic_small_6V_solar_panel_2
+10673;GogoBoard 4.0;fritzing;Microcontroller Board (GogoBoard);;c4256c251d53ee723058f86aa6d016a2;;c4256c251d53ee723058f86aa6d016a2
+10674;Grove Beginner Kit;fritzing;Assembly;;grove_beginner_kit_complete_ae200;;grove_beginner_kit_complete_ae200
+10676;H-Bridge;fritzing;IC;;a4f38a10-dd92-11dd-a3e2-001f5b3a17a4;;a4f38a10-dd92-11dd-a3e2-001f5b3a17a4
+10677;Half-Breadboard;fritzing;Breadboard;;HalfBreadboardModuleID;;HalfBreadboardModuleID
+10678;BB-301;fritzing;Breadboard;;HalfMinusBreadboardModuleID;;HalfMinusBreadboardModuleID
+10679;HC-SR04 Ultrasonic Distance Sensor;fritzing;distance sensor;;hc-sr0489a24442a28f4051a3a8757dd4825d87;;hc-sr0489a24442a28f4051a3a8757dd4825d87
+10680;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-2p-125h;;hirose-df13-2p-125h
+10681;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-2p-125v;;hirose-df13-2p-125v
+10682;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-3p-125h;;hirose-df13-3p-125h
+10683;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-3p-125v;;hirose-df13-3p-125v
+10684;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-4p-125h;;hirose-df13-4p-125h
+10685;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-4p-125v;;hirose-df13-4p-125v
+10686;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-5p-125h;;hirose-df13-5p-125h
+10687;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-5p-125v;;hirose-df13-5p-125v
+10688;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-6p-125h;;hirose-df13-6p-125h
+10689;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-6p-125v;;hirose-df13-6p-125v
+10690;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-7p-125h;;hirose-df13-7p-125h
+10691;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-7p-125v;;hirose-df13-7p-125v
+10692;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-8p-125h;;hirose-df13-8p-125h
+10693;Hirose DF13 Series Header;fritzing;Hirose DF13 Series;;hirose-df13-8p-125v;;hirose-df13-8p-125v
+10694;Adafruit HUZZAH ESP8266 Breakout;fritzing;Breakout  Boards;;huzzah_esp8266;;huzzah_esp8266
+10695;HX711 Weighing Sensor Module;fritzing;weighing sensor breakout;;hx711_weightsensor;;hx711_weightsensor
+10696;ICL7660;fritzing;voltage regulator;;icl7660_44fc8a045bba7b5d59c3f73c1e79ff67_1;;icl7660_44fc8a045bba7b5d59c3f73c1e79ff67_1
+10697;ICL7660 (DIP);fritzing;voltage regulator;;icl7660_dip_a69567b07fdd8c38176b0c6f9ef2093f_1;;icl7660_dip_a69567b07fdd8c38176b0c6f9ef2093f_1
+10698;ICL7662 (DIP);fritzing;voltage regulator;;icl7662 (dip)_b0b26f8cea2efc2a43aad86f232f436b_1;;icl7662 (dip)_b0b26f8cea2efc2a43aad86f232f436b_1
+10699;ICL7662 (SOIC);fritzing;voltage regulator;;icl7662 (soic)_ceb3f31b17d1c702d898c345cb9aa959_1;;icl7662 (soic)_ceb3f31b17d1c702d898c345cb9aa959_1
+10700;Illuminated Tact LED Switch 12.7mm with supports;fritzing;Tactile button;;IlluminatedTactileSwitch12_7mm_with_support_631e09;;IlluminatedTactileSwitch12_7mm_with_support_631e09
+10701;Inductor;fritzing;air-core inductor;;56bed03878064b8286b71d5240035138InductorModuleID;;56bed03878064b8286b71d5240035138InductorModuleID
+10702;Infrared Proximity Sensor;fritzing;Distance Sensor;;beab33bd7feee277622ef76dd6e79e4d;;beab33bd7feee277622ef76dd6e79e4d
+10703;Intel Galileo;fritzing;microcontroller board (intel);;intel-arduino_galileo-(simple);;intel-arduino_galileo-(simple)
+10704;Intel Galileo;fritzing;microcontroller board (intel);;intel-arduino_galileo;;intel-arduino_galileo
+10705;Intel Galileo Gen2;fritzing;microcontroller board (intel);;intel-arduino_galileo_gen2-(simple);;intel-arduino_galileo_gen2-(simple)
+10706;Intel Galileo Gen2;fritzing;microcontroller board (intel);;intel-arduino_galileo_gen2;;intel-arduino_galileo_gen2
+10708;Intel Edison Arduinobreakout;fritzing;microcontroller board (intel);;intel_edison_arduinobreakout;;intel_edison_arduinobreakout
+10714;Passive Buzzer;fritzing;passive buzzer;;ky_006_1;;ky_006_1
+10715;LCD screen;fritzing;LCD Display;;LCD-GDM1602K;;LCD-GDM1602K
+10716;RGB LED (com. anode, rbg);fritzing;LED;;0d35715c371dab9d8b52b3c09444f755ColorLEDModuleID;;0d35715c371dab9d8b52b3c09444f755ColorLEDModuleID
+10717;RGB LED - (4 legs);fritzing;LED;;f5sadfcefde5f807268983b38d37da5dColorLEDModuleID;;f5sadfcefde5f807268983b38d37da5dColorLEDModuleID
+10718;RGB LED (com. cathode, rbg);fritzing;LED;;74f3591ccbd4ba20730577a93d0aeda9ColorLEDModuleID;;74f3591ccbd4ba20730577a93d0aeda9ColorLEDModuleID
+10719;RGB LED (com. cathode, rgb);fritzing;LED;;d4d5af9700923b8a114f57961f29a8a0ColorLEDModuleID;;d4d5af9700923b8a114f57961f29a8a0ColorLEDModuleID
+10720;RGB LED (6 legs);fritzing;LED;;e89358121bacffbe9b6372e42e4799f4LEDModuleID;;e89358121bacffbe9b6372e42e4799f4LEDModuleID
+10721;Super Flux LED blue;fritzing;SuperFlux LED;;AnodeLEDSuperfluxModuleID;;AnodeLEDSuperfluxModuleID
+10722;Super Flux LED blue;fritzing;SuperFlux LED;;CathodeLEDSuperfluxModuleID;;CathodeLEDSuperfluxModuleID
+10723;Super Flux RGB LED (com. anode);fritzing;SuperFlux LED;;AnodeLEDRGBSuperfluxModuleID;;AnodeLEDRGBSuperfluxModuleID
+10724;Super Flux RGB LED (com. cathode);fritzing;SuperFlux LED;;CathodeLEDRGBSuperfluxModuleID;;CathodeLEDRGBSuperfluxModuleID
+10725;LightBlue Bean Shield PCB;fritzing;Plain Vanilla PCB;;pcb-lightblue-bean-shield;;pcb-lightblue-bean-shield
+10726;linino dogUSB;fritzing;Microcontroller Board (linino);;linino_dogUSB;;linino_dogUSB
+10727;linino dogRJ45;fritzing;Microcontroller Board (linino);;linino_dogrj45;;linino_dogrj45
+10728;linino one;fritzing;Microcontroller Board (linino);;linino_one_rev1;;linino_one_rev1
+10729;LM2574 (DIP);fritzing;voltage regulator;;lm2574_dip_66badd838e8393d3c0dbcb8723600919_5;;lm2574_dip_66badd838e8393d3c0dbcb8723600919_5
+10730;LM2574 (SOIC);fritzing;voltage regulator;;lm2574_soic_139fde836b26224f66fa149e18beb2eb_2;;lm2574_soic_139fde836b26224f66fa149e18beb2eb_2
+10731;LM2575 (TO220);fritzing;voltage regulator;;lm2575_f4990627fb40e38fcd573bd74d3d7e4c_2;;lm2575_f4990627fb40e38fcd573bd74d3d7e4c_2
+10732;LM2575 (TO263);fritzing;voltage regulator;;lm2575_to263_5b86049dfb531778c02a1ede4e31e375_1;;lm2575_to263_5b86049dfb531778c02a1ede4e31e375_1
+10733;LM2576;fritzing;voltage regulator;;lm2576_af865fdbce219b6e1655050c6b30f5cb_10;;lm2576_af865fdbce219b6e1655050c6b30f5cb_10
+10734;LM2576;fritzing;voltage regulator;;lm2576_to220_1dca9729a1f57f4b234b0ac8bb7693a7_3;;lm2576_to220_1dca9729a1f57f4b234b0ac8bb7693a7_3
+10735;LM2577 (TO220);fritzing;voltage regulator;;lm2577_to220_15854342;;lm2577_to220_15854342
+10736;LM2577 (TO263);fritzing;voltage regulator;;lm2577_to263_8fc1255a99f187de1e702ceedefc2a0b_1;;lm2577_to263_8fc1255a99f187de1e702ceedefc2a0b_1
+10737;LM2596 (TO220);fritzing;voltage regulator;;lm2596_to220_f44cb37d8d6021cdacac7094cee01f17_1;;lm2596_to220_f44cb37d8d6021cdacac7094cee01f17_1
+10738;LM2596 (TO263);fritzing;voltage regulator;;lm2596_to263_2cc7b20badfc99329be65b67ba7adc35_1;;lm2596_to263_2cc7b20badfc99329be65b67ba7adc35_1
+10739;LM34 Temperature Sensor;fritzing;temperature sensor;;LM34_THT;;LM34_THT
+10740;LM35 Temperature Sensor;fritzing;temperature sensor;;LM35_THT;;LM35_THT
+10741;LM 358 Dual Op-Amp;fritzing;Op-Amp IC;;a59353bd0db0225dc22770e292c622f3;;a59353bd0db0225dc22770e292c622f3
+10742;Loudspeaker;fritzing;Loudspeaker;;5c5090e231dbe30e6bd4b9e2e7949902;;5c5090e231dbe30e6bd4b9e2e7949902
+10745;RCA;fritzing;lumberg;;lumberg_rca_jeita_rc-5231;;lumberg_rca_jeita_rc-5231
+10746;Connector M40-1100300;fritzing;pin header;;UltrasonicMiniModule_a146ec24;;UltrasonicMiniModule_a146ec24
+10747;maluska dil miniaturrelais;fritzing;relay;;maluska_dil_miniaturrelais_ry;;maluska_dil_miniaturrelais_ry
+10748;MCP3008;fritzing;Generic A2D;;mcp3008;;mcp3008
+10750;MIC2171 (TO263);fritzing;voltage regulator;;mic2171_to263_428b5a4f1a2a4e9650fa890d6eadc123_1;;mic2171_to263_428b5a4f1a2a4e9650fa890d6eadc123_1
+10751;MIC4574;fritzing;voltage regulator;;mic4574_5ee57349869fd1a1da296bd15e8e1743_1;;mic4574_5ee57349869fd1a1da296bd15e8e1743_1
+10752;MIC4575 (TO220);fritzing;voltage regulator;;mic4575_to220_606f336f4be80536825ec230d0d79b65_1;;mic4575_to220_606f336f4be80536825ec230d0d79b65_1
+10753;MIC4575 (TO263);fritzing;voltage regulator;;mic4575_to263_e9f75c5adeaad0de490ebb2c6da6e995_1;;mic4575_to263_e9f75c5adeaad0de490ebb2c6da6e995_1
+10754;MIC4576 (TO220);fritzing;voltage regulator;;mic4576_to220_7ca7aead36ea07c96091208b0122f0cc_1;;mic4576_to220_7ca7aead36ea07c96091208b0122f0cc_1
+10755;MIC4576 (TO263);fritzing;voltage regulator;;mic4576_to263_98ea17460fdaa28f8d6fb0856792dbff_1;;mic4576_to263_98ea17460fdaa28f8d6fb0856792dbff_1
+10756;Mini-USB _B_ connector with 5th pin broken out.;fritzing;USB Connector;;micro-USB_b_horizontal;;micro-USB_b_horizontal
+10757;microSD Socket;fritzing;Storage Connector;;15719464aa8d63048081b2444ea6d39c;;15719464aa8d63048081b2444ea6d39c
+10759;Microphone;fritzing;Microphone;;415c9d899a1e7de6c023ea0731bab117;;415c9d899a1e7de6c023ea0731bab117
+10760;MicroSD Card Module;fritzing;microsd;;microsdmodule;;microsdmodule
+10761;Mini Breadboard;fritzing;Breadboard;;MiniBreadboardModuleID;;MiniBreadboardModuleID
+10762;Monacor line transformer;fritzing;Transformator;;monacor_ltr_110_linetransformer;;monacor_ltr_110_linetransformer
+10764;Multimeter (AC Current);fritzing;Multimeter;;multimeter_c_ac_1;;multimeter_c_ac_1
+10765;Multimeter (DC Current);fritzing;Multimeter;;multimeter_c_dc_1;;multimeter_c_dc_1
+10766;Multimeter (Ohmmeter);fritzing;Multimeter;;multimeter_r_1;;multimeter_r_1
+10767;Multimeter straight black probe;fritzing;Multimeter;;multimeter_straight-black-probe_1;;multimeter_straight-black-probe_1
+10768;Multimeter straight red probe;fritzing;Multimeter;;multimeter_straight-red-probe_1;;multimeter_straight-red-probe_1
+10769;Multimeter (AC Voltage);fritzing;Multimeter;;multimeter_v_ac_1;;multimeter_v_ac_1
+10770;Multimeter (DC Voltage);fritzing;Multimeter;;multimeter_v_dc_1;;multimeter_v_dc_1
+10771;Pimoroni OnOffShim;fritzing;Pimoroni SHIM;;onoffshim_85f2f08e565750030faf26f30b4ef33c_1;;onoffshim_85f2f08e565750030faf26f30b4ef33c_1
+10772;optical jack orj-8;fritzing;Optical Jack;;optical_jack_orj-8;;optical_jack_orj-8
+10773;optical jack otj-8;fritzing;Optical Jack;;optical_jack_otj-8;;optical_jack_otj-8
+10774;Optocoupler;fritzing;Optocoupler;;1001AAACOptocoupler_fix;;1001AAACOptocoupler_fix
+10775;Oscilloscope;fritzing;Oscilloscope;;4ChannelV1OscilloscopeModuleID;;4ChannelV1OscilloscopeModuleID
+10776;Peltier Element;fritzing;Peltier Element;;93d4585be720f3982141f4d032f44c8e;;93d4585be720f3982141f4d032f44c8e
+10777;Piezo Speaker;fritzing;Piezo;;8abf6496b5d466c7a1893c17a296a676;;8abf6496b5d466c7a1893c17a296a676
+10780;polarizedheader 4pin 0.156in;fritzing;polarized header;;polarizedheader4pin_0.156in;;polarizedheader4pin_0.156in
+10781;Pololu A4988;fritzing;stepper motor driver;;pololu0002_a988;;pololu0002_a988
+10782;25mm Dial Potentiometer with switch;fritzing;Potentiometer;;potentiometer_dial_switch_5_PotentiometerModuleID;;potentiometer_dial_switch_5_PotentiometerModuleID
+10783;Rotary Potentiometer (Large);fritzing;Potentiometer;;potentiometer_rotary_16mm_5_PotentiometerModuleID;;potentiometer_rotary_16mm_5_PotentiometerModuleID
+10784;Rotary Potentiometer (Small);fritzing;Potentiometer;;potentiometer_rotary_9mm_6_PotentiometerModuleID;;potentiometer_rotary_9mm_6_PotentiometerModuleID
+10785;Slide Potentiometer;fritzing;Potentiometer;;potentiometer_slider_5_PotentiometerModuleID;;potentiometer_slider_5_PotentiometerModuleID
+10786;12mm Trimmer Potentiometer (Large);fritzing;Potentiometer;;potentiometer_trimmer_12mm_5_PotentiometerModuleID;;potentiometer_trimmer_12mm_5_PotentiometerModuleID
+10787;6mm Trimmer Potentiometer;fritzing;Potentiometer;;potentiometer_trimmer_6mm_5_PotentiometerModuleID;;potentiometer_trimmer_6mm_5_PotentiometerModuleID
+10788;DC Power;fritzing;voltage source;;5_DCPowerSupplyModuleID;;5_DCPowerSupplyModuleID
+10789;DC Power Supply;fritzing;voltage source;;1_LabDCPowerSupplyModuleID;;1_LabDCPowerSupplyModuleID
+10790;Pulse Power;fritzing;voltage source;;1_GenericPulsePowerSupplyModuleID;;1_GenericPulsePowerSupplyModuleID
+10791;Pulse Power;fritzing;voltage source;;1_PulsePowerSupplyModuleID;;1_PulsePowerSupplyModuleID
+10792;Pulse Power;fritzing;voltage source;;1_PWMPulsePowerSupplyModuleID;;1_PWMPulsePowerSupplyModuleID
+10793;Pulse Power;fritzing;voltage source;;1_SawtoothPowerSupplyModuleID;;1_SawtoothPowerSupplyModuleID
+10794;AC Power;fritzing;voltage source;;1_SinePowerSupplyModuleID;;1_SinePowerSupplyModuleID
+10795;Pulse Power;fritzing;voltage source;;1_SquarePulsePowerSupplyModuleID;;1_SquarePulsePowerSupplyModuleID
+10796;Pulse Power;fritzing;voltage source;;1_TriangularPowerSupplyModuleID;;1_TriangularPowerSupplyModuleID
+10797;Adafruit Push-button Power Switch Breakout;fritzing;Button;;powerpushbutton_adafruit;;powerpushbutton_adafruit
+10799;Pushbutton;fritzing;Switch - 2 pin;;20A9BBEE34_ST-2leadbutton-horizon;;20A9BBEE34_ST-2leadbutton-horizon
+10800;Pushbutton;fritzing;Switch - 2 pin;;20A9BBEE34_ST-2leadbutton-horizon_pressed;;20A9BBEE34_ST-2leadbutton-horizon_pressed
+10801;Pushbutton;fritzing;Switch;;20A9BBEE34_ST;;20A9BBEE34_ST
+10802;Pushbutton;fritzing;Switch;;20A9BBEE34_ST_pressed;;20A9BBEE34_ST_pressed
+10804;Raspberry Pi 4B;fritzing;cpu board (raspberry pi);;raspberry-pi-4B_1;;raspberry-pi-4B_1
+10805;Raspberry Pi Shield;fritzing;Plain Vanilla PCB;;raspberrypi-b+-pcb-shape;;raspberrypi-b+-pcb-shape
+10806;Raspberry Pi Shield;fritzing;Plain Vanilla PCB;;raspberrypi-pcb-shape;;raspberrypi-pcb-shape
+10807;RaspIO Duino;fritzing;Shield (Raspberry Pi);;RaspIO_Duino;;RaspIO_Duino
+10808;Reed switch;fritzing;Reed Switch;;c0e65b2d0c9003507cf4a3222e995a45;;c0e65b2d0c9003507cf4a3222e995a45
+10809;"220 &#8486; Resistor";fritzing;Resistor;;ResistorModuleID;;ResistorModuleID
+10810;Resistor;fritzing;Resistor;;5BandResistorModuleID;;5BandResistorModuleID
+10811;Resonator;fritzing;oscillator;;37asdf3c843a342134a0e499f8a0b3ef6aCrystalModuleID;;37asdf3c843a342134a0e499f8a0b3ef6aCrystalModuleID
+10812;Resonator;fritzing;oscillator;;37asdf3c843a2127a0e499f8a0b3ef6aCrystalModuleID;;37asdf3c843a2127a0e499f8a0b3ef6aCrystalModuleID
+10813;RFID Reader;fritzing;RFID reader;;a975d1270bd55d6fc3916947793f1a57;;a975d1270bd55d6fc3916947793f1a57
+10814;roboRIO;fritzing;robot controller;;roborio_1;;roborio_1
+10815;Rounter OpenMesh;fritzing;FRC;;router_1;;router_1
+10816;ZS-042 RTC Module;fritzing;rtc;;rtc_ds3231_breakout;;rtc_ds3231_breakout
+10817;Scart Houseing;fritzing;scart;;scart_houseing_angle;;scart_houseing_angle
+10818;Screw terminal - 2 pins;fritzing;Screw Terminal;;screw_terminal_2_100mil;;screw_terminal_2_100mil
+10819;Screw terminal - 2 pins;fritzing;Screw Terminal;;screw_terminal_2_200mil;;screw_terminal_2_200mil
+10820;Screw terminal - 2 pins;fritzing;Screw Terminal;;screw_terminal_2_3.5mm;;screw_terminal_2_3.5mm
+10821;Screw terminal - 2 pins;fritzing;Screw Terminal;;screw_terminal_2_300mil;;screw_terminal_2_300mil
+10823;Arch Pro V1.0;fritzing;microcontroller board (mbed);;arch_pro_v1;;arch_pro_v1
+10824;Arch V1.1;fritzing;microcontroller board (mbed);;arch_v1.1;;arch_v1.1
+10825;Grove 3 Axis Digital Accelerometer 16g;fritzing;Grove;;grove_3axis_digital_accelerometer_16g;;grove_3axis_digital_accelerometer_16g
+10826;Grove 4 Digit Display;fritzing;Grove;;grove_4digit_display;;grove_4digit_display
+10827;Grove Button;fritzing;Grove;;grove_button;;grove_button
+10828;Grove Buzz;fritzing;Grove;;grove_buzz;;grove_buzz
+10829;Grove Infrared Emitter;fritzing;Grove;;grove_infrared_emitter;;grove_infrared_emitter
+10830;Grove Infrared Receiver;fritzing;Grove;;grove_infrared_receiver;;grove_infrared_receiver
+10831;Grove Light Sensor;fritzing;Grove;;grove_light_sensor;;grove_light_sensor
+10832;Grove OLED 128x96;fritzing;Grove;;grove_oled_128x96;;grove_oled_128x96
+10833;Grove Temperature Sensor;fritzing;Grove;;grove_temperature_sensor;;grove_temperature_sensor
+10834;Seeeduino V3.0;fritzing;microcontroller board (seeed);;seeeduino_v3;;seeeduino_v3
+10835;Basic Servo;fritzing;Servo;;3234DBDC80leg;;3234DBDC80leg
+10836;shaft encoder;fritzing;shaft encoder;;shaft-encoder_1;;shaft-encoder_1
+10840;Solenoid;fritzing;Solenoid;;9f2b90fcf9c65c9bc09d570e3442069e;;9f2b90fcf9c65c9bc09d570e3442069e
+10841;Sparkcore Shield;fritzing;Plain Vanilla PCB;;sparkcore-pcb-shape;;sparkcore-pcb-shape
+10842;556;fritzing;sparkfun Timer;;SparkFun-AnalogIC-556-;;SparkFun-AnalogIC-556-
+10843;74HC4051;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-74HC4051_MUX-;;SparkFun-AnalogIC-74HC4051_MUX-
+10844;74HC4052;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-74HC4052-DIP;;SparkFun-AnalogIC-74HC4052-DIP
+10845;74HC4052;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-74HC4052-SO;;SparkFun-AnalogIC-74HC4052-SO
+10846;74VHC4052;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-74VHC4052_ANALOG_MUX-;;SparkFun-AnalogIC-74VHC4052_ANALOG_MUX-
+10847;ACS712;fritzing;sparkfun Current Sensor;;SparkFun-AnalogIC-ACS712-;;SparkFun-AnalogIC-ACS712-
+10848;AD5330;fritzing;sparkfun DAC;;SparkFun-AnalogIC-AD5330-;;SparkFun-AnalogIC-AD5330-
+10849;AD725;fritzing;sparkfun Video IC;;SparkFun-AnalogIC-AD725-;;SparkFun-AnalogIC-AD725-
+10850;AD7302;fritzing;sparkfun DAC;;SparkFun-AnalogIC-AD7302-SMD;;SparkFun-AnalogIC-AD7302-SMD
+10851;AD7745;fritzing;sparkfun CDC;;SparkFun-AnalogIC-AD7745-;;SparkFun-AnalogIC-AD7745-
+10852;AD7781;fritzing;sparkfun ADC;;SparkFun-AnalogIC-AD7781-CRUZ;;SparkFun-AnalogIC-AD7781-CRUZ
+10853;AD7781;fritzing;sparkfun ADC;;SparkFun-AnalogIC-AD7781-CRZ;;SparkFun-AnalogIC-AD7781-CRZ
+10854;AD8397;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-AD8397-EPAD-EPAD;;SparkFun-AnalogIC-AD8397-EPAD-EPAD
+10855;AD9835;fritzing;sparkfun Waveform Generator;;SparkFun-AnalogIC-AD9835-;;SparkFun-AnalogIC-AD9835-
+10856;AS3400;fritzing;sparkfun AS3400;;SparkFun-AnalogIC-AS3400-;;SparkFun-AnalogIC-AS3400-
+10857;MCP4725;fritzing;sparkfun DAC;;SparkFun-AnalogIC-DAC_MCP4725-SOT;;SparkFun-AnalogIC-DAC_MCP4725-SOT
+10858;HT8950;fritzing;sparkfun Voice Modulator;;SparkFun-AnalogIC-HT8950-;;SparkFun-AnalogIC-HT8950-
+10859;LM358;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-LM358-;;SparkFun-AnalogIC-LM358-
+10860;LM386;fritzing;sparkfun Amplifier;;SparkFun-AnalogIC-LM386-;;SparkFun-AnalogIC-LM386-
+10861;LM393;fritzing;sparkfun Comparator;;SparkFun-AnalogIC-LM393-;;SparkFun-AnalogIC-LM393-
+10862;LMV324;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-LMV324-;;SparkFun-AnalogIC-LMV324-
+10863;LMV358;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-LMV358-;;SparkFun-AnalogIC-LMV358-
+10864;LT1014;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-LT1014-;;SparkFun-AnalogIC-LT1014-
+10865;LTC6244;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-LTC6244-;;SparkFun-AnalogIC-LTC6244-
+10866;MAX323;fritzing;sparkfun max323;;SparkFun-AnalogIC-MAX323-;;SparkFun-AnalogIC-MAX323-
+10867;MAX6675;fritzing;sparkfun Temperature Sensor;;SparkFun-AnalogIC-MAX6675-;;SparkFun-AnalogIC-MAX6675-
+10868;MCP41xxx;fritzing;sparkfun Digital Potentiometer;;SparkFun-AnalogIC-MCP41XXX-;;SparkFun-AnalogIC-MCP41XXX-
+10869;MCP42xxx;fritzing;sparkfun Digital Potentiometer;;SparkFun-AnalogIC-MCP42XXX-;;SparkFun-AnalogIC-MCP42XXX-
+10870;MSGEQ7;fritzing;sparkfun MSGEQ7;;SparkFun-AnalogIC-MSGEQ7-SOIC;;SparkFun-AnalogIC-MSGEQ7-SOIC
+10871;74HC4067;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-MUX-74HC4067-SMD;;SparkFun-AnalogIC-MUX-74HC4067-SMD
+10872;TS3A5017;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-MUX-TS3A5017-;;SparkFun-AnalogIC-MUX-TS3A5017-
+10873;General purpose bipolar Timer;fritzing;sparkfun Timer;;SparkFun-AnalogIC-NE555-D;;SparkFun-AnalogIC-NE555-D
+10874;General purpose bipolar Timer;fritzing;sparkfun Timer;;SparkFun-AnalogIC-NE555-P;;SparkFun-AnalogIC-NE555-P
+10875;OPA344;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-OPA344-;;SparkFun-AnalogIC-OPA344-
+10876;Dual Op-Amp;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-OPAMP-DUAL-;;SparkFun-AnalogIC-OPAMP-DUAL-
+10877;Dual Op-Amp;fritzing;sparkfun Op-Amp;;SparkFun-AnalogIC-OPAMP-DUAL-U;;SparkFun-AnalogIC-OPAMP-DUAL-U
+10878;PCM1803;fritzing;sparkfun ADC;;SparkFun-AnalogIC-PCM1803-SMD;;SparkFun-AnalogIC-PCM1803-SMD
+10879;SV74LV4052APWR;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-SV74LV4052APWR-;;SparkFun-AnalogIC-SV74LV4052APWR-
+10880;SV74LV4052APWR;fritzing;sparkfun Analog MUX;;SparkFun-AnalogIC-SV74LV4052APWR-2;;SparkFun-AnalogIC-SV74LV4052APWR-2
+10881;TVP5150;fritzing;sparkfun Video IC;;SparkFun-AnalogIC-TVP5150-NTSC_DECODER-;;SparkFun-AnalogIC-TVP5150-NTSC_DECODER-
+10882;X9015;fritzing;sparkfun Digital Potentiometer;;SparkFun-AnalogIC-X9015_DIGI_POT-S;;SparkFun-AnalogIC-X9015_DIGI_POT-S
+10883;WIZ811MJ;fritzing;sparkfun wiz811mj;;SparkFun-Boards-WIZ811MJ-;;SparkFun-Boards-WIZ811MJ-
+10884;XPORT;fritzing;sparkfun RJxx Jack;;SparkFun-Boards-XPORT-;;SparkFun-Boards-XPORT-
+10885;XPORT-DIRECT;fritzing;sparkfun RJxx Jack;;SparkFun-Boards-XPORT-DIRECT-;;SparkFun-Boards-XPORT-DIRECT-
+10886;XPORT-DIRECT;fritzing;sparkfun RJxx Jack;;SparkFun-Boards-XPORT-DIRECT-SMD;;SparkFun-Boards-XPORT-DIRECT-SMD
+10889;ATX24 Pin Power Supply Connector;fritzing;sparkfun ATX24 Connector;;SparkFun-Connectors-ATX24-RH;;SparkFun-Connectors-ATX24-RH
+10890;2.5mm Audio Jack;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK-2.5MM;;SparkFun-Connectors-AUDIO-JACK-2.5MM
+10891;3.5mm Audio Jack;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK-PTH;;SparkFun-Connectors-AUDIO-JACK-PTH
+10892;2.5mm Audio Jack;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK-SMD;;SparkFun-Connectors-AUDIO-JACK-SMD
+10893;3.5mm Audio Jack;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK-SMD2;;SparkFun-Connectors-AUDIO-JACK-SMD2
+10894;2.5mm Audio Jack;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK-SPECIAL_POGO_PINS;;SparkFun-Connectors-AUDIO-JACK-SPECIAL_POGO_PINS
+10895;AUDIO-JACK2;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK2-PTH;;SparkFun-Connectors-AUDIO-JACK2-PTH
+10896;AUDIO-JACK2;fritzing;sparkfun Audio Jack;;SparkFun-Connectors-AUDIO-JACK2-SMD;;SparkFun-Connectors-AUDIO-JACK2-SMD
+10898;AVR ISP 6 Pin;fritzing;sparkfun ISP Header;;SparkFun-Connectors-AVR_SPI_PRG_6-2X3_LOCK;;SparkFun-Connectors-AVR_SPI_PRG_6-2X3_LOCK
+10899;AVR ISP 6 Pin;fritzing;sparkfun ISP Header;;SparkFun-Connectors-AVR_SPI_PRG_6-NS;;SparkFun-Connectors-AVR_SPI_PRG_6-NS
+10900;AVR ISP 6 Pin;fritzing;sparkfun ISP Header;;SparkFun-Connectors-AVR_SPI_PRG_6-OFFSET_PADS;;SparkFun-Connectors-AVR_SPI_PRG_6-OFFSET_PADS
+10901;AVR ISP 6 Pin;fritzing;sparkfun ISP Header;;SparkFun-Connectors-AVR_SPI_PRG_6-PTH;;SparkFun-Connectors-AVR_SPI_PRG_6-PTH
+10902;AVR 10-pin ICSP Header;fritzing;sparkfun ICSP Header;;SparkFun-Connectors-AVR_SPI_PROG-;;SparkFun-Connectors-AVR_SPI_PROG-
+10903;AVR 10-pin ICSP Header;fritzing;sparkfun ICSP Header;;SparkFun-Connectors-AVR_SPI_PROG2-PTH;;SparkFun-Connectors-AVR_SPI_PROG2-PTH
+10904;AVR 10-pin ICSP Header;fritzing;sparkfun ICSP Header;;SparkFun-Connectors-AVR_SPI_PROG2-SMD;;SparkFun-Connectors-AVR_SPI_PROG2-SMD
+10905;BANANA_CONN;fritzing;sparkfun Banana Jack;;SparkFun-Connectors-BANANA_CONN-;;SparkFun-Connectors-BANANA_CONN-
+10906;BC9VPC;fritzing;sparkfun 9V Battery Cradle;;SparkFun-Connectors-BC9VPC-;;SparkFun-Connectors-BC9VPC-
+10907;BNC;fritzing;sparkfun BNC Connector;;SparkFun-Connectors-BNC-PTH;;SparkFun-Connectors-BNC-PTH
+10908;COMPUTER-PERIPHERAL-POWER;fritzing;sparkfun Molex;;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-RA;;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-RA
+10909;COMPUTER-PERIPHERAL-POWER;fritzing;sparkfun Molex;;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-VERTICAL;;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-VERTICAL
+10910;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-D;;SparkFun-Connectors-DB25-D
+10911;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-H;;SparkFun-Connectors-DB25-H
+10912;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-HP;;SparkFun-Connectors-DB25-HP
+10913;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-V;;SparkFun-Connectors-DB25-V
+10914;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-VB;;SparkFun-Connectors-DB25-VB
+10915;DB25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB25-VP;;SparkFun-Connectors-DB25-VP
+10916;DB9 Connector;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB9-FEMALE;;SparkFun-Connectors-DB9-FEMALE
+10917;DB9 Connector;fritzing;sparkfun DB Connector;;SparkFun-Connectors-DB9-MALE;;SparkFun-Connectors-DB9-MALE
+10918;DIN7;fritzing;sparkfun Mini-DIN7;;SparkFun-Connectors-DIN7-;;SparkFun-Connectors-DIN7-
+10919;DS_TOUCH_CONNECTOR;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-DS_TOUCH_CONNECTOR-;;SparkFun-Connectors-DS_TOUCH_CONNECTOR-
+10920;EB-85A Connector;fritzing;sparkfun GPS Receiver;;SparkFun-Connectors-EB-85A-SMD;;SparkFun-Connectors-EB-85A-SMD
+10921;EM406 GPS Connector;fritzing;sparkfun GPS Receiver;;SparkFun-Connectors-EM406-;;SparkFun-Connectors-EM406-
+10922;EM408_CON;fritzing;sparkfun GPS Receiver;;SparkFun-Connectors-EM408_CON-;;SparkFun-Connectors-EM408_CON-
+10923;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-D;;SparkFun-Connectors-F25-D
+10924;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-H;;SparkFun-Connectors-F25-H
+10925;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-HP;;SparkFun-Connectors-F25-HP
+10926;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-V;;SparkFun-Connectors-F25-V
+10927;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-VB;;SparkFun-Connectors-F25-VB
+10928;F25;fritzing;sparkfun DB Connector;;SparkFun-Connectors-F25-VP;;SparkFun-Connectors-F25-VP
+10929;FTDI_BASIC;fritzing;sparkfun FTDI;;SparkFun-Connectors-FTDI_BASIC-PTH;;SparkFun-Connectors-FTDI_BASIC-PTH
+10930;iPod Female Connector;fritzing;sparkfun iPod;;SparkFun-Connectors-IPOD_CONNECTOR_FEMALE-;;SparkFun-Connectors-IPOD_CONNECTOR_FEMALE-
+10931;iPod Male Connector;fritzing;sparkfun iPod;;SparkFun-Connectors-IPOD_CONNECTOR_MALE-;;SparkFun-Connectors-IPOD_CONNECTOR_MALE-
+10932;KENT_LCD_CONN;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-KENT_LCD_CONN-;;SparkFun-Connectors-KENT_LCD_CONN-
+10933;LITTLE_BITS_CONN;fritzing;sparkfun LittleBits;;SparkFun-Connectors-LITTLE_BITS_CONN-;;SparkFun-Connectors-LITTLE_BITS_CONN-
+10934;LITTLEBITS_FEMALE;fritzing;sparkfun LittleBits;;SparkFun-Connectors-LITTLEBITS_FEMALE-;;SparkFun-Connectors-LITTLEBITS_FEMALE-
+10935;LITTLEBITS_MALE;fritzing;sparkfun LittleBits;;SparkFun-Connectors-LITTLEBITS_MALE-;;SparkFun-Connectors-LITTLEBITS_MALE-
+10943;Header 2;fritzing;sparkfun Pin Header;;SparkFun-Connectors-M02--JST-2-PTH-NO_SILK;;SparkFun-Connectors-M02--JST-2-PTH-NO_SILK
+10947;Header 2;fritzing;sparkfun Pin Header;;SparkFun-Connectors-M02-JST-PTH-2-KIT;;SparkFun-Connectors-M02-JST-PTH-2-KIT
+10952;Header 3;fritzing;sparkfun Pin Header;;SparkFun-Connectors-M03-;;SparkFun-Connectors-M03-
+10953;Header 3;fritzing;sparkfun Pin Header;;SparkFun-Connectors-M03-JST-PTH;;SparkFun-Connectors-M03-JST-PTH
+10956;Header 3;fritzing;sparkfun Pin Header;;SparkFun-Connectors-M03-SMD;;SparkFun-Connectors-M03-SMD
+10991;MAGJACK;fritzing;sparkfun RJxx Jack;;SparkFun-Connectors-MAGJACK-;;SparkFun-Connectors-MAGJACK-
+10992;MAGJACK-2;fritzing;sparkfun RJxx Jack;;SparkFun-Connectors-MAGJACK-2-;;SparkFun-Connectors-MAGJACK-2-
+10993;MAGJACK-POE;fritzing;sparkfun RJxx Jack;;SparkFun-Connectors-MAGJACK-POE-;;SparkFun-Connectors-MAGJACK-POE-
+10994;MIDI_CONN_FEMALE;fritzing;sparkfun DIN Connector;;SparkFun-Connectors-MIDI_CONN_FEMALE-;;SparkFun-Connectors-MIDI_CONN_FEMALE-
+10995;MIDI_CONN_FEMALE_SUPPORT;fritzing;sparkfun DIN Connector;;SparkFun-Connectors-MIDI_CONN_FEMALE_SUPPORT-;;SparkFun-Connectors-MIDI_CONN_FEMALE_SUPPORT-
+10996;mini DIN 6 Connector;fritzing;sparkfun Mini-DIN Connector;;SparkFun-Connectors-MINI-DIN6-PTH;;SparkFun-Connectors-MINI-DIN6-PTH
+10997;MMA_ACCEL_CONNECTOR;fritzing;sparkfun mma_accel_connector;;SparkFun-Connectors-MMA_ACCEL_CONNECTOR-;;SparkFun-Connectors-MMA_ACCEL_CONNECTOR-
+10998;OBDII;fritzing;sparkfun obdii;;SparkFun-Connectors-OBDII-;;SparkFun-Connectors-OBDII-
+10999;PIC-ICSP-Mini;fritzing;sparkfun PIC ISCP;;SparkFun-Connectors-PIC-ICSP-MINI-;;SparkFun-Connectors-PIC-ICSP-MINI-
+11000;PIC-ICSP;fritzing;sparkfun PIC ISCP;;SparkFun-Connectors-PIC-ICSP-POLAR_LOCK;;SparkFun-Connectors-PIC-ICSP-POLAR_LOCK
+11001;PIC-ICSP;fritzing;sparkfun PIC ISCP;;SparkFun-Connectors-PIC-ICSP-PTH;;SparkFun-Connectors-PIC-ICSP-PTH
+11002;Power Jack;fritzing;sparkfun Power Jack;;SparkFun-Connectors-POWER_JACK-COMBO;;SparkFun-Connectors-POWER_JACK-COMBO
+11003;Power Jack;fritzing;sparkfun Power Jack;;SparkFun-Connectors-POWER_JACK-PTH;;SparkFun-Connectors-POWER_JACK-PTH
+11004;Power Jack;fritzing;sparkfun Power Jack;;SparkFun-Connectors-POWER_JACK-PTH_LOCK;;SparkFun-Connectors-POWER_JACK-PTH_LOCK
+11005;Power Jack;fritzing;sparkfun Power Jack;;SparkFun-Connectors-POWER_JACK-SLT;;SparkFun-Connectors-POWER_JACK-SLT
+11006;Power Jack;fritzing;sparkfun Power Jack;;SparkFun-Connectors-POWER_JACK-SMD;;SparkFun-Connectors-POWER_JACK-SMD
+11007;PSP_CONNECTOR;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-PSP_CONNECTOR-;;SparkFun-Connectors-PSP_CONNECTOR-
+11008;PSP_TOUCH_CONNECTOR;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-PSP_TOUCH_CONNECTOR-;;SparkFun-Connectors-PSP_TOUCH_CONNECTOR-
+11009;RCA;fritzing;sparkfun RCA Plug;;SparkFun-Connectors-RCA--LOCK;;SparkFun-Connectors-RCA--LOCK
+11010;RCA;fritzing;sparkfun RCA Plug;;SparkFun-Connectors-RCA-;;SparkFun-Connectors-RCA-
+11011;RJ11 Jack;fritzing;sparkfun RJ-XX Jack;;SparkFun-Connectors-RJ11-6-PTH_fix;;SparkFun-Connectors-RJ11-6-PTH_fix
+11012;RJ45 Jack;fritzing;sparkfun RJ-XX Jack;;SparkFun-Connectors-RJ45-8-PTH_fix;;SparkFun-Connectors-RJ45-8-PTH_fix
+11013;RJ45 Jack;fritzing;sparkfun RJ-XX Jack;;SparkFun-Connectors-RJ45-8-PTH_fix_bottom;;SparkFun-Connectors-RJ45-8-PTH_fix_bottom
+11014;RJ9;fritzing;sparkfun RJ-XX Jack;;SparkFun-Connectors-RJ9-PTH;;SparkFun-Connectors-RJ9-PTH
+11015;SCREENKEYMATINGCONNECTOR;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-SCREENKEYMATINGCONNECTOR-;;SparkFun-Connectors-SCREENKEYMATINGCONNECTOR-
+11016;SD_CARD_SOCKET;fritzing;sparkfun SD Card;;SparkFun-Connectors-SD_CARD_SOCKET-4UCON;;SparkFun-Connectors-SD_CARD_SOCKET-4UCON
+11017;SIM Socket;fritzing;sparkfun micro SIM Socket;;SparkFun-Connectors-SIMHOLDER-;;SparkFun-Connectors-SIMHOLDER-
+11018;SIMHOLDER2;fritzing;sparkfun SIM Socket;;SparkFun-Connectors-SIMHOLDER2-;;SparkFun-Connectors-SIMHOLDER2-
+11019;SIMHOLDER3;fritzing;sparkfun SIM Socket;;SparkFun-Connectors-SIMHOLDER3-;;SparkFun-Connectors-SIMHOLDER3-
+11020;SMA Antenna Connector;fritzing;sparkfun Antenna Connector;;SparkFun-Connectors-SMA_EDGE-;;SparkFun-Connectors-SMA_EDGE-
+11021;SMARTCARD;fritzing;sparkfun smartcard;;SparkFun-Connectors-SMARTCARD-SMD;;SparkFun-Connectors-SMARTCARD-SMD
+11022;STARBOARD_GND;fritzing;sparkfun starboard_gnd;;SparkFun-Connectors-STARBOARD_GND--SMALL;;SparkFun-Connectors-STARBOARD_GND--SMALL
+11023;STARBOARD_GND;fritzing;sparkfun starboard_gnd;;SparkFun-Connectors-STARBOARD_GND--SMALL2;;SparkFun-Connectors-STARBOARD_GND--SMALL2
+11024;STARBOARD_GND;fritzing;sparkfun starboard_gnd;;SparkFun-Connectors-STARBOARD_GND--WIDE;;SparkFun-Connectors-STARBOARD_GND--WIDE
+11025;STARBOARD_GND;fritzing;sparkfun starboard_gnd;;SparkFun-Connectors-STARBOARD_GND-;;SparkFun-Connectors-STARBOARD_GND-
+11026;STARBOARD_PWR;fritzing;sparkfun starboard_pwr;;SparkFun-Connectors-STARBOARD_PWR--TALL;;SparkFun-Connectors-STARBOARD_PWR--TALL
+11027;STARBOARD_PWR;fritzing;sparkfun starboard_pwr;;SparkFun-Connectors-STARBOARD_PWR--WIDE;;SparkFun-Connectors-STARBOARD_PWR--WIDE
+11028;TOUCH-SCREEN;fritzing;sparkfun Screen Connector;;SparkFun-Connectors-TOUCH-SCREEN-;;SparkFun-Connectors-TOUCH-SCREEN-
+11029;U.FL;fritzing;sparkfun Antenna Connector;;SparkFun-Connectors-U.FL-;;SparkFun-Connectors-U.FL-
+11030;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--A-H;;SparkFun-Connectors-USB--A-H
+11031;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--A-S;;SparkFun-Connectors-USB--A-S
+11032;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--A-SMD;;SparkFun-Connectors-USB--A-SMD
+11033;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--B-S;;SparkFun-Connectors-USB--B-S
+11034;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--JST-2MM-SMT;;SparkFun-Connectors-USB--JST-2MM-SMT
+11035;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--MB-H;;SparkFun-Connectors-USB--MB-H
+11036;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--MICROB;;SparkFun-Connectors-USB--MICROB
+11037;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB--SMD-NS;;SparkFun-Connectors-USB--SMD-NS
+11038;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-_;;SparkFun-Connectors-USB-_
+11039;Mini-USB _B_ connector with 5th pin broken out.;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-MINIB--5PIN;;SparkFun-Connectors-USB-MINIB--5PIN
+11040;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-OLD;;SparkFun-Connectors-USB-OLD
+11041;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-PCB;;SparkFun-Connectors-USB-PCB
+11042;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-PTH-VERTICAL;;SparkFun-Connectors-USB-PTH-VERTICAL
+11043;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-PTH;;SparkFun-Connectors-USB-PTH
+11044;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-SMD;;SparkFun-Connectors-USB-SMD
+11045;USB Connectors;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB-USB-A-S-NOSILK;;SparkFun-Connectors-USB-USB-A-S-NOSILK
+11046;USB_AB;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB_AB-;;SparkFun-Connectors-USB_AB-
+11047;USB_MICROB_PLUG;fritzing;sparkfun USB Plug;;SparkFun-Connectors-USB_MICROB_PLUG--PTH;;SparkFun-Connectors-USB_MICROB_PLUG--PTH
+11048;USB_MICROB_PLUG;fritzing;sparkfun USB Plug;;SparkFun-Connectors-USB_MICROB_PLUG--PTH2;;SparkFun-Connectors-USB_MICROB_PLUG--PTH2
+11049;USB_MICROB_PLUG;fritzing;sparkfun USB Plug;;SparkFun-Connectors-USB_MICROB_PLUG--SMT;;SparkFun-Connectors-USB_MICROB_PLUG--SMT
+11050;USB_MICROB_PLUG;fritzing;sparkfun USB Plug;;SparkFun-Connectors-USB_MICROB_PLUG-;;SparkFun-Connectors-USB_MICROB_PLUG-
+11051;USB+SHIELD;fritzing;sparkfun USB Connector;;SparkFun-Connectors-USB+SHIELD-;;SparkFun-Connectors-USB+SHIELD-
+11052;microSD Socket;fritzing;sparkfun microSD Socket;;SparkFun-Connectors-USD-SOCKET-NEW;;SparkFun-Connectors-USD-SOCKET-NEW
+11053;microSD Socket;fritzing;sparkfun microSD Socket;;SparkFun-Connectors-USD-SOCKET-USD;;SparkFun-Connectors-USD-SOCKET-USD
+11055;XLR3_NCFAH2;fritzing;sparkfun XLR Connector;;SparkFun-Connectors-XLR3_NCFAH2-;;SparkFun-Connectors-XLR3_NCFAH2-
+11056;ZIFSOCKET-28-3;fritzing;sparkfun IC Socket;;SparkFun-Connectors-ZIFSOCKET-28-3-ZIFFSOCKET-28-3;;SparkFun-Connectors-ZIFSOCKET-28-3-ZIFFSOCKET-28-3
+11057;ZIFSOCKET-40-6;fritzing;sparkfun IC Socket;;SparkFun-Connectors-ZIFSOCKET-40-6-DIL40-6-ZIF_SOCKET;;SparkFun-Connectors-ZIFSOCKET-40-6-DIL40-6-ZIF_SOCKET
+11058;ZUNE_CONNECTOR_MALE;fritzing;sparkfun Zune Connector;;SparkFun-Connectors-ZUNE_CONNECTOR_MALE-;;SparkFun-Connectors-ZUNE_CONNECTOR_MALE-
+11059;74*08;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*08-SE;;SparkFun-DigitalIC-74*08-SE
+11060;SELECTOR_MULTIPLEXER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*157-FK;;SparkFun-DigitalIC-74*157-FK
+11061;SELECTOR_MULTIPLEXER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*157-N;;SparkFun-DigitalIC-74*157-N
+11062;SELECTOR_MULTIPLEXER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*157-SO;;SparkFun-DigitalIC-74*157-SO
+11063;74*32;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*32-SE;;SparkFun-DigitalIC-74*32-SE
+11064;SHIFT REGISTER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*595-;;SparkFun-DigitalIC-74*595-
+11065;SHIFT REGISTER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*595-D;;SparkFun-DigitalIC-74*595-D
+11066;SHIFT REGISTER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*595-FK;;SparkFun-DigitalIC-74*595-FK
+11067;SHIFT REGISTER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74*595-N;;SparkFun-DigitalIC-74*595-N
+11068;74ACT125D;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74ACT125D-;;SparkFun-DigitalIC-74ACT125D-
+11069;74AHC1G08;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-74AHC1G08-;;SparkFun-DigitalIC-74AHC1G08-
+11070;74HC04_HEX_INVERTER;fritzing;sparkfun HEX IC;;SparkFun-DigitalIC-74HC04_HEX_INVERTER-;;SparkFun-DigitalIC-74HC04_HEX_INVERTER-
+11071;74LVC138AD;fritzing;sparkfun Decoder / Encoder;;SparkFun-DigitalIC-74LVC138AD-;;SparkFun-DigitalIC-74LVC138AD-
+11072;A6282;fritzing;sparkfun Led Driver;;SparkFun-DigitalIC-A6282--ES;;SparkFun-DigitalIC-A6282--ES
+11073;A6282;fritzing;sparkfun Led Driver;;SparkFun-DigitalIC-A6282--LP;;SparkFun-DigitalIC-A6282--LP
+11074;AT25FS010;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-AT25FS010-;;SparkFun-DigitalIC-AT25FS010-
+11075;AT45DB041B;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-AT45DB041B-;;SparkFun-DigitalIC-AT45DB041B-
+11076;AT45DB041B;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-AT45DB041B-WIDE;;SparkFun-DigitalIC-AT45DB041B-WIDE
+11077;AT45DB161D;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-AT45DB161D-;;SparkFun-DigitalIC-AT45DB161D-
+11078;ATMEGA128;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA128--SMD;;SparkFun-DigitalIC-ATMEGA128--SMD
+11079;ATMEGA128;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA128-_SMD;;SparkFun-DigitalIC-ATMEGA128-_SMD
+11080;ATMEGA168;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA168-;;SparkFun-DigitalIC-ATMEGA168-
+11081;ATMEGA168;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA168-MLF;;SparkFun-DigitalIC-ATMEGA168-MLF
+11082;ATMEGA2560;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA2560-AU;;SparkFun-DigitalIC-ATMEGA2560-AU
+11083;ATMEGA32U4;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA32U4-QFN;;SparkFun-DigitalIC-ATMEGA32U4-QFN
+11084;ATMEGA32U4;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA32U4-QFN2;;SparkFun-DigitalIC-ATMEGA32U4-QFN2
+11085;ATMEGA8U2;fritzing;Microcontroller;;SparkFun-DigitalIC-ATMEGA8U2-AU;;SparkFun-DigitalIC-ATMEGA8U2-AU
+11086;ATTINY13;fritzing;Microcontroller;;SparkFun-DigitalIC-ATTINY13-DIP;;SparkFun-DigitalIC-ATTINY13-DIP
+11087;ATTINY13;fritzing;Microcontroller;;SparkFun-DigitalIC-ATTINY13-SOIC;;SparkFun-DigitalIC-ATTINY13-SOIC
+11088;ATTINY24;fritzing;Microcontroller;;SparkFun-DigitalIC-ATTINY24-QFN;;SparkFun-DigitalIC-ATTINY24-QFN
+11089;ATTINY45;fritzing;Microcontroller;;SparkFun-DigitalIC-ATTINY45-;;SparkFun-DigitalIC-ATTINY45-
+11090;ATTINY45;fritzing;Microcontroller;;SparkFun-DigitalIC-ATTINY45-DIP8;;SparkFun-DigitalIC-ATTINY45-DIP8
+11091;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8--AI;;SparkFun-DigitalIC-AVR-MEGA8--AI
+11092;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8--MI;;SparkFun-DigitalIC-AVR-MEGA8--MI
+11093;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8-P-KIT;;SparkFun-DigitalIC-AVR-MEGA8-P-KIT
+11094;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8-P-PTH;;SparkFun-DigitalIC-AVR-MEGA8-P-PTH
+11095;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8-P-SIM;;SparkFun-DigitalIC-AVR-MEGA8-P-SIM
+11096;MICROCONTROLLER;fritzing;sparkfun ATmega;;SparkFun-DigitalIC-AVR-MEGA8-P-ZIF_SOCKET;;SparkFun-DigitalIC-AVR-MEGA8-P-ZIF_SOCKET
+11097;Single-Chip USB to UART Bridge;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-CP2103_USB_UART-;;SparkFun-DigitalIC-CP2103_USB_UART-
+11098;Single-Chip USB to UART Bridge;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-CP210X_USB_UART-;;SparkFun-DigitalIC-CP210X_USB_UART-
+11099;CY7C64215;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-CY7C64215-;;SparkFun-DigitalIC-CY7C64215-
+11100;DOSonCHIP IC;fritzing;sparkfun Data Storage IC;;SparkFun-DigitalIC-DOSONCHIP-IC-LQFP;;SparkFun-DigitalIC-DOSONCHIP-IC-LQFP
+11101;DOSonCHIP IC;fritzing;sparkfun Data Storage IC;;SparkFun-DigitalIC-DOSONCHIP-IC-QFN;;SparkFun-DigitalIC-DOSONCHIP-IC-QFN
+11102;DOSonCHIP IC;fritzing;sparkfun Data Storage IC;;SparkFun-DigitalIC-DOSONCHIP-IC-QFN_ALT1;;SparkFun-DigitalIC-DOSONCHIP-IC-QFN_ALT1
+11103;DSPIC30F4011;fritzing;sparkfun DSP;;SparkFun-DigitalIC-DSPIC30F4011-;;SparkFun-DigitalIC-DSPIC30F4011-
+11104;DSPIC30F4011;fritzing;sparkfun DSP;;SparkFun-DigitalIC-DSPIC30F4011-DIL;;SparkFun-DigitalIC-DSPIC30F4011-DIL
+11105;DSPIC30F6015;fritzing;sparkfun DSP;;SparkFun-DigitalIC-DSPIC30F6015-SMD;;SparkFun-DigitalIC-DSPIC30F6015-SMD
+11106;DSPIC33FJ256GP710;fritzing;sparkfun DSP;;SparkFun-DigitalIC-DSPIC33FJ256GP710-_;;SparkFun-DigitalIC-DSPIC33FJ256GP710-_
+11107;EEPROM-I2C;fritzing;sparkfun EEPROM;;SparkFun-DigitalIC-EEPROM-I2C-SMD;;SparkFun-DigitalIC-EEPROM-I2C-SMD
+11108;ENC28J60;fritzing;sparkfun Ethernet IC;;SparkFun-DigitalIC-ENC28J60-;;SparkFun-DigitalIC-ENC28J60-
+11109;EP2C8_PQ208;fritzing;sparkfun FPGA;;SparkFun-DigitalIC-EP2C8_PQ208-;;SparkFun-DigitalIC-EP2C8_PQ208-
+11110;FT2232D;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-FT2232D-;;SparkFun-DigitalIC-FT2232D-
+11111;USB UART;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-FT232RL-BASIC-SSOP;;SparkFun-DigitalIC-FT232RL-BASIC-SSOP
+11112;USB UART;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-FT232RL-SSOP;;SparkFun-DigitalIC-FT232RL-SSOP
+11113;FT232RQ;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-FT232RQ-;;SparkFun-DigitalIC-FT232RQ-
+11114;USB FIFO Controller;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-FT245RL-;;SparkFun-DigitalIC-FT245RL-
+11115;HEF4543;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-HEF4543-PTH;;SparkFun-DigitalIC-HEF4543-PTH
+11116;HEX_CONVERTER;fritzing;sparkfun HEX Buffer/Converter;;SparkFun-DigitalIC-HEX_CONVERTER-;;SparkFun-DigitalIC-HEX_CONVERTER-
+11117;ICL3232;fritzing;sparkfun Serial IC;;SparkFun-DigitalIC-ICL3232-;;SparkFun-DigitalIC-ICL3232-
+11118;INVERTER;fritzing;sparkfun Inverter;;SparkFun-DigitalIC-INVERTER-;;SparkFun-DigitalIC-INVERTER-
+11119;INVERTER;fritzing;sparkfun Inverter;;SparkFun-DigitalIC-INVERTER-__;;SparkFun-DigitalIC-INVERTER-__
+11120;INVERTING_SCHMITT_TRIGGER;fritzing;sparkfun Intering Schmitt Trigger;;SparkFun-DigitalIC-INVERTING_SCHMITT_TRIGGER-;;SparkFun-DigitalIC-INVERTING_SCHMITT_TRIGGER-
+11121;ISD1900;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-ISD1900-ISD1932;;SparkFun-DigitalIC-ISD1900-ISD1932
+11122;LPC2103;fritzing;sparkfun ARM;;SparkFun-DigitalIC-LPC2103-;;SparkFun-DigitalIC-LPC2103-
+11123;LPC213X;fritzing;sparkfun ARM;;SparkFun-DigitalIC-LPC213X-;;SparkFun-DigitalIC-LPC213X-
+11124;M74HC238;fritzing;sparkfun DECODER;;SparkFun-DigitalIC-M74HC238-;;SparkFun-DigitalIC-M74HC238-
+11125;M93C46;fritzing;sparkfun EEPROM;;SparkFun-DigitalIC-M93C46-;;SparkFun-DigitalIC-M93C46-
+11126;RS232 Transceiver;fritzing;sparkfun Serial IC;;SparkFun-DigitalIC-MAX232-PTH;;SparkFun-DigitalIC-MAX232-PTH
+11127;RS232 Transceiver;fritzing;sparkfun Serial IC;;SparkFun-DigitalIC-MAX232-SOIC16;;SparkFun-DigitalIC-MAX232-SOIC16
+11128;MAX3421E;fritzing;sparkfun USB Controller;;SparkFun-DigitalIC-MAX3421E-SMD;;SparkFun-DigitalIC-MAX3421E-SMD
+11129;MAX485;fritzing;sparkfun Serial IC;;SparkFun-DigitalIC-MAX485-DIL;;SparkFun-DigitalIC-MAX485-DIL
+11130;MAX7219;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-MAX7219-DIP;;SparkFun-DigitalIC-MAX7219-DIP
+11131;MAX7456;fritzing;sparkfun Video;;SparkFun-DigitalIC-MAX7456-;;SparkFun-DigitalIC-MAX7456-
+11132;MAX7456;fritzing;sparkfun Video;;SparkFun-DigitalIC-MAX7456-GROUNDPAD;;SparkFun-DigitalIC-MAX7456-GROUNDPAD
+11133;MBED_NXP_LPC1768;fritzing;sparkfun ARM uC;;SparkFun-DigitalIC-MBED_NXP_LPC1768-;;SparkFun-DigitalIC-MBED_NXP_LPC1768-
+11134;MC9S12XS64;fritzing;sparkfun Misc Mikrocontroller;;SparkFun-DigitalIC-MC9S12XS64-;;SparkFun-DigitalIC-MC9S12XS64-
+11135;MCP130;fritzing;sparkfun Misc Mikrocontroller;;SparkFun-DigitalIC-MCP130-SOT;;SparkFun-DigitalIC-MCP130-SOT
+11136;MCP2551;fritzing;sparkfun CAN Bus IC;;SparkFun-DigitalIC-MCP2551-;;SparkFun-DigitalIC-MCP2551-
+11137;NAND256;fritzing;sparkfun nand256;;SparkFun-DigitalIC-NAND256-;;SparkFun-DigitalIC-NAND256-
+11138;NC7WZ07;fritzing;sparkfun nc7wz07;;SparkFun-DigitalIC-NC7WZ07-;;SparkFun-DigitalIC-NC7WZ07-
+11139;NCP303LSN09;fritzing;sparkfun ncp303lsn09;;SparkFun-DigitalIC-NCP303LSN09-;;SparkFun-DigitalIC-NCP303LSN09-
+11140;P8X32A-Q44;fritzing;sparkfun p8x32a-q44;;SparkFun-DigitalIC-P8X32A-Q44-;;SparkFun-DigitalIC-P8X32A-Q44-
+11141;PCA9306;fritzing;sparkfun pca9306;;SparkFun-DigitalIC-PCA9306-;;SparkFun-DigitalIC-PCA9306-
+11142;PCF8575C;fritzing;sparkfun pcf8575c;;SparkFun-DigitalIC-PCF8575C-;;SparkFun-DigitalIC-PCF8575C-
+11143;PIC 16F688;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC16F688-SMD;;SparkFun-DigitalIC-PIC16F688-SMD
+11144;PIC16F88-DIP;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC16F88-DIP-;;SparkFun-DigitalIC-PIC16F88-DIP-
+11145;PIC 16F8x;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC16F88-SSOP-;;SparkFun-DigitalIC-PIC16F88-SSOP-
+11146;PIC16F883;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC16F883-;;SparkFun-DigitalIC-PIC16F883-
+11147;PIC16F913;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC16F913-SOIC28;;SparkFun-DigitalIC-PIC16F913-SOIC28
+11148;PIC18F2455;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC18F2455-SMD;;SparkFun-DigitalIC-PIC18F2455-SMD
+11149;PIC18F2550;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC18F2550-;;SparkFun-DigitalIC-PIC18F2550-
+11150;PIC24FXXXDAX06;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC24FXXXDAX06-;;SparkFun-DigitalIC-PIC24FXXXDAX06-
+11151;PIC24HJ32GP202;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC24HJ32GP202-DIP;;SparkFun-DigitalIC-PIC24HJ32GP202-DIP
+11152;PIC24HJ32GP202;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC24HJ32GP202-SMD;;SparkFun-DigitalIC-PIC24HJ32GP202-SMD
+11153;PIC32MX440F512H;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-PIC32MX440F512H-;;SparkFun-DigitalIC-PIC32MX440F512H-
+11154;PL-2303XA;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-PL-2303XA-;;SparkFun-DigitalIC-PL-2303XA-
+11155;RS485;fritzing;sparkfun COM IC;;SparkFun-DigitalIC-RS485-SOIC;;SparkFun-DigitalIC-RS485-SOIC
+11156;RS485_SP491;fritzing;sparkfun COM IC;;SparkFun-DigitalIC-RS485_SP491-;;SparkFun-DigitalIC-RS485_SP491-
+11157;SC16IS750;fritzing;sparkfun UART IC;;SparkFun-DigitalIC-SC16IS750-;;SparkFun-DigitalIC-SC16IS750-
+11158;SCANTOOL;fritzing;sparkfun UART IC;;SparkFun-DigitalIC-SCANTOOL-;;SparkFun-DigitalIC-SCANTOOL-
+11159;SN74HC251;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-SN74HC251-_SMD;;SparkFun-DigitalIC-SN74HC251-_SMD
+11160;SN74LVC1G08;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-SN74LVC1G08-;;SparkFun-DigitalIC-SN74LVC1G08-
+11161;SPEAKJET;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-SPEAKJET-DIP;;SparkFun-DigitalIC-SPEAKJET-DIP
+11162;SPEAKJET;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-SPEAKJET-SMD;;SparkFun-DigitalIC-SPEAKJET-SMD
+11163;SPI_FLASH-X25XX;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD;;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD
+11164;SPI_FLASH-X25XX;fritzing;sparkfun Flash Memory;;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD1;;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD1
+11165;STM811;fritzing;sparkfun Reset IC;;SparkFun-DigitalIC-STM811-;;SparkFun-DigitalIC-STM811-
+11166;STP16CP05;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-STP16CP05-;;SparkFun-DigitalIC-STP16CP05-
+11167;STW5093;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-STW5093-;;SparkFun-DigitalIC-STW5093-
+11168;TC7SU04F;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-TC7SU04F-;;SparkFun-DigitalIC-TC7SU04F-
+11169;TJA1040;fritzing;sparkfun CAN Bus IC;;SparkFun-DigitalIC-TJA1040-;;SparkFun-DigitalIC-TJA1040-
+11170;Packages:;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-TLC5940--NT;;SparkFun-DigitalIC-TLC5940--NT
+11171;Packages:;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-TLC5940--RHB;;SparkFun-DigitalIC-TLC5940--RHB
+11172;Packages:;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-TLC5940-PWP;;SparkFun-DigitalIC-TLC5940-PWP
+11173;UBW32_PIC32MX4XXL;fritzing;sparkfun PIC UC;;SparkFun-DigitalIC-UBW32_PIC32MX4XXL-TQFP100;;SparkFun-DigitalIC-UBW32_PIC32MX4XXL-TQFP100
+11174;UM-FPU_V3_1;fritzing;sparkfun uM-FPU V3.1;;SparkFun-DigitalIC-UM-FPU_V3_1-DIL;;SparkFun-DigitalIC-UM-FPU_V3_1-DIL
+11175;UM-FPU_V3_1;fritzing;sparkfun uM-FPU V3.1;;SparkFun-DigitalIC-UM-FPU_V3_1-SO;;SparkFun-DigitalIC-UM-FPU_V3_1-SO
+11176;UNBUFFERED_INVERTER;fritzing;sparkfun Logic IC;;SparkFun-DigitalIC-UNBUFFERED_INVERTER-;;SparkFun-DigitalIC-UNBUFFERED_INVERTER-
+11177;USB3318;fritzing;sparkfun USB IC;;SparkFun-DigitalIC-USB3318-;;SparkFun-DigitalIC-USB3318-
+11178;VS1000;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-VS1000-;;SparkFun-DigitalIC-VS1000-
+11179;VS1002;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-VS1002-;;SparkFun-DigitalIC-VS1002-
+11180;VS1033;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-VS1033-;;SparkFun-DigitalIC-VS1033-
+11181;VS1103;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-VS1103-;;SparkFun-DigitalIC-VS1103-
+11182;LQFP-80;fritzing;sparkfun Ethernet controller;;SparkFun-DigitalIC-W5100-;;SparkFun-DigitalIC-W5100-
+11183;WS2801;fritzing;sparkfun LED Driver;;SparkFun-DigitalIC-WS2801-;;SparkFun-DigitalIC-WS2801-
+11184;WTV020SD;fritzing;sparkfun Audio IC;;SparkFun-DigitalIC-WTV020SD-;;SparkFun-DigitalIC-WTV020SD-
+11185;XC3S250_500E-PQ208;fritzing;sparkfun FPGA;;SparkFun-DigitalIC-XC3S250_500E-PQ208-;;SparkFun-DigitalIC-XC3S250_500E-PQ208-
+11186;XMEGA-100;fritzing;sparkfun AVR UC;;SparkFun-DigitalIC-XMEGA-100-SMD;;SparkFun-DigitalIC-XMEGA-100-SMD
+11187;XMEGA-A3;fritzing;sparkfun AVR UC;;SparkFun-DigitalIC-XMEGA-A3--AU;;SparkFun-DigitalIC-XMEGA-A3--AU
+11188;XR2206;fritzing;sparkfun Function Generator;;SparkFun-DigitalIC-XR2206-;;SparkFun-DigitalIC-XR2206-
+11189;XS1_L1_64LQFP;fritzing;sparkfun XMos;;SparkFun-DigitalIC-XS1_L1_64LQFP-;;SparkFun-DigitalIC-XS1_L1_64LQFP-
+11190;BAV99;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-BAV99-;;SparkFun-DiscreteSemi-BAV99-
+11191;BC847PN;fritzing;sparkfun Transistor IC;;SparkFun-DiscreteSemi-BC847PN-;;SparkFun-DiscreteSemi-BC847PN-
+11192;CNZ1120;fritzing;sparkfun Optoisolator;;SparkFun-DiscreteSemi-CNZ1120-PTH;;SparkFun-DiscreteSemi-CNZ1120-PTH
+11193;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-1N4148_v2;;SparkFun-DiscreteSemi-DIODE-1N4148_v2
+11194;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-HV_v2;;SparkFun-DiscreteSemi-DIODE-HV_v2
+11195;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-PTH_v2;;SparkFun-DiscreteSemi-DIODE-PTH_v2
+11196;DIODE-SCHOTTKY;fritzing;sparkfun Schottky Diode;;SparkFun-DiscreteSemi-DIODE-SCHOTTKY-_;;SparkFun-DiscreteSemi-DIODE-SCHOTTKY-_
+11197;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SMA-ALT;;SparkFun-DiscreteSemi-DIODE-SMA-ALT
+11198;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SMA-KIT;;SparkFun-DiscreteSemi-DIODE-SMA-KIT
+11199;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SMA;;SparkFun-DiscreteSemi-DIODE-SMA
+11200;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SMB;;SparkFun-DiscreteSemi-DIODE-SMB
+11201;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SOD;;SparkFun-DiscreteSemi-DIODE-SOD
+11202;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SOD523;;SparkFun-DiscreteSemi-DIODE-SOD523
+11203;Diode;fritzing;sparkfun Diode;;SparkFun-DiscreteSemi-DIODE-SOT23;;SparkFun-DiscreteSemi-DIODE-SOT23
+11204;DIODE-ZENER;fritzing;sparkfun Zener Diode;;SparkFun-DiscreteSemi-DIODE-ZENER--BZT52;;SparkFun-DiscreteSemi-DIODE-ZENER--BZT52
+11205;DIODE-ZENER;fritzing;sparkfun Zener Diode;;SparkFun-DiscreteSemi-DIODE-ZENER-PTH;;SparkFun-DiscreteSemi-DIODE-ZENER-PTH
+11206;DIODE-ZENER;fritzing;sparkfun Zener Diode;;SparkFun-DiscreteSemi-DIODE-ZENER-SMB;;SparkFun-DiscreteSemi-DIODE-ZENER-SMB
+11207;GP1A57HR;fritzing;sparkfun Optoisolator;;SparkFun-DiscreteSemi-GP1A57HR-;;SparkFun-DiscreteSemi-GP1A57HR-
+11208;ILD213T;fritzing;sparkfun Optoisolator;;SparkFun-DiscreteSemi-ILD213T-;;SparkFun-DiscreteSemi-ILD213T-
+11209;IRF7507;fritzing;sparkfun Transistor IC;;SparkFun-DiscreteSemi-IRF7507-;;SparkFun-DiscreteSemi-IRF7507-
+11210;MMBZ27VCLT1;fritzing;sparkfun Zener Diode;;SparkFun-DiscreteSemi-MMBZ27VCLT1-;;SparkFun-DiscreteSemi-MMBZ27VCLT1-
+11211;MMDT3904;fritzing;sparkfun Transistor IC;;SparkFun-DiscreteSemi-MMDT3904-;;SparkFun-DiscreteSemi-MMDT3904-
+11212;MOC3031-M;fritzing;sparkfun TRIAC;;SparkFun-DiscreteSemi-MOC3031-M-;;SparkFun-DiscreteSemi-MOC3031-M-
+11213;MOSFET-NCHANNEL;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-FDD8580;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-FDD8580
+11214;MOSFET-NCHANNEL;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH
+11215;MOSFET-NCHANNEL;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH2;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH2
+11216;MOSFET-NCHANNEL;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SMD;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SMD
+11217;MOSFET-NCHANNEL-SOIC8;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOIC8-;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOIC8-
+11218;MOSFET-NCHANNEL;fritzing;sparkfun Transistor (Mosfet);;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOT323;;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOT323
+11219;MOSFET-PCHANNEL;fritzing;sparkfun Mosfet (P Channel);;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD;;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD
+11220;MOSFET-PCHANNEL-SOIC8;fritzing;sparkfun Mosfet (P Channel);;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SOIC8-SOIC8;;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SOIC8-SOIC8
+11221;NDS8434;fritzing;sparkfun Mosfet (N Channel);;SparkFun-DiscreteSemi-NDS8434-;;SparkFun-DiscreteSemi-NDS8434-
+11222;OPTO_DARL_6N138S;fritzing;sparkfun Optoisolator;;SparkFun-DiscreteSemi-OPTO_DARL_6N138S-;;SparkFun-DiscreteSemi-OPTO_DARL_6N138S-
+11223;TCMT1103-OPTO;fritzing;sparkfun Optoisolator;;SparkFun-DiscreteSemi-TCMT1103-OPTO-;;SparkFun-DiscreteSemi-TCMT1103-OPTO-
+11224;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-_;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-_
+11225;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23-3;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23-3
+11226;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23
+11227;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT89;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT89
+11228;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO-92-AMMO;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO-92-AMMO
+11229;TRANSISTOR_NPN;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO92;;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO92
+11230;TRANSISTOR_NPN_2;fritzing;sparkfun Transistor NPN;;SparkFun-DiscreteSemi-TRANSISTOR_NPN_2-PTH;;SparkFun-DiscreteSemi-TRANSISTOR_NPN_2-PTH
+11231;TRANSISTOR_PNP;fritzing;sparkfun Transistor PNP;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-
+11232;TRANSISTOR_PNP;fritzing;sparkfun Transistor PNP;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-SMD;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-SMD
+11233;TRANSISTOR_PNP;fritzing;sparkfun Transistor PNP;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-TO92;;SparkFun-DiscreteSemi-TRANSISTOR_PNP-TO92
+11234;TRIAC;fritzing;sparkfun TRIAC;;SparkFun-DiscreteSemi-TRIAC-PTH;;SparkFun-DiscreteSemi-TRIAC-PTH
+11235;TRIAC;fritzing;sparkfun TRIAC;;SparkFun-DiscreteSemi-TRIAC-SMD;;SparkFun-DiscreteSemi-TRIAC-SMD
+11236;TVS;fritzing;sparkfun Diode (TVS);;SparkFun-DiscreteSemi-TVS-;;SparkFun-DiscreteSemi-TVS-
+11237;V-REFERENCE;fritzing;sparkfun Zener Diode;;SparkFun-DiscreteSemi-V-REFERENCE-SMD;;SparkFun-DiscreteSemi-V-REFERENCE-SMD
+11238;V18ZA2P;fritzing;sparkfun Varistor;;SparkFun-DiscreteSemi-V18ZA2P-;;SparkFun-DiscreteSemi-V18ZA2P-
+11239;VARISTOR;fritzing;sparkfun Varistor;;SparkFun-DiscreteSemi-VARISTOR--0402;;SparkFun-DiscreteSemi-VARISTOR--0402
+11240;VARISTOR;fritzing;sparkfun Varistor;;SparkFun-DiscreteSemi-VARISTOR--0603;;SparkFun-DiscreteSemi-VARISTOR--0603
+11241;NPN_PNP Transistor Array;fritzing;sparkfun NPN/PNP Transistor Array;;SparkFun-DiscreteSemi-XN04312-SOT;;SparkFun-DiscreteSemi-XN04312-SOT
+11242;7-SEGMENT-4DIGIT;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-4DIGIT-;;SparkFun-Displays-7-SEGMENT-4DIGIT-
+11243;7-SEGMENT-4DIGIT;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-4DIGIT-FOR_POGOBED_ONLY;;SparkFun-Displays-7-SEGMENT-4DIGIT-FOR_POGOBED_ONLY
+11244;7-SEGMENT-4DIGIT;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-4DIGIT-PTH;;SparkFun-Displays-7-SEGMENT-4DIGIT-PTH
+11245;7-SEGMENT-4DIGIT-YOUNGSUN;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-;;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-
+11246;7-SEGMENT-4DIGIT-YOUNGSUN;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-LONGPADS;;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-LONGPADS
+11247;7-SEGMENT-DISPLAY-1_-RED;fritzing;sparkfun Charakter Display;;SparkFun-Displays-7-SEGMENT-DISPLAY-1_-RED-;;SparkFun-Displays-7-SEGMENT-DISPLAY-1_-RED-
+11248;7-SEGMENT-DISPLAY;fritzing;sparkfun LED Segment Display;;SparkFun-Displays-7-SEGMENT-DISPLAY-PTH;;SparkFun-Displays-7-SEGMENT-DISPLAY-PTH
+11249;Alphanumeric LED Display;fritzing;sparkfun LED Display;;SparkFun-Displays-ALPHANUMERIC-PTH;;SparkFun-Displays-ALPHANUMERIC-PTH
+11250;LCD-16X2;fritzing;sparkfun LCD (Text-only);;SparkFun-Displays-LCD-16X2-8X2-KIT;;SparkFun-Displays-LCD-16X2-8X2-KIT
+11251;LCD-16X2;fritzing;sparkfun LCD (Text-only);;SparkFun-Displays-LCD-16X2-8X2;;SparkFun-Displays-LCD-16X2-8X2
+11252;LCD-16X2;fritzing;sparkfun LCD (Text-only);;SparkFun-Displays-LCD-16X2-NOHOLES;;SparkFun-Displays-LCD-16X2-NOHOLES
+11253;LCD-16X2;fritzing;sparkfun LCD (Text-only);;SparkFun-Displays-LCD-16X2-NOSILK;;SparkFun-Displays-LCD-16X2-NOSILK
+11254;LCD-16X2;fritzing;sparkfun LCD (Text-only);;SparkFun-Displays-LCD-16X2-SILK;;SparkFun-Displays-LCD-16X2-SILK
+11255;Graphical LCD 128x64;fritzing;sparkfun LCD (Graphical);;SparkFun-Displays-LCD-G12864-BARE;;SparkFun-Displays-LCD-G12864-BARE
+11256;Graphical LCD 128x64;fritzing;sparkfun LCD (Graphical);;SparkFun-Displays-LCD-G12864-FULL;;SparkFun-Displays-LCD-G12864-FULL
+11257;LCD_BACKLIGHT_PADS;fritzing;sparkfun LCD (Graphical);;SparkFun-Displays-LCD_BACKLIGHT_PADS-;;SparkFun-Displays-LCD_BACKLIGHT_PADS-
+11258;LCD_CFAX;fritzing;sparkfun LCD (Graphical);;SparkFun-Displays-LCD_CFAX-;;SparkFun-Displays-LCD_CFAX-
+11259;Nokia 6100 Color LCD;fritzing;sparkfun LCD (Graphical);;SparkFun-Displays-NOKIA6100_LCD-;;SparkFun-Displays-NOKIA6100_LCD-
+11260;6400BG_HEATSINK;fritzing;sparkfun Heatsink;;SparkFun-Electromechanical-6400BG_HEATSINK-;;SparkFun-Electromechanical-6400BG_HEATSINK-
+11261;SPDT Slide Switch;fritzing;sparkfun Slide switch;;SparkFun-Electromechanical-AYZ0202-;;SparkFun-Electromechanical-AYZ0202-
+11262;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-1100;;SparkFun-Electromechanical-BATTERY-1100
+11263;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-12MM;;SparkFun-Electromechanical-BATTERY-12MM
+11264;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-12PTH;;SparkFun-Electromechanical-BATTERY-12PTH
+11265;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-20MM_4LEGS;;SparkFun-Electromechanical-BATTERY-20MM_4LEGS
+11266;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-20PTH;;SparkFun-Electromechanical-BATTERY-20PTH
+11267;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-20PTH2;;SparkFun-Electromechanical-BATTERY-20PTH2
+11268;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-20SMD;;SparkFun-Electromechanical-BATTERY-20SMD
+11269;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-245MM;;SparkFun-Electromechanical-BATTERY-245MM
+11270;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-245PTH;;SparkFun-Electromechanical-BATTERY-245PTH
+11271;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-AA-PANEL;;SparkFun-Electromechanical-BATTERY-AA-PANEL
+11272;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-AA;;SparkFun-Electromechanical-BATTERY-AA
+11273;Battery Holders;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-BATTERY-FOB;;SparkFun-Electromechanical-BATTERY-FOB
+11274;BUTTON-CONDUCTIVE;fritzing;sparkfun Button (Conductive);;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-;;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-
+11275;BUTTON-CONDUCTIVE;fritzing;sparkfun Button (Conductive);;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD-0.1_;;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD-0.1_
+11276;BUTTON-CONDUCTIVE;fritzing;sparkfun Button (Conductive);;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD;;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD
+11277;BUTTON-MAGNETIC;fritzing;Button;;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-female;;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-female
+11278;BUTTON-MAGNETIC;fritzing;Button;;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-male;;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-male
+11279;BUTTON-MAGNETIC;fritzing;Button;;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-female;;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-female
+11280;BUTTON-MAGNETIC;fritzing;Button;;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-male;;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-male
+11281;BUTTONPAD-2X2;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-2X2--SPECIAL;;SparkFun-Electromechanical-BUTTONPAD-2X2--SPECIAL
+11282;BUTTONPAD-2X2;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-2X2-;;SparkFun-Electromechanical-BUTTONPAD-2X2-
+11283;BUTTONPAD-2X2SINGLE;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-;;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-
+11284;BUTTONPAD-2X2SINGLE;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-KIT;;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-KIT
+11285;BUTTONPAD-4X4;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-4X4-;;SparkFun-Electromechanical-BUTTONPAD-4X4-
+11286;BUTTONPAD-4X4;fritzing;sparkfun Button pad;;SparkFun-Electromechanical-BUTTONPAD-4X4-SPECIAL;;SparkFun-Electromechanical-BUTTONPAD-4X4-SPECIAL
+11287;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-NS;;SparkFun-Electromechanical-BUZZER-NS
+11288;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-PTH-NS-KIT;;SparkFun-Electromechanical-BUZZER-PTH-NS-KIT
+11289;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-PTH;;SparkFun-Electromechanical-BUZZER-PTH
+11290;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-SMD;;SparkFun-Electromechanical-BUZZER-SMD
+11291;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-SMD2-KIT;;SparkFun-Electromechanical-BUZZER-SMD2-KIT
+11292;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-SMD2;;SparkFun-Electromechanical-BUZZER-SMD2
+11293;Buzzer 12mm;fritzing;sparkfun Buzzer;;SparkFun-Electromechanical-BUZZER-SMD3;;SparkFun-Electromechanical-BUZZER-SMD3
+11294;CAPSENSE_PAD;fritzing;sparkfun Touchsensor;;SparkFun-Electromechanical-CAPSENSE_PAD-;;SparkFun-Electromechanical-CAPSENSE_PAD-
+11295;ENCODER-QUADRATURE;fritzing;sparkfun Rotary Encoder;;SparkFun-Electromechanical-ENCODER-QUADRATURE-;;SparkFun-Electromechanical-ENCODER-QUADRATURE-
+11296;ENCODER_2LED;fritzing;sparkfun Rotary Encoder;;SparkFun-Electromechanical-ENCODER_2LED-;;SparkFun-Electromechanical-ENCODER_2LED-
+11297;ENCODER_RGB_CA;fritzing;sparkfun Rotary Encoder;;SparkFun-Electromechanical-ENCODER_RGB_CA-;;SparkFun-Electromechanical-ENCODER_RGB_CA-
+11298;FKIT-COIN_CELL;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-FKIT-COIN_CELL-LIR2450-H;;SparkFun-Electromechanical-FKIT-COIN_CELL-LIR2450-H
+11299;FKIT-RIBBON_CONNECTOR;fritzing;sparkfun E-Textiles Connector;;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_L_REV2;;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_L_REV2
+11300;FKIT-RIBBON_CONNECTOR;fritzing;sparkfun E-Textiles Connector;;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_R_REV2;;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_R_REV2
+11301;FKIT-SNAP_CONNECTOR;fritzing;sparkfun E-Textiles Connector;;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--FEMALE;;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--FEMALE
+11302;FKIT-SNAP_CONNECTOR;fritzing;sparkfun E-Textiles Connector;;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--MALE;;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--MALE
+11303;G3VM-61E1;fritzing;sparkfun Solid state relay;;SparkFun-Electromechanical-G3VM-61E1-;;SparkFun-Electromechanical-G3VM-61E1-
+11304;JOYSTICK-PSP1000;fritzing;sparkfun Joystick;;SparkFun-Electromechanical-JOYSTICK-PSP1000-;;SparkFun-Electromechanical-JOYSTICK-PSP1000-
+11305;Thumb Joystick;fritzing;sparkfun Joystick;;SparkFun-Electromechanical-JOYSTICK-PTH;;SparkFun-Electromechanical-JOYSTICK-PTH
+11306;JOYSTICK_MINI;fritzing;sparkfun Joystick;;SparkFun-Electromechanical-JOYSTICK_MINI-;;SparkFun-Electromechanical-JOYSTICK_MINI-
+11307;LIPO-110mAh;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-LIPO-OUTLINE-100;;SparkFun-Electromechanical-LIPO-OUTLINE-100
+11308;LIPO-1000mAh;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-LIPO-OUTLINE-1100;;SparkFun-Electromechanical-LIPO-OUTLINE-1100
+11309;LIPO-2000mAh;fritzing;sparkfun Battery Holder;;SparkFun-Electromechanical-LIPO-OUTLINE-2000;;SparkFun-Electromechanical-LIPO-OUTLINE-2000
+11310;MAGNET;fritzing;sparkfun Magnet;;SparkFun-Electromechanical-MAGNET-18MM;;SparkFun-Electromechanical-MAGNET-18MM
+11311;Vibration Motor- ROB-08449;fritzing;sparkfun Motor (Vibration);;SparkFun-Electromechanical-MOTOR-10MM;;SparkFun-Electromechanical-MOTOR-10MM
+11312;N35P112;fritzing;sparkfun Joystick;;SparkFun-Electromechanical-N35P112-;;SparkFun-Electromechanical-N35P112-
+11313;Navigation Switch;fritzing;sparkfun Navigation switch;;SparkFun-Electromechanical-NAV_SWITCH-SMD;;SparkFun-Electromechanical-NAV_SWITCH-SMD
+11314;POT;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT--RV16AF-20;;SparkFun-Electromechanical-POT--RV16AF-20
+11315;POT;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT-;;SparkFun-Electromechanical-POT-
+11316;POT;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT-100K_3362U;;SparkFun-Electromechanical-POT-100K_3362U
+11317;POT;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT-MAM;;SparkFun-Electromechanical-POT-MAM
+11318;POT;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT-TRIM;;SparkFun-Electromechanical-POT-TRIM
+11319;POT_SWITCH;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT_SWITCH-POT_PTH;;SparkFun-Electromechanical-POT_SWITCH-POT_PTH
+11320;POT_SWITCH;fritzing;sparkfun Potentiometer;;SparkFun-Electromechanical-POT_SWITCH-POT_PTH_SWITCH;;SparkFun-Electromechanical-POT_SWITCH-POT_PTH_SWITCH
+11321;RELAY;fritzing;sparkfun Relay (SPDT);;SparkFun-Electromechanical-RELAY-PTH;;SparkFun-Electromechanical-RELAY-PTH
+11322;RELAY;fritzing;sparkfun Relay (SPDT);;SparkFun-Electromechanical-RELAY-PTH2;;SparkFun-Electromechanical-RELAY-PTH2
+11323;RELAY;fritzing;sparkfun Relay (SPDT);;SparkFun-Electromechanical-RELAY-PTH3;;SparkFun-Electromechanical-RELAY-PTH3
+11324;RELAY;fritzing;sparkfun Relay (SPDT);;SparkFun-Electromechanical-RELAY-PTH4;;SparkFun-Electromechanical-RELAY-PTH4
+11325;RELAY-SOLIDSTATE;fritzing;sparkfun Solid state relay (SPDT);;SparkFun-Electromechanical-RELAY-SOLIDSTATE-PTH;;SparkFun-Electromechanical-RELAY-SOLIDSTATE-PTH
+11326;SLIDER;fritzing;sparkfun Potentiometer (Fader);;SparkFun-Electromechanical-SLIDER-;;SparkFun-Electromechanical-SLIDER-
+11327;SPEAKER;fritzing;sparkfun Speaker;;SparkFun-Electromechanical-SPEAKER-;;SparkFun-Electromechanical-SPEAKER-
+11328;#4 Stand Off;fritzing;sparkfun Stand off;;SparkFun-Electromechanical-STAND-OFF-;;SparkFun-Electromechanical-STAND-OFF-
+11329;#4 Stand Off;fritzing;sparkfun Stand off;;SparkFun-Electromechanical-STAND-OFF-TIGHT;;SparkFun-Electromechanical-STAND-OFF-TIGHT
+11330;DIP SWITCH;fritzing;sparkfun DIP Switch;;SparkFun-Electromechanical-SW_DIP-2-;;SparkFun-Electromechanical-SW_DIP-2-
+11331;DIP Switch 8 Position;fritzing;sparkfun DIP Switch;;SparkFun-Electromechanical-SW_DIP-8-;;SparkFun-Electromechanical-SW_DIP-8-
+11332;SWITCH-4PDT;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-4PDT-CNK_LOCK;;SparkFun-Electromechanical-SWITCH-4PDT-CNK_LOCK
+11333;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-EG2211;;SparkFun-Electromechanical-SWITCH-DPDT-EG2211
+11334;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-ES;;SparkFun-Electromechanical-SWITCH-DPDT-ES
+11335;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-GPI;;SparkFun-Electromechanical-SWITCH-DPDT-GPI
+11336;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-OS;;SparkFun-Electromechanical-SWITCH-DPDT-OS
+11337;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-PTH;;SparkFun-Electromechanical-SWITCH-DPDT-PTH
+11338;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-PTH1;;SparkFun-Electromechanical-SWITCH-DPDT-PTH1
+11339;SWITCH-DPDT;fritzing;sparkfun Switch (DPDT);;SparkFun-Electromechanical-SWITCH-DPDT-SMD;;SparkFun-Electromechanical-SWITCH-DPDT-SMD
+11340;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2--SMD-1101NE;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2--SMD-1101NE
+11341;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-
+11342;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-12MM;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-12MM
+11343;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH
+11344;SWITCH-MOMENTARY-2;fritzing;sparkfun Reed switch;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED
+11345;SWITCH-MOMENTARY-2;fritzing;sparkfun Reed switch;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED2;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED2
+11346;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD-2;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD-2
+11347;SWITCH-MOMENTARY-2;fritzing;sparkfun Push button;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD;;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD
+11348;SWITCH-SP3T;fritzing;sparkfun Switch;;SparkFun-Electromechanical-SWITCH-SP3T-;;SparkFun-Electromechanical-SWITCH-SP3T-
+11349;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT--SMD-A;;SparkFun-Electromechanical-SWITCH-SPDT--SMD-A
+11350;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-KIT;;SparkFun-Electromechanical-SWITCH-SPDT-KIT
+11351;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-PTH;;SparkFun-Electromechanical-SWITCH-SPDT-PTH
+11352;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-PTH2;;SparkFun-Electromechanical-SWITCH-SPDT-PTH2
+11353;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-PTH3;;SparkFun-Electromechanical-SWITCH-SPDT-PTH3
+11354;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-PTH_LOCK;;SparkFun-Electromechanical-SWITCH-SPDT-PTH_LOCK
+11355;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-SMD;;SparkFun-Electromechanical-SWITCH-SPDT-SMD
+11356;SPST Switch;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPDT-SMD2;;SparkFun-Electromechanical-SWITCH-SPDT-SMD2
+11357;SWITCH-SPST-2;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPST-2-RA;;SparkFun-Electromechanical-SWITCH-SPST-2-RA
+11358;SWITCH-SPST-2;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH-SPST-2-TV;;SparkFun-Electromechanical-SWITCH-SPST-2-TV
+11359;SWITCH_SPDT;fritzing;sparkfun Switch (SPST);;SparkFun-Electromechanical-SWITCH_SPDT-;;SparkFun-Electromechanical-SWITCH_SPDT-
+11360;Momentary Switch;fritzing;sparkfun Push button;;SparkFun-Electromechanical-TAC_SWITCH-KSA_SEALED;;SparkFun-Electromechanical-TAC_SWITCH-KSA_SEALED
+11361;Momentary Switch;fritzing;sparkfun Push button;;SparkFun-Electromechanical-TAC_SWITCH-PTH;;SparkFun-Electromechanical-TAC_SWITCH-PTH
+11362;Momentary Switch;fritzing;sparkfun Push button;;SparkFun-Electromechanical-TAC_SWITCH-SMD;;SparkFun-Electromechanical-TAC_SWITCH-SMD
+11363;TRACKBALL;fritzing;sparkfun Trackball;;SparkFun-Electromechanical-TRACKBALL-MECH;;SparkFun-Electromechanical-TRACKBALL-MECH
+11364;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT--2;;SparkFun-Electromechanical-TRIMPOT--2
+11365;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT--PTH-KNOB;;SparkFun-Electromechanical-TRIMPOT--PTH-KNOB
+11366;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-3362U-2;;SparkFun-Electromechanical-TRIMPOT-3362U-2
+11367;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-3MM-2;;SparkFun-Electromechanical-TRIMPOT-3MM-2
+11368;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-PTH;;SparkFun-Electromechanical-TRIMPOT-PTH
+11369;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-SMD;;SparkFun-Electromechanical-TRIMPOT-SMD
+11370;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-TRIMPOT-5MM;;SparkFun-Electromechanical-TRIMPOT-TRIMPOT-5MM
+11371;TRIMPOT;fritzing;sparkfun Trimpot;;SparkFun-Electromechanical-TRIMPOT-TRIMPOT_PTH_S3_LOCK;;SparkFun-Electromechanical-TRIMPOT-TRIMPOT_PTH_S3_LOCK
+11372;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-10.5X4.8;;SparkFun-FreqCtrl-CRYSTAL-10.5X4.8
+11373;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-32-SMD;;SparkFun-FreqCtrl-CRYSTAL-32-SMD
+11374;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-5X3;;SparkFun-FreqCtrl-CRYSTAL-5X3
+11375;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-EPSONMC146;;SparkFun-FreqCtrl-CRYSTAL-EPSONMC146
+11376;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-HC49US;;SparkFun-FreqCtrl-CRYSTAL-HC49US
+11377;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-HC49UV;;SparkFun-FreqCtrl-CRYSTAL-HC49UV
+11378;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-SMD;;SparkFun-FreqCtrl-CRYSTAL-SMD
+11379;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-TC26H;;SparkFun-FreqCtrl-CRYSTAL-TC26H
+11380;CRYSTAL;fritzing;sparkfun Crystal;;SparkFun-FreqCtrl-CRYSTAL-TC38H;;SparkFun-FreqCtrl-CRYSTAL-TC38H
+11381;DS1077;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-DS1077-;;SparkFun-FreqCtrl-DS1077-
+11382;DS1307;fritzing;sparkfun Real Time Clock (RTC);;SparkFun-FreqCtrl-DS1307-SO8;;SparkFun-FreqCtrl-DS1307-SO8
+11383;DS3234;fritzing;sparkfun Real Time Clock (RTC);;SparkFun-FreqCtrl-DS3234-;;SparkFun-FreqCtrl-DS3234-
+11384;OSCILLATOR;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-OSCILLATOR-5X3-PIN1-INDICATED;;SparkFun-FreqCtrl-OSCILLATOR-5X3-PIN1-INDICATED
+11385;OSCILLATOR;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-OSCILLATOR-5X3;;SparkFun-FreqCtrl-OSCILLATOR-5X3
+11386;OSCILLATOR;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-OSCILLATOR-SMD;;SparkFun-FreqCtrl-OSCILLATOR-SMD
+11387;OSCILLATOR;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-OSCILLATOR-SMD6;;SparkFun-FreqCtrl-OSCILLATOR-SMD6
+11388;Resonator;fritzing;sparkfun Resonator;;SparkFun-FreqCtrl-RESONATOR-PTH;;SparkFun-FreqCtrl-RESONATOR-PTH
+11389;Resonator;fritzing;sparkfun Resonator;;SparkFun-FreqCtrl-RESONATOR-SMD;;SparkFun-FreqCtrl-RESONATOR-SMD
+11390;RESONATOR-WIDE;fritzing;sparkfun Resonator;;SparkFun-FreqCtrl-RESONATOR-WIDE-;;SparkFun-FreqCtrl-RESONATOR-WIDE-
+11391;RESONATOR_NOCAP;fritzing;sparkfun Resonator;;SparkFun-FreqCtrl-RESONATOR_NOCAP-;;SparkFun-FreqCtrl-RESONATOR_NOCAP-
+11392;SIT8002;fritzing;sparkfun Oscillator;;SparkFun-FreqCtrl-SIT8002-;;SparkFun-FreqCtrl-SIT8002-
+11393;SMD RGB LED (WS2812);fritzing;sparkfun led;;LED-SMD_RGB(WS2812);;LED-SMD_RGB(WS2812)
+11394;APA3010SF4C;fritzing;sparkfun LED (IR);;SparkFun-LED-APA3010SF4C-;;SparkFun-LED-APA3010SF4C-
+11395;LEDs;fritzing;sparkfun LED;;SparkFun-LED-LED--FKIT-1206;;SparkFun-LED-LED--FKIT-1206
+11396;LEDs;fritzing;sparkfun LED;;SparkFun-LED-LED-0603;;SparkFun-LED-LED-0603
+11397;LEDs;fritzing;sparkfun LED;;SparkFun-LED-LED-10MMfix;;SparkFun-LED-LED-10MMfix
+11398;LEDs;fritzing;sparkfun LED;;SparkFun-LED-LED-1206;;SparkFun-LED-LED-1206
+11399;Tri-Color LED SMD;fritzing;sparkfun LED (RGB);;SparkFun-LED-LED-TRICOLOR-;;SparkFun-LED-LED-TRICOLOR-
+11400;LED_BARGRAPH_10;fritzing;sparkfun LED (Bar graph);;SparkFun-LED-LED_BARGRAPH_10-;;SparkFun-LED-LED_BARGRAPH_10-
+11401;LED_RING;fritzing;sparkfun LED (Ring);;SparkFun-LED-LED_RING-;;SparkFun-LED-LED_RING-
+11402;LIGHTPIPE-7511;fritzing;sparkfun LED (Accessoires);;SparkFun-LED-LIGHTPIPE-7511-;;SparkFun-LED-LIGHTPIPE-7511-
+11403;LTE-302;fritzing;sparkfun LED (IR);;SparkFun-LED-LTE-302-;;SparkFun-LED-LTE-302-
+11404;LUXEON-REBEL;fritzing;sparkfun LED (High Power);;SparkFun-LED-LUXEON-REBEL-;;SparkFun-LED-LUXEON-REBEL-
+11405;Luxeon LED;fritzing;sparkfun LED (High Power);;SparkFun-LED-LUXEON-SMD;;SparkFun-LED-LUXEON-SMD
+11406;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-0402-CAP;;SparkFun-Passives-CAP-0402-CAP
+11407;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-0603-CAP;;SparkFun-Passives-CAP-0603-CAP
+11408;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-0805;;SparkFun-Passives-CAP-0805
+11409;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-1206;;SparkFun-Passives-CAP-1206
+11410;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-1210;;SparkFun-Passives-CAP-1210
+11411;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-_;;SparkFun-Passives-CAP-_
+11412;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-ASMD;;SparkFun-Passives-CAP-ASMD
+11413;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-KIT;;SparkFun-Passives-CAP-KIT
+11414;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-PTH;;SparkFun-Passives-CAP-PTH
+11415;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-PTH1;;SparkFun-Passives-CAP-PTH1
+11416;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-PTH2;;SparkFun-Passives-CAP-PTH2
+11417;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-PTH3;;SparkFun-Passives-CAP-PTH3
+11418;Capacitor;fritzing;sparkfun Cap;;SparkFun-Passives-CAP-SMD;;SparkFun-Passives-CAP-SMD
+11419;CAP_ADJ;fritzing;sparkfun Cap (Variable);;SparkFun-Passives-CAP_ADJ-SMD;;SparkFun-Passives-CAP_ADJ-SMD
+11420;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-1206-KIT;;SparkFun-Passives-CAP_POL-1206-KIT
+11421;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-1206;;SparkFun-Passives-CAP_POL-1206
+11422;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-3528-KIT;;SparkFun-Passives-CAP_POL-3528-KIT
+11423;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-3528;;SparkFun-Passives-CAP_POL-3528
+11424;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-6032;;SparkFun-Passives-CAP_POL-6032
+11425;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-7343;;SparkFun-Passives-CAP_POL-7343
+11426;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-C;;SparkFun-Passives-CAP_POL-C
+11427;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-D;;SparkFun-Passives-CAP_POL-D
+11428;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-E;;SparkFun-Passives-CAP_POL-E
+11429;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-EN_J2;;SparkFun-Passives-CAP_POL-EN_J2
+11430;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-F80;;SparkFun-Passives-CAP_POL-F80
+11431;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-G;;SparkFun-Passives-CAP_POL-G
+11432;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-H13;;SparkFun-Passives-CAP_POL-H13
+11433;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-PTH1;;SparkFun-Passives-CAP_POL-PTH1
+11434;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-PTH2;;SparkFun-Passives-CAP_POL-PTH2
+11435;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-PTH3;;SparkFun-Passives-CAP_POL-PTH3
+11436;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-PTH4;;SparkFun-Passives-CAP_POL-PTH4
+11437;Capacitor Polarized;fritzing;sparkfun Cap (Polarized);;SparkFun-Passives-CAP_POL-SMD;;SparkFun-Passives-CAP_POL-SMD
+11438;FB;fritzing;sparkfun fb;;SparkFun-Passives-FB-;;SparkFun-Passives-FB-
+11439;FUSE;fritzing;sparkfun Fuse;;SparkFun-Passives-FUSE-X20MM;;SparkFun-Passives-FUSE-X20MM
+11440;GND_CONNECT;fritzing;sparkfun PCB Ground connect;;SparkFun-Passives-GND_CONNECT-;;SparkFun-Passives-GND_CONNECT-
+11441;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR--;;SparkFun-Passives-INDUCTOR--
+11442;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR--B82462G;;SparkFun-Passives-INDUCTOR--B82462G
+11443;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-.;;SparkFun-Passives-INDUCTOR-.
+11444;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-0402;;SparkFun-Passives-INDUCTOR-0402
+11445;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-0603;;SparkFun-Passives-INDUCTOR-0603
+11446;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-0805;;SparkFun-Passives-INDUCTOR-0805
+11447;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-1007;;SparkFun-Passives-INDUCTOR-1007
+11448;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-1210;;SparkFun-Passives-INDUCTOR-1210
+11449;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-_;;SparkFun-Passives-INDUCTOR-_
+11450;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-CR54-KIT;;SparkFun-Passives-INDUCTOR-CR54-KIT
+11451;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-CR54;;SparkFun-Passives-INDUCTOR-CR54
+11452;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-CR75;;SparkFun-Passives-INDUCTOR-CR75
+11453;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-CR75_V2;;SparkFun-Passives-INDUCTOR-CR75_V2
+11454;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-H*;;SparkFun-Passives-INDUCTOR-H*
+11455;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-NPI75;;SparkFun-Passives-INDUCTOR-NPI75
+11456;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-PWR;;SparkFun-Passives-INDUCTOR-PWR
+11457;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-SRU1038;;SparkFun-Passives-INDUCTOR-SRU1038
+11458;Inductors;fritzing;sparkfun Inductor;;SparkFun-Passives-INDUCTOR-SRU5028;;SparkFun-Passives-INDUCTOR-SRU5028
+11459;Jumper;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-2-OLD-SMD-NC;;SparkFun-Passives-JUMPER-2-OLD-SMD-NC
+11460;Jumper;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-2-OLD-SMD-NO;;SparkFun-Passives-JUMPER-2-OLD-SMD-NO
+11461;Jumper;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-2-SMD-NC;;SparkFun-Passives-JUMPER-2-SMD-NC
+11462;Jumper;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-2-SMD-NO-NS;;SparkFun-Passives-JUMPER-2-SMD-NO-NS
+11463;Jumper;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-2-SMD-NO;;SparkFun-Passives-JUMPER-2-SMD-NO
+11464;JUMPER-3;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-1-2;;SparkFun-Passives-JUMPER-3-1-2
+11465;JUMPER-3;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-2-3;;SparkFun-Passives-JUMPER-3-2-3
+11466;JUMPER-3-OLD;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-OLD-1-2;;SparkFun-Passives-JUMPER-3-OLD-1-2
+11467;JUMPER-3-OLD;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-OLD-2-3;;SparkFun-Passives-JUMPER-3-OLD-2-3
+11468;JUMPER-3-OLD;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-OLD-SMD;;SparkFun-Passives-JUMPER-3-OLD-SMD
+11469;JUMPER-3;fritzing;sparkfun Jumper;;SparkFun-Passives-JUMPER-3-SMD;;SparkFun-Passives-JUMPER-3-SMD
+11470;Resistor;fritzing;Resistor;;SparkFun-Passives-RESISTOR-2010-ResistorModuleID;;SparkFun-Passives-RESISTOR-2010-ResistorModuleID
+11471;Resistor;fritzing;Resistor;;SparkFun-Passives-RESISTOR-2512-ResistorModuleID;;SparkFun-Passives-RESISTOR-2512-ResistorModuleID
+11472;Array Chip Resistor;fritzing;sparkfun Resistor (Array);;SparkFun-Passives-RESISTOR-ARRAY-0603-ARV;;SparkFun-Passives-RESISTOR-ARRAY-0603-ARV
+11473;RPACK*;fritzing;sparkfun Resistor (Bussed);;SparkFun-Passives-RPACK*--BUSSED-SIP-PTH-5;;SparkFun-Passives-RPACK*--BUSSED-SIP-PTH-5
+11474;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-NC;;SparkFun-Passives-SOLDERJUMPER-NC
+11475;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-NC2;;SparkFun-Passives-SOLDERJUMPER-NC2
+11476;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-NO;;SparkFun-Passives-SOLDERJUMPER-NO
+11477;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-OLD-NC;;SparkFun-Passives-SOLDERJUMPER-OLD-NC
+11478;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-OLD-NC2;;SparkFun-Passives-SOLDERJUMPER-OLD-NC2
+11479;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-OLD-NO;;SparkFun-Passives-SOLDERJUMPER-OLD-NO
+11480;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-OLD-TRACE;;SparkFun-Passives-SOLDERJUMPER-OLD-TRACE
+11481;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER-TRACE;;SparkFun-Passives-SOLDERJUMPER-TRACE
+11482;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE1_2;;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE1_2
+11483;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE2_3;;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE2_3
+11484;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-S;;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-S
+11485;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-T;;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-T
+11486;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-W;;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-W
+11487;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE1_2;;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE1_2
+11488;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE2_3;;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE2_3
+11489;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-S;;SparkFun-Passives-SOLDERJUMPER_2WAY-S
+11490;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-T;;SparkFun-Passives-SOLDERJUMPER_2WAY-T
+11491;Solder Jumper;fritzing;sparkfun PCB Jumper (Solder);;SparkFun-Passives-SOLDERJUMPER_2WAY-W;;SparkFun-Passives-SOLDERJUMPER_2WAY-W
+11492;TEST-POINT;fritzing;sparkfun PCB Test point;;SparkFun-Passives-TEST-POINT-2;;SparkFun-Passives-TEST-POINT-2
+11493;TEST-POINT;fritzing;sparkfun PCB Test point;;SparkFun-Passives-TEST-POINT-3;;SparkFun-Passives-TEST-POINT-3
+11494;TEST-POINT;fritzing;sparkfun PCB Test point;;SparkFun-Passives-TEST-POINT-3X5;;SparkFun-Passives-TEST-POINT-3X5
+11495;A4983;fritzing;sparkfun Stepper Driver;;SparkFun-PowerIC-A4983-;;SparkFun-PowerIC-A4983-
+11496;ADM1087;fritzing;sparkfun Voltage Sequencer;;SparkFun-PowerIC-ADM1087-SC-70;;SparkFun-PowerIC-ADM1087-SC-70
+11497;BD10KA5WF-E2;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-BD10KA5WF-E2-;;SparkFun-PowerIC-BD10KA5WF-E2-
+11498;Unproven;fritzing;sparkfun Charger IC;;SparkFun-PowerIC-BQ24022-;;SparkFun-PowerIC-BQ24022-
+11499;DC-DC_CONVERTER;fritzing;sparkfun Step-down IC;;SparkFun-PowerIC-DC-DC_CONVERTER-;;SparkFun-PowerIC-DC-DC_CONVERTER-
+11500;HV826MG_BACKLIGHT;fritzing;sparkfun EL Driver;;SparkFun-PowerIC-HV826MG_BACKLIGHT-;;SparkFun-PowerIC-HV826MG_BACKLIGHT-
+11501;L298;fritzing;sparkfun Bridge Driver;;SparkFun-PowerIC-L298-;;SparkFun-PowerIC-L298-
+11502;L298;fritzing;sparkfun Bridge Driver;;SparkFun-PowerIC-L298-HEATSINK;;SparkFun-PowerIC-L298-HEATSINK
+11503;L298_BRIDGE_DRIVER;fritzing;sparkfun Bridge Driver;;SparkFun-PowerIC-L298_BRIDGE_DRIVER-;;SparkFun-PowerIC-L298_BRIDGE_DRIVER-
+11504;L6470;fritzing;sparkfun Stepper Driver;;SparkFun-PowerIC-L6470-;;SparkFun-PowerIC-L6470-
+11505;LM2621;fritzing;sparkfun Step-up;;SparkFun-PowerIC-LM2621-SMD;;SparkFun-PowerIC-LM2621-SMD
+11506;LM2931;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-LM2931-;;SparkFun-PowerIC-LM2931-
+11507;LM2931_FIXED;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-LM2931_FIXED-;;SparkFun-PowerIC-LM2931_FIXED-
+11508;LM3480IM4;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-LM3480IM4-;;SparkFun-PowerIC-LM3480IM4-
+11509;LM4128-2.5VREF;fritzing;sparkfun Voltage Reference;;SparkFun-PowerIC-LM4128-2.5VREF-;;SparkFun-PowerIC-LM4128-2.5VREF-
+11510;LM4871;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-LM4871-;;SparkFun-PowerIC-LM4871-
+11511;LM5007;fritzing;sparkfun Step-down IC;;SparkFun-PowerIC-LM5007-;;SparkFun-PowerIC-LM5007-
+11512;LM5574;fritzing;sparkfun Step-down IC;;SparkFun-PowerIC-LM5574-;;SparkFun-PowerIC-LM5574-
+11513;LMD1820X;fritzing;sparkfun H-Bridge;;SparkFun-PowerIC-LMD1820X-;;SparkFun-PowerIC-LMD1820X-
+11514;LMZ14203;fritzing;sparkfun Step-down IC;;SparkFun-PowerIC-LMZ14203-;;SparkFun-PowerIC-LMZ14203-
+11515;Lt 1528;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-LT1528-;;SparkFun-PowerIC-LT1528-
+11516;LTC3588;fritzing;sparkfun Energy Harveting IC;;SparkFun-PowerIC-LTC3588-_;;SparkFun-PowerIC-LTC3588-_
+11517;MAX1555 Lithium Charger IC;fritzing;sparkfun Battery Charger IC;;SparkFun-PowerIC-MAX1555-;;SparkFun-PowerIC-MAX1555-
+11518;MAX1704X;fritzing;sparkfun Battery Gauge;;SparkFun-PowerIC-MAX1704X-;;SparkFun-PowerIC-MAX1704X-
+11519;Mono 2.6W Class D Amplifier;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-MAX98300-ETA+;;SparkFun-PowerIC-MAX98300-ETA+
+11520;Stereo 3.7W Class D Amplifier;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-MAX98306-ETD+;;SparkFun-PowerIC-MAX98306-ETD+
+11521;MC34063;fritzing;sparkfun Switching supply controller;;SparkFun-PowerIC-MC34063-SMD;;SparkFun-PowerIC-MC34063-SMD
+11522;MCP73831;fritzing;sparkfun Battery Charger IC;;SparkFun-PowerIC-MCP73831-;;SparkFun-PowerIC-MCP73831-
+11523;Unproven!;fritzing;sparkfun Battery Charger IC;;SparkFun-PowerIC-MCP73833-;;SparkFun-PowerIC-MCP73833-
+11524;MCP7384XX;fritzing;sparkfun Battery Charger IC;;SparkFun-PowerIC-MCP7384XX-;;SparkFun-PowerIC-MCP7384XX-
+11525;MIC2571;fritzing;sparkfun Switching supply controller;;SparkFun-PowerIC-MIC2571-SMD;;SparkFun-PowerIC-MIC2571-SMD
+11526;NJM2670;fritzing;sparkfun H-Bridge (Dual);;SparkFun-PowerIC-NJM2670-SMD;;SparkFun-PowerIC-NJM2670-SMD
+11527;PQ1CY1032Z;fritzing;sparkfun Switching supply controller;;SparkFun-PowerIC-PQ1CY1032Z-;;SparkFun-PowerIC-PQ1CY1032Z-
+11528;Resettable Fuse PTC;fritzing;sparkfun Fuse (Resettable);;SparkFun-PowerIC-PTC-0603;;SparkFun-PowerIC-PTC-0603
+11529;Resettable Fuse PTC;fritzing;sparkfun Fuse (Resettable);;SparkFun-PowerIC-PTC-PTH;;SparkFun-PowerIC-PTC-PTH
+11530;Resettable Fuse PTC;fritzing;sparkfun Fuse (Resettable);;SparkFun-PowerIC-PTC-SMD;;SparkFun-PowerIC-PTC-SMD
+11531;SPX29302;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-SPX29302-;;SparkFun-PowerIC-SPX29302-
+11532;STA540;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-STA540-;;SparkFun-PowerIC-STA540-
+11533;STA540;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-STA540-W_6400BG_HEATSINK;;SparkFun-PowerIC-STA540-W_6400BG_HEATSINK
+11534;STA540;fritzing;sparkfun Audio Amplifier;;SparkFun-PowerIC-STA540-W_YB324G_HEATSINK;;SparkFun-PowerIC-STA540-W_YB324G_HEATSINK
+11535;TB6621FNG;fritzing;sparkfun Motor Driver (Dual);;SparkFun-PowerIC-TB6621FNG-;;SparkFun-PowerIC-TB6621FNG-
+11536;TPS61200;fritzing;sparkfun Step-up;;SparkFun-PowerIC-TPS61200-;;SparkFun-PowerIC-TPS61200-
+11537;TPS6211*;fritzing;sparkfun Step-down IC;;SparkFun-PowerIC-TPS6211*-;;SparkFun-PowerIC-TPS6211*-
+11538;TPS6214X;fritzing;sparkfun Step-Down;;SparkFun-PowerIC-TPS6214X-;;SparkFun-PowerIC-TPS6214X-
+11539;Transformer;fritzing;sparkfun Transformer;;SparkFun-PowerIC-TRANSFORMER-PTH;;SparkFun-PowerIC-TRANSFORMER-PTH
+11540;Transformer;fritzing;sparkfun Transformer;;SparkFun-PowerIC-TRANSFORMER-SMD;;SparkFun-PowerIC-TRANSFORMER-SMD
+11541;Darlington Driver;fritzing;sparkfun Darlington Driver (Array);;SparkFun-PowerIC-ULN2803-DIP;;SparkFun-PowerIC-ULN2803-DIP
+11542;Darlington Driver;fritzing;sparkfun Darlington Driver (Array);;SparkFun-PowerIC-ULN2803-SOIC;;SparkFun-PowerIC-ULN2803-SOIC
+11543;Darlington Driver;fritzing;sparkfun Darlington Driver (Array);;SparkFun-PowerIC-ULN2803-SOICW;;SparkFun-PowerIC-ULN2803-SOICW
+11544;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_317-DPACK;;SparkFun-PowerIC-V_REG_317-DPACK
+11545;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_317-SINK;;SparkFun-PowerIC-V_REG_317-SINK
+11546;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_317-SINK_1;;SparkFun-PowerIC-V_REG_317-SINK_1
+11547;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_317-SMD;;SparkFun-PowerIC-V_REG_317-SMD
+11548;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_78XX--TO-220;;SparkFun-PowerIC-V_REG_78XX--TO-220
+11549;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_78XX-SIDE;;SparkFun-PowerIC-V_REG_78XX-SIDE
+11550;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_78XX-SINK;;SparkFun-PowerIC-V_REG_78XX-SINK
+11551;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_78XX-TO-92;;SparkFun-PowerIC-V_REG_78XX-TO-92
+11552;V_REG_LD1085;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_LD1085-D2;;SparkFun-PowerIC-V_REG_LD1085-D2
+11553;V_REG_LD1117VXX;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_LD1117VXX-;;SparkFun-PowerIC-V_REG_LD1117VXX-
+11554;Voltage Regulator LDO;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_LDO-SMD;;SparkFun-PowerIC-V_REG_LDO-SMD
+11555;Voltage Regulator LDO;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_LDO-SMD2;;SparkFun-PowerIC-V_REG_LDO-SMD2
+11556;Voltage Regulator LM1117;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_LM1117-SOT223;;SparkFun-PowerIC-V_REG_LM1117-SOT223
+11557;V_REG_MC33269;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_MC33269-DT;;SparkFun-PowerIC-V_REG_MC33269-DT
+11558;V_REG_MIC2920;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_MIC2920-;;SparkFun-PowerIC-V_REG_MIC2920-
+11559;V_REG_MIC5216;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_MIC5216-;;SparkFun-PowerIC-V_REG_MIC5216-
+11560;V_REG MIC5219;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_MIC5219-SMD;;SparkFun-PowerIC-V_REG_MIC5219-SMD
+11561;V_REG_MIC5235;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_MIC5235-;;SparkFun-PowerIC-V_REG_MIC5235-
+11562;Switching step-up voltage regulator;fritzing;sparkfun Step-Up;;SparkFun-PowerIC-V_REG_NCP1400-SOT23-5;;SparkFun-PowerIC-V_REG_NCP1400-SOT23-5
+11563;V_REG_NCP50X;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_NCP50X-;;SparkFun-PowerIC-V_REG_NCP50X-
+11564;V_REG_TPS61040;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_TPS61040-SMD;;SparkFun-PowerIC-V_REG_TPS61040-SMD
+11565;Voltage Regulator;fritzing;sparkfun Voltage Regulator;;SparkFun-PowerIC-V_REG_TPS76433-SOT23-5;;SparkFun-PowerIC-V_REG_TPS76433-SOT23-5
+11566;VNH2SP30;fritzing;sparkfun Motor Driver;;SparkFun-PowerIC-VNH2SP30-;;SparkFun-PowerIC-VNH2SP30-
+11567;ZXLD1360;fritzing;sparkfun LED Driver;;SparkFun-PowerIC-ZXLD1360-;;SparkFun-PowerIC-ZXLD1360-
+11568;GPS Antenna Amp;fritzing;sparkfun GPS Amp;;SparkFun-RF-ALM-1412-SMD;;SparkFun-RF-ALM-1412-SMD
+11569;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA-SMD1;;SparkFun-RF-ANTENNA-SMD1
+11570;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA2-SMD;;SparkFun-RF-ANTENNA2-SMD
+11571;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA2-SMD2;;SparkFun-RF-ANTENNA2-SMD2
+11572;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA2-SMD3;;SparkFun-RF-ANTENNA2-SMD3
+11573;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA2-SMD5;;SparkFun-RF-ANTENNA2-SMD5
+11574;Chip antenna;fritzing;sparkfun Antenna (Chip);;SparkFun-RF-ANTENNA2-SMD6;;SparkFun-RF-ANTENNA2-SMD6
+11575;ATMEGA128RFA1;fritzing;sparkfun ATmega UC;;SparkFun-RF-ATMEGA128RFA1-;;SparkFun-RF-ATMEGA128RFA1-
+11576;BALUN;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BALUN-0805;;SparkFun-RF-BALUN-0805
+11577;BGB203_BLUETOOTH;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BGB203_BLUETOOTH-OLD;;SparkFun-RF-BGB203_BLUETOOTH-OLD
+11578;BGB203_BLUETOOTH;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BGB203_BLUETOOTH-SMD;;SparkFun-RF-BGB203_BLUETOOTH-SMD
+11579;Bluetooth SMD Module;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUERADIO_BR-C40A-BAS;;SparkFun-RF-BLUERADIO_BR-C40A-BAS
+11580;Bluetooth SMD Module;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUERADIO_BR-C40N-BAS;;SparkFun-RF-BLUERADIO_BR-C40N-BAS
+11581;Bluetooth SMD Module;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUERADIO_BR-C40N-INT2;;SparkFun-RF-BLUERADIO_BR-C40N-INT2
+11582;Bluetooth SMD Module;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUERADIO_BR-C40N-INTERNAL;;SparkFun-RF-BLUERADIO_BR-C40N-INTERNAL
+11583;Bluetooth SMD Module;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUERADIO_BR-C40N-SFE;;SparkFun-RF-BLUERADIO_BR-C40N-SFE
+11584;BLUETOOTH-RN41;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BLUETOOTH-RN41-_;;SparkFun-RF-BLUETOOTH-RN41-_
+11585;BTM182;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-BTM182-_;;SparkFun-RF-BTM182-_
+11586;COPERNICUS-DIP;fritzing;sparkfun GPS;;SparkFun-RF-COPERNICUS-DIP-PTH;;SparkFun-RF-COPERNICUS-DIP-PTH
+11587;COPERNICUS;fritzing;sparkfun GPS;;SparkFun-RF-COPERNICUS-SMD;;SparkFun-RF-COPERNICUS-SMD
+11588;D2523T;fritzing;sparkfun GPS;;SparkFun-RF-D2523T-_;;SparkFun-RF-D2523T-_
+11589;EBM001;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-EBM001-;;SparkFun-RF-EBM001-
+11590;EM406_OUTLINE;fritzing;sparkfun GPS;;SparkFun-RF-EM406_OUTLINE-;;SparkFun-RF-EM406_OUTLINE-
+11591;EM408_OUTLINE;fritzing;sparkfun GPS;;SparkFun-RF-EM408_OUTLINE-;;SparkFun-RF-EM408_OUTLINE-
+11592;ET312 GPS Receiver;fritzing;sparkfun GPS;;SparkFun-RF-ET312-SMD;;SparkFun-RF-ET312-SMD
+11593;GE863 Cellular Module with GPS;fritzing;sparkfun GPS;;SparkFun-RF-GE863_GPS-;;SparkFun-RF-GE863_GPS-
+11594;GE864;fritzing;sparkfun Cell module;;SparkFun-RF-GE864-;;SparkFun-RF-GE864-
+11595;GE865;fritzing;sparkfun Cell module;;SparkFun-RF-GE865-;;SparkFun-RF-GE865-
+11596;GE865_2;fritzing;sparkfun Cell module;;SparkFun-RF-GE865_2-;;SparkFun-RF-GE865_2-
+11597;GM862 Cellular Module with GPS;fritzing;sparkfun Cell module;;SparkFun-RF-GM862-GM862_CONNECTOR;;SparkFun-RF-GM862-GM862_CONNECTOR
+11598;GM862 Cellular Module with GPS;fritzing;sparkfun Cell module;;SparkFun-RF-GM862-GND;;SparkFun-RF-GM862-GND
+11599;GP-2106;fritzing;sparkfun GPS module;;SparkFun-RF-GP-2106-;;SparkFun-RF-GP-2106-
+11600;GR-10 GPS Receiver Module;fritzing;sparkfun GPS module;;SparkFun-RF-GR-10-SMD;;SparkFun-RF-GR-10-SMD
+11601;GS1011;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-GS1011-GS1011MXX;;SparkFun-RF-GS1011-GS1011MXX
+11602;GS406SMD;fritzing;sparkfun GPS module;;SparkFun-RF-GS406SMD-MATING_SMD_***SPECIAL;;SparkFun-RF-GS406SMD-MATING_SMD_***SPECIAL
+11603;GS406SMD;fritzing;sparkfun GPS module;;SparkFun-RF-GS406SMD-SOCKET;;SparkFun-RF-GS406SMD-SOCKET
+11604;ID-12_20;fritzing;sparkfun RFID reader;;SparkFun-RF-ID-12_20-;;SparkFun-RF-ID-12_20-
+11605;ID-12_20;fritzing;sparkfun RFID reader;;SparkFun-RF-ID-12_20-ID-12_LOCK;;SparkFun-RF-ID-12_20-ID-12_LOCK
+11606;ID-12_20;fritzing;sparkfun RFID reader;;SparkFun-RF-ID-12_20-SMD;;SparkFun-RF-ID-12_20-SMD
+11607;LASSEN_IQ_GPS;fritzing;sparkfun GPS module;;SparkFun-RF-LASSEN_IQ_GPS-LASSEN;;SparkFun-RF-LASSEN_IQ_GPS-LASSEN
+11608;GPS-09838;fritzing;sparkfun GPS module;;SparkFun-RF-LS20126-;;SparkFun-RF-LS20126-
+11609;MIRF;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-MIRF-;;SparkFun-RF-MIRF-
+11610;MLX90121;fritzing;sparkfun RFID Tranceiver;;SparkFun-RF-MLX90121-_;;SparkFun-RF-MLX90121-_
+11611;MN5010HS;fritzing;sparkfun GPS Reveiver;;SparkFun-RF-MN5010HS-;;SparkFun-RF-MN5010HS-
+11612;MN5010HS;fritzing;sparkfun GPS Reveiver;;SparkFun-RF-MN5010HS-SMD;;SparkFun-RF-MN5010HS-SMD
+11613;2.4GHz Transceiver;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF2401A-SMD;;SparkFun-RF-NRF2401A-SMD
+11614;2.4GHz ANT IC;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF24AP1-SMD;;SparkFun-RF-NRF24AP1-SMD
+11615;2.4GHz Low Power Transceiver;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF24L01-SMD;;SparkFun-RF-NRF24L01-SMD
+11616;NRF24LE1;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF24LE1-;;SparkFun-RF-NRF24LE1-
+11617;NRF24LU1;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF24LU1-;;SparkFun-RF-NRF24LU1-
+11618;NRF24Z1;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-NRF24Z1-;;SparkFun-RF-NRF24Z1-
+11619;FM Transmitter;fritzing;sparkfun FM Transmitter;;SparkFun-RF-NS73M-SMD;;SparkFun-RF-NS73M-SMD
+11620;RF-LINK_RX;fritzing;sparkfun RF Link Receiver;;SparkFun-RF-RF-LINK_RX-;;SparkFun-RF-RF-LINK_RX-
+11621;RF-LINK_TX;fritzing;sparkfun RF Link Transmitter;;SparkFun-RF-RF-LINK_TX-;;SparkFun-RF-RF-LINK_TX-
+11622;RF24G Header;fritzing;sparkfun 2.4GHz Tranceiver;;SparkFun-RF-RF24G-;;SparkFun-RF-RF24G-
+11623;RFM22;fritzing;sparkfun RF Radio;;SparkFun-RF-RFM22-SMD;;SparkFun-RF-RFM22-SMD
+11624;RMCM01;fritzing;sparkfun Heart Rate Monitor;;SparkFun-RF-RMCM01-SMD;;SparkFun-RF-RMCM01-SMD
+11625;RN-131G;fritzing;sparkfun GSX Module;;SparkFun-RF-RN-131G-;;SparkFun-RF-RN-131G-
+11626;RN171;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-RN171-RN171;;SparkFun-RF-RN171-RN171
+11627;RS9110;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-RS9110-;;SparkFun-RF-RS9110-
+11628;Silicon Labs FM Receiver;fritzing;sparkfun FM Receiver;;SparkFun-RF-SI4700-SMD;;SparkFun-RF-SI4700-SMD
+11629;SI470X;fritzing;sparkfun FM Receiver;;SparkFun-RF-SI470X-;;SparkFun-RF-SI470X-
+11630;SM130;fritzing;sparkfun RFID Tranceiver;;SparkFun-RF-SM130-;;SparkFun-RF-SM130-
+11631;SM5100B;fritzing;sparkfun GSM modem;;SparkFun-RF-SM5100B-;;SparkFun-RF-SM5100B-
+11632;SMA661AS;fritzing;sparkfun GPS amplifier;;SparkFun-RF-SMA661AS-;;SparkFun-RF-SMA661AS-
+11633;SUP500F;fritzing;sparkfun GPS;;SparkFun-RF-SUP500F-;;SparkFun-RF-SUP500F-
+11634;TFM-511P;fritzing;sparkfun tfm-511p;;SparkFun-RF-TFM-511P-;;SparkFun-RF-TFM-511P-
+11635;TRF-24G;fritzing;sparkfun 2.4GHz;;SparkFun-RF-TRF-24G-;;SparkFun-RF-TRF-24G-
+11636;VENUS634;fritzing;sparkfun venus634;;SparkFun-RF-VENUS634-SMD;;SparkFun-RF-VENUS634-SMD
+11637;Venus638FLPX-L GPS Receiver;fritzing;sparkfun GPS Receiver;;SparkFun-RF-VENUS638FLPX-L-;;SparkFun-RF-VENUS638FLPX-L-
+11638;WIFLY_GSX;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-WIFLY_GSX-;;SparkFun-RF-WIFLY_GSX-
+11639;DPAC WiFi Module;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-WLANMODULE-;;SparkFun-RF-WLANMODULE-
+11640;WT32;fritzing;sparkfun Bluetooth IC;;SparkFun-RF-WT32-;;SparkFun-RF-WT32-
+11641;XBEE-1;fritzing;sparkfun Xbee;;SparkFun-RF-XBEE-1-B1;;SparkFun-RF-XBEE-1-B1
+11642;XBEE-1;fritzing;sparkfun Xbee;;SparkFun-RF-XBEE-1-B2;;SparkFun-RF-XBEE-1-B2
+11643;XBEE-1;fritzing;sparkfun Xbee;;SparkFun-RF-XBEE-1-B3;;SparkFun-RF-XBEE-1-B3
+11644;XBEE-1;fritzing;sparkfun Xbee;;SparkFun-RF-XBEE-1-XBEE-1_LOCK;;SparkFun-RF-XBEE-1-XBEE-1_LOCK
+11645;XTEND-DIGI-MODEM;fritzing;sparkfun Xbee;;SparkFun-RF-XTEND-DIGI-MODEM-;;SparkFun-RF-XTEND-DIGI-MODEM-
+11646;ZG2100M;fritzing;sparkfun Wi-Fi module;;SparkFun-RF-ZG2100M-;;SparkFun-RF-ZG2100M-
+11647;ADMP401;fritzing;sparkfun MEMS microphone;;SparkFun-Sensors-ADMP401-;;SparkFun-Sensors-ADMP401-
+11648;ADMP421;fritzing;sparkfun MEMS microphone;;SparkFun-Sensors-ADMP421-;;SparkFun-Sensors-ADMP421-
+11649;ADNS2610;fritzing;sparkfun Optical Mouse sensor;;SparkFun-Sensors-ADNS2610-PTH;;SparkFun-Sensors-ADNS2610-PTH
+11650;ADXL180;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-ADXL180-;;SparkFun-Sensors-ADXL180-
+11651;ADXL193;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-ADXL193-;;SparkFun-Sensors-ADXL193-
+11652;Triple Axis Accelerometer;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-ADXL330-SMD;;SparkFun-Sensors-ADXL330-SMD
+11653;ADXL335;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-ADXL335-;;SparkFun-Sensors-ADXL335-
+11654;ADXL345;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-ADXL345-;;SparkFun-Sensors-ADXL345-
+11655;ADXRSXXX;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ADXRSXXX-SMD;;SparkFun-Sensors-ADXRSXXX-SMD
+11656;AT42QT1012;fritzing;sparkfun Touch Sensor;;SparkFun-Sensors-AT42QT1012-;;SparkFun-Sensors-AT42QT1012-
+11657;BMA180;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-BMA180-;;SparkFun-Sensors-BMA180-
+11658;BMP085 Pressure Sensor;fritzing;sparkfun Pressure sensor;;SparkFun-Sensors-BMP085-;;SparkFun-Sensors-BMP085-
+11659;640x480 CMOS Color Camera;fritzing;sparkfun Camera;;SparkFun-Sensors-CAMERA_CMOS_CON-PLUG;;SparkFun-Sensors-CAMERA_CMOS_CON-PLUG
+11660;640x480 CMOS Color Camera;fritzing;sparkfun Camera;;SparkFun-Sensors-CAMERA_CMOS_CON-SMD;;SparkFun-Sensors-CAMERA_CMOS_CON-SMD
+11661;CMA3000-A01;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-CMA3000-A01-;;SparkFun-Sensors-CMA3000-A01-
+11662;CMA3000-D01;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-CMA3000-D01-;;SparkFun-Sensors-CMA3000-D01-
+11663;DCM01 Reflective Blood Sensor;fritzing;sparkfun Reflective Blood Sensor;;SparkFun-Sensors-DCM01-;;SparkFun-Sensors-DCM01-
+11664;FC30;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-FC30-SMD;;SparkFun-Sensors-FC30-SMD
+11665;GAS_SENSOR;fritzing;sparkfun Alcohol Gas Sensor;;SparkFun-Sensors-GAS_SENSOR-;;SparkFun-Sensors-GAS_SENSOR-
+11666;GEIGER_TUBE;fritzing;sparkfun Geiger Tube;;SparkFun-Sensors-GEIGER_TUBE-LND712;;SparkFun-Sensors-GEIGER_TUBE-LND712
+11667;HALL-EFFECT;fritzing;sparkfun Hall Sensor;;SparkFun-Sensors-HALL-EFFECT-SMD;;SparkFun-Sensors-HALL-EFFECT-SMD
+11668;HDJD-S822-QR999;fritzing;sparkfun Color Sensor;;SparkFun-Sensors-HDJD-S822-QR999-;;SparkFun-Sensors-HDJD-S822-QR999-
+11669;HDJD-S822-QR999;fritzing;sparkfun Color Sensor;;SparkFun-Sensors-HDJD-S822-QR999-WITHPIC;;SparkFun-Sensors-HDJD-S822-QR999-WITHPIC
+11670;HIH-4030;fritzing;sparkfun Humidity Sensor;;SparkFun-Sensors-HIH-4030-SMD;;SparkFun-Sensors-HIH-4030-SMD
+11671;HMC1041Z;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-HMC1041Z-;;SparkFun-Sensors-HMC1041Z-
+11672;HMC1051Z;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-HMC1051Z-;;SparkFun-Sensors-HMC1051Z-
+11673;HMC1051Z;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-HMC1051Z-2;;SparkFun-Sensors-HMC1051Z-2
+11674;HMC1052L;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-HMC1052L-;;SparkFun-Sensors-HMC1052L-
+11675;HMC5843;fritzing;sparkfun Compass IC;;SparkFun-Sensors-HMC5843-SMD;;SparkFun-Sensors-HMC5843-SMD
+11676;HMC5883L;fritzing;sparkfun Compass IC;;SparkFun-Sensors-HMC5883L-SMD;;SparkFun-Sensors-HMC5883L-SMD
+11677;HMC6042;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-HMC6042-;;SparkFun-Sensors-HMC6042-
+11678;HMC6343;fritzing;sparkfun Compass IC;;SparkFun-Sensors-HMC6343-A;;SparkFun-Sensors-HMC6343-A
+11679;HMC6352;fritzing;sparkfun Compass IC;;SparkFun-Sensors-HMC6352-;;SparkFun-Sensors-HMC6352-
+11680;IDG1215;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-IDG1215--1215;;SparkFun-Sensors-IDG1215--1215
+11681;IDG300;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-IDG300-SMD;;SparkFun-Sensors-IDG300-SMD
+11682;IDG500;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-IDG500-;;SparkFun-Sensors-IDG500-
+11683;IMU3000;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-IMU3000-;;SparkFun-Sensors-IMU3000-
+11684;IRRECEIVER;fritzing;sparkfun TSOP;;SparkFun-Sensors-IRRECEIVER-SMD;;SparkFun-Sensors-IRRECEIVER-SMD
+11685;ISL29102;fritzing;sparkfun Light Sensor;;SparkFun-Sensors-ISL29102-;;SparkFun-Sensors-ISL29102-
+11686;ISZ500;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ISZ500-SMD;;SparkFun-Sensors-ISZ500-SMD
+11687;ITG-3200;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ITG-3200-;;SparkFun-Sensors-ITG-3200-
+11688;IXZ500;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-IXZ500-SMD;;SparkFun-Sensors-IXZ500-SMD
+11689;Package:;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-L3G4200D-;;SparkFun-Sensors-L3G4200D-
+11690;LIS302DL;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-LIS302DL-;;SparkFun-Sensors-LIS302DL-
+11691;LIS331;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-LIS331-;;SparkFun-Sensors-LIS331-
+11692;LIS3LV02DQ;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-LIS3LV02DQ-SMD;;SparkFun-Sensors-LIS3LV02DQ-SMD
+11693;LISY300AL;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-LISY300AL-SMD;;SparkFun-Sensors-LISY300AL-SMD
+11694;LM34;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-LM34-;;SparkFun-Sensors-LM34-
+11695;LOAD_CELL;fritzing;sparkfun Load Cell;;SparkFun-Sensors-LOAD_CELL-1X03-PTH;;SparkFun-Sensors-LOAD_CELL-1X03-PTH
+11696;LSM303DLH;fritzing;sparkfun Compass IC;;SparkFun-Sensors-LSM303DLH-SMD;;SparkFun-Sensors-LSM303DLH-SMD
+11697;LTR-301;fritzing;sparkfun Phototransistor (IR);;SparkFun-Sensors-LTR-301-;;SparkFun-Sensors-LTR-301-
+11698;LY530AL;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-LY530AL-SMD;;SparkFun-Sensors-LY530AL-SMD
+11699;LYPR540AH;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-LYPR540AH-;;SparkFun-Sensors-LYPR540AH-
+11700;MAG3110;fritzing;sparkfun Magnetic Sensor;;SparkFun-Sensors-MAG3110-;;SparkFun-Sensors-MAG3110-
+11701;MCP9700;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-MCP9700-SMD;;SparkFun-Sensors-MCP9700-SMD
+11702;MIC;fritzing;sparkfun Electret Mic;;SparkFun-Sensors-MIC-9.7MM;;SparkFun-Sensors-MIC-9.7MM
+11703;MIC;fritzing;sparkfun Electret Mic;;SparkFun-Sensors-MIC-ELECTRET_SMD;;SparkFun-Sensors-MIC-ELECTRET_SMD
+11704;MLX90609;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-MLX90609-SMD;;SparkFun-Sensors-MLX90609-SMD
+11705;MLX90614;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-MLX90614-_;;SparkFun-Sensors-MLX90614-_
+11706;MMA7260;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-MMA7260-;;SparkFun-Sensors-MMA7260-
+11707;MMA7361;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-MMA7361-;;SparkFun-Sensors-MMA7361-
+11708;MMA8452Q;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-MMA8452Q-;;SparkFun-Sensors-MMA8452Q-
+11709;_h3_MPL115A1 (SPI) and MPL115A2 (I2C) Miniature Digital Barometer__h3_;fritzing;sparkfun Barometric Pressure Sensor;;SparkFun-Sensors-MPL115A-;;SparkFun-Sensors-MPL115A-
+11710;MPL3115A2;fritzing;sparkfun Barometric Pressure Sensor;;SparkFun-Sensors-MPL3115A2-LGA8;;SparkFun-Sensors-MPL3115A2-LGA8
+11711;MPR121;fritzing;sparkfun Touch Sensor;;SparkFun-Sensors-MPR121-QFN20;;SparkFun-Sensors-MPR121-QFN20
+11712;OS4000-T;fritzing;sparkfun Compass IC;;SparkFun-Sensors-OS4000-T-;;SparkFun-Sensors-OS4000-T-
+11713;PHOTOCELL;fritzing;sparkfun Photoresistor;;SparkFun-Sensors-PHOTOCELL-PTH-KIT;;SparkFun-Sensors-PHOTOCELL-PTH-KIT
+11714;PHOTOCELL;fritzing;sparkfun Photoresistor;;SparkFun-Sensors-PHOTOCELL-PTH;;SparkFun-Sensors-PHOTOCELL-PTH
+11715;PHOTOTRANSISTOR REFLECTIVE OBJECT SENSOR;fritzing;sparkfun Reflective Object Sensor;;SparkFun-Sensors-QRB1114-2;;SparkFun-Sensors-QRB1114-2
+11716;QRD1114;fritzing;sparkfun Reflective Object Sensor;;SparkFun-Sensors-QRD1114-;;SparkFun-Sensors-QRD1114-
+11717;QRE1113;fritzing;sparkfun Reflective Object Sensor;;SparkFun-Sensors-QRE1113-;;SparkFun-Sensors-QRE1113-
+11718;SCA1000;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-SCA1000-;;SparkFun-Sensors-SCA1000-
+11719;SCA3000;fritzing;sparkfun Accelerometer;;SparkFun-Sensors-SCA3000-;;SparkFun-Sensors-SCA3000-
+11720;SCP1000_D01;fritzing;sparkfun Barometric pressure sensor;;SparkFun-Sensors-SCP1000_D01-SMD;;SparkFun-Sensors-SCP1000_D01-SMD
+11721;SCP1000_D01;fritzing;sparkfun Barometric pressure sensor;;SparkFun-Sensors-SCP1000_D01-SMD2;;SparkFun-Sensors-SCP1000_D01-SMD2
+11722;SHT1x Humdity Sensor;fritzing;sparkfun Humidity Sensor;;SparkFun-Sensors-SHT1X-SMD;;SparkFun-Sensors-SHT1X-SMD
+11723;SI1120;fritzing;sparkfun Ambient Light Sensor;;SparkFun-Sensors-SI1120-;;SparkFun-Sensors-SI1120-
+11724;SOLAR-IXYS;fritzing;sparkfun Solar cell;;SparkFun-Sensors-SOLAR-IXYS--;;SparkFun-Sensors-SOLAR-IXYS--
+11725;SOLAR-IXYS;fritzing;sparkfun Solar cell;;SparkFun-Sensors-SOLAR-IXYS-_;;SparkFun-Sensors-SOLAR-IXYS-_
+11726;SPM0204UD5;fritzing;sparkfun Ultrasonic Range Sensor;;SparkFun-Sensors-SPM0204UD5-SMD;;SparkFun-Sensors-SPM0204UD5-SMD
+11727;ST-GYRO-PR;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ST-GYRO-PR-LGA;;SparkFun-Sensors-ST-GYRO-PR-LGA
+11728;ST-GYRO-PR;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ST-GYRO-PR-LGA28;;SparkFun-Sensors-ST-GYRO-PR-LGA28
+11729;ST-GYRO-PY;fritzing;sparkfun Gyroscope;;SparkFun-Sensors-ST-GYRO-PY-SMD;;SparkFun-Sensors-ST-GYRO-PY-SMD
+11730;TCM8240MD;fritzing;sparkfun Camera;;SparkFun-Sensors-TCM8240MD-;;SparkFun-Sensors-TCM8240MD-
+11731;TEMPERATURE-SENSOR;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-TEMPERATURE-SENSOR-;;SparkFun-Sensors-TEMPERATURE-SENSOR-
+11732;Ambient Light Sensor;fritzing;sparkfun Ambient Light Sensor;;SparkFun-Sensors-TEMT6000-;;SparkFun-Sensors-TEMT6000-
+11733;TMP102;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-TMP102-;;SparkFun-Sensors-TMP102-
+11734;TMP36;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-TMP36-GT9;;SparkFun-Sensors-TMP36-GT9
+11735;TMP36;fritzing;sparkfun Temperature Sensor;;SparkFun-Sensors-TMP36-TO-92-KIT;;SparkFun-Sensors-TMP36-TO-92-KIT
+11736;TOUCH;fritzing;sparkfun Touch Sensor;;SparkFun-Sensors-TOUCH-;;SparkFun-Sensors-TOUCH-
+11737;TOUCH;fritzing;sparkfun Touch Sensor;;SparkFun-Sensors-TOUCH-2;;SparkFun-Sensors-TOUCH-2
+11738;TRANSCHIPTC5747;fritzing;sparkfun Image Sensor (Camera);;SparkFun-Sensors-TRANSCHIPTC5747-;;SparkFun-Sensors-TRANSCHIPTC5747-
+11739;VCNL4000;fritzing;sparkfun Proximity Sensor;;SparkFun-Sensors-VCNL4000-;;SparkFun-Sensors-VCNL4000-
+11740;SparkFun - microSD Transflash;fritzing;Storage;;sparkfun_storage_microsd;;sparkfun_storage_microsd
+11741;ST662;fritzing;voltage regulator;;st662_d8b963bc77dd4b623cd15dc5ffd12c1a_6;;st662_d8b963bc77dd4b623cd15dc5ffd12c1a_6
+11742;Stepper Motor - Bipolar;fritzing;Stepper Motor;;7d0bc366bcac9395c747f3a92e2ff843leg;;7d0bc366bcac9395c747f3a92e2ff843leg
+11743;Stepper Motor - Unipolar;fritzing;Stepper Motor;;a22e371d3e8c77a58fdfe4dd2799c449leg;;a22e371d3e8c77a58fdfe4dd2799c449leg
+11744;Audio Jack (TRS) 3.5mm;fritzing;Audio Connector;;stereo-jack-3_5mm;;stereo-jack-3_5mm
+11745;Audio Jack (TRS) 3.5mm;fritzing;Audio Connector;;stereojad8804d501af14826bbae1fce971b9321;;stereojad8804d501af14826bbae1fce971b9321
+11747;Ultrasonic Sensor Module with cable;fritzing;distance sensor;;UltrasonicSensorModuleWithCable_a146ecc6;;UltrasonicSensorModuleWithCable_a146ecc6
+11748;Teensy 3.1;fritzing;microcontroller board (teensy);;teensy_3.1;;teensy_3.1
+11749;BNC socket;fritzing;telegaertner;;telegaertner_bnc_socket_50r;;telegaertner_bnc_socket_50r
+11750;Textile Analog Pressure Sensor;fritzing;Textile Sensor;;textile_analog_pressure_sensor_005_pn07t5u_FsrModuleID;;textile_analog_pressure_sensor_005_pn07t5u_FsrModuleID
+11751;Textile Potentiometer;fritzing;Textile Sensor;;textile_potentiometer_005_068y7dc_PotentiometerModuleID;;textile_potentiometer_005_068y7dc_PotentiometerModuleID
+11752;Textile Stretch Sensor;fritzing;Textile Sensor;;textile_strech_sensor_005_qcootz4_FsrModuleID;;textile_strech_sensor_005_qcootz4_FsrModuleID
+11753;Thermal Printer;fritzing;Printer;;ThermalPrinter;;ThermalPrinter
+11754;Temperature Sensor (Thermistor);fritzing;temperature sensor;;2012BCEC1FBThermistorModuleID;;2012BCEC1FBThermistorModuleID
+11755;TILT-SWITCH-SW-200D;fritzing;tilt switch;;tilt-switch-sw200d_1b7c85bbf48b8a3270358749bb53b4c6_1;;tilt-switch-sw200d_1b7c85bbf48b8a3270358749bb53b4c6_1
+11756;Tiny Breadboard;fritzing;Breadboard;;TinyBreadboardModuleID;;TinyBreadboardModuleID
+11757;TMP36 Temperature Sensor;fritzing;temperature sensor;;TMP36_THT;;TMP36_THT
+11758;NPN-Transistor;fritzing;Bipolar Transistor;;2244EBEC10e;;2244EBEC10e
+11759;NPN-Transistor;fritzing;Bipolar Transistor;;NPN-to92-ebc;;NPN-to92-ebc
+11760;NPN-Transistor;fritzing;Bipolar Transistor;;NPN_92_ECB;;NPN_92_ECB
+11761;PNP-Transistor;fritzing;Bipolar Transistor;;PNP-CBE;;PNP-CBE
+11762;PNP-Transistor;fritzing;Bipolar Transistor;;2244EBEC21e;;2244EBEC21e
+11763;PNP-Transistor;fritzing;Bipolar Transistor;;PNP_92_ECB;;PNP_92_ECB
+11773;TSOP312.., 314..;fritzing;infrared;;2d505f861194750183f944ba86c13b44_28;;2d505f861194750183f944ba86c13b44_28
+11774;uM-FPUv2;fritzing;FPU;;RevEd_uM_FPUv2;;RevEd_uM_FPUv2
+11775;uM-FPUv3;fritzing;FPU;;RevEd_uM_FPUv3;;RevEd_uM_FPUv3
+11777;USB Connectors;fritzing;sparkfun usb connector;;usb_3.0_female_fix;;usb_3.0_female_fix
+11778;Wiring USB Adapter;fritzing;USB-to-Serial Adapter;;81591c6c31ccf12f0f3ccec5f150df2d;;81591c6c31ccf12f0f3ccec5f150df2d
+11779;Voltage Regulator - 5V;fritzing;Voltage Regulator;;1238DBDC00-voltage-reg_7805;;1238DBDC00-voltage-reg_7805
+11780;Voltage Regulator - 3.3V;fritzing;Voltage Regulator;;1238DBDC00-voltage-reg_7833;;1238DBDC00-voltage-reg_7833
+11781;Voltage Regulator - Variable;fritzing;Voltage Regulator;;1238DBDC00-voltage-reg_lm317;;1238DBDC00-voltage-reg_lm317
+11782;ws2812b;fritzing;rgb Led;;ws2812b;;ws2812b
+11783;WS2815 RGB LED strip;fritzing;WS2815;;WS2815_RGB_LED_strip_17b5c981895fad978faf4675cba95063_37;;WS2815_RGB_LED_strip_17b5c981895fad978faf4675cba95063_37
+11784;XBee;fritzing;XBee;;1a4bfb87a0f0fd2c59be43f3497d72e6;;1a4bfb87a0f0fd2c59be43f3497d72e6
+11785;XBee Pro RF module;fritzing;Digi xbee;;xbee_pro_rf_module_47f5ea101911229f01cccb5b78c24973_20;;xbee_pro_rf_module_47f5ea101911229f01cccb5b78c24973_20
+11786;XBEE-1;fritzing;sparkfun Xbee;;XBEE_realsize;;XBEE_realsize
+11787;XBee USB Mini Adapter;fritzing;xbee adapter;;xbee_usb_mini_adapter_85ee5879a90d0ab9113e0656c4e15a9c_6;;xbee_usb_mini_adapter_85ee5879a90d0ab9113e0656c4e15a9c_6
+11789;XL4005;fritzing;voltage regulator;;xl4005_dd04c65a74197e075712ad6517003651_1;;xl4005_dd04c65a74197e075712ad6517003651_1
+11790;XL4015;fritzing;voltage regulator;;xl4015_6b5078816154b8728cafe03e7fce04a5_1;;xl4015_6b5078816154b8728cafe03e7fce04a5_1
+11791;XL4016;fritzing;voltage regulator;;xl4016_d347983e432b7485814462ea48d5bf18_1;;xl4016_d347983e432b7485814462ea48d5bf18_1
+11792;XL6009;fritzing;voltage regulator;;xl6009_8044d35aa5770759ef09c66c0795aa37_5;;xl6009_8044d35aa5770759ef09c66c0795aa37_5
+11793;XL6019;fritzing;voltage regulator;;xl6019_536dee8208b446ab0afc0b18a22594dc_2;;xl6019_536dee8208b446ab0afc0b18a22594dc_2
+11794;XLR NC3MAAH;fritzing;Neutrik;;XLR3_NEUTRIK_NC3MAAH;;XLR3_NEUTRIK_NC3MAAH
+11795;YL-99 Limit switch and LED;fritzing;limit switch;;yl99_1;;yl99_1

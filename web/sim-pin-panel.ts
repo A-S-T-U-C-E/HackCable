@@ -46,7 +46,7 @@ export function setupSimPinPanel(
         dialog.innerHTML = `
             <div class="hackCable-sim-pin-dialog-header" data-drag-handle="true">
                 <h2 id="sim-pin-dialog-title" class="hackCable-sim-pin-dialog-title"></h2>
-                <button type="button" id="sim-pin-dialog-close" class="hackCable-sim-pin-dialog-close" aria-label="Close">×</button>
+                <button type="button" id="sim-pin-dialog-close" class="hackCable-sim-pin-dialog-close" aria-label="Fermer">×</button>
             </div>
             <p id="sim-pin-dialog-empty" class="hackCable-sim-pin-dialog-empty"></p>
             <div id="sim-pin-dialog-body" class="hackCable-sim-pin-dialog-body"></div>

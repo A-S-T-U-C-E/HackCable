@@ -8,6 +8,9 @@ dist/
 # Generated API docs (npm run docs)
 docs/api/
 
+# Fritzing metadata cache (npm run export:composants)
+docs/.cache/
+
 # Playwright temp frames
 docs/demo/_raw/
 

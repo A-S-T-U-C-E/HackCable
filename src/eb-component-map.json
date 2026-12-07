@@ -1,0 +1,1181 @@
+{
+  "version": 1,
+  "purpose": "Lookup HackCable → eBlockly (board_id + keywords filtre blocs)",
+  "generatedAt": "2026-12-07T00:20:20.862Z",
+  "byWokwiId": {
+    "0": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_uno"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Uno",
+      "softwareKey": "arduinoUno",
+      "source": "wokwi",
+      "id": "0"
+    },
+    "1": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_buildin_led",
+        "board_base_inout_digital_write"
+      ],
+      "label": "LED",
+      "softwareKey": "led",
+      "source": "wokwi",
+      "id": "1"
+    },
+    "2": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "rgb",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_write"
+      ],
+      "label": "LED RGB",
+      "softwareKey": "rgbLed",
+      "source": "wokwi",
+      "id": "2"
+    },
+    "3": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "led_bar",
+        "led"
+      ],
+      "blockTypes": [
+        "GROVE_LED_BAR_SETALLOFF",
+        "GROVE_LED_BAR_SETLEVEL",
+        "GROVE_INOUT_LED_BAR_TOGGLE"
+      ],
+      "label": "bargraphe LED Grove",
+      "softwareKey": "ledBar",
+      "source": "wokwi",
+      "id": "3"
+    },
+    "4": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "neopixel"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_write"
+      ],
+      "label": "NeoPixel",
+      "softwareKey": "neoPixel",
+      "source": "wokwi",
+      "id": "4"
+    },
+    "7": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "lcd_rgb",
+        "lcd"
+      ],
+      "blockTypes": [
+        "GROVE_LCD_RGB_PRINT",
+        "GROVE_LCD_RGB_POWER",
+        "GROVE_LCD_RGB_CLEAN",
+        "GROVE_LCD_RGB_EFFECT",
+        "GROVE_LCD_RGB_INIT",
+        "GROVE_LCD_RGB_CLEAR",
+        "GROVE_LCD_RGB_SCROLLING",
+        "GROVE_LCD_RGB_SET_CURSOR",
+        "GROVE_LCD_RGB_SET_RGB",
+        "GROVE_LCD_RGB_PRINT_DATA",
+        "GROVE_LCD_RGB_WRITE_DATA"
+      ],
+      "label": "écran LCD",
+      "softwareKey": "lcd1602",
+      "source": "wokwi",
+      "id": "7"
+    },
+    "8": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "lcd_rgb",
+        "lcd"
+      ],
+      "blockTypes": [
+        "GROVE_LCD_RGB_PRINT",
+        "GROVE_LCD_RGB_POWER",
+        "GROVE_LCD_RGB_CLEAN",
+        "GROVE_LCD_RGB_EFFECT",
+        "GROVE_LCD_RGB_INIT",
+        "GROVE_LCD_RGB_CLEAR",
+        "GROVE_LCD_RGB_SCROLLING",
+        "GROVE_LCD_RGB_SET_CURSOR",
+        "GROVE_LCD_RGB_SET_RGB",
+        "GROVE_LCD_RGB_PRINT_DATA",
+        "GROVE_LCD_RGB_WRITE_DATA"
+      ],
+      "label": "écran LCD",
+      "softwareKey": "lcd2004",
+      "source": "wokwi",
+      "id": "8"
+    },
+    "9": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "buzzer",
+        "tone",
+        "sound"
+      ],
+      "blockTypes": [
+        "board_base_inout_tone",
+        "board_base_inout_notone"
+      ],
+      "label": "buzzer",
+      "softwareKey": "buzzer",
+      "source": "wokwi",
+      "id": "9"
+    },
+    "10": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital",
+        "button"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "bouton poussoir",
+      "softwareKey": "pushbutton",
+      "source": "wokwi",
+      "id": "10"
+    },
+    "11": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "analog"
+      ],
+      "blockTypes": [
+        "board_base_inout_analog_read"
+      ],
+      "label": "potentiomètre",
+      "softwareKey": "potentiometer",
+      "source": "wokwi",
+      "id": "11"
+    },
+    "12": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "interrupteur",
+      "softwareKey": "slideSwitch",
+      "source": "wokwi",
+      "id": "12"
+    },
+    "14": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "analog"
+      ],
+      "blockTypes": [
+        "board_base_inout_analog_read"
+      ],
+      "label": "potentiomètre",
+      "softwareKey": "slidePotentiometer",
+      "source": "wokwi",
+      "id": "14"
+    },
+    "16": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "dht",
+      "keywords": [
+        "dht",
+        "temperature",
+        "humidity",
+        "sensor"
+      ],
+      "blockTypes": [
+        "DHT_READ"
+      ],
+      "label": "Capteur DHT",
+      "softwareKey": "dht22",
+      "source": "wokwi",
+      "id": "16"
+    },
+    "17": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "ultrasonic",
+        "sensor",
+        "distance"
+      ],
+      "blockTypes": [],
+      "label": "HC-SR04",
+      "softwareKey": "hcsr04",
+      "source": "wokwi",
+      "id": "17"
+    },
+    "18": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "ds18b20",
+      "keywords": [
+        "temperature",
+        "sensor",
+        "ds18b20"
+      ],
+      "blockTypes": [
+        "DS18B20_SEARCH",
+        "DS18B20_TEMP"
+      ],
+      "label": "capteur de température",
+      "softwareKey": "ntcTemperature",
+      "source": "wokwi",
+      "id": "18"
+    },
+    "21": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "servo",
+      "keywords": [
+        "servo",
+        "motor",
+        "actuator"
+      ],
+      "blockTypes": [
+        "servo_attach",
+        "servo_move",
+        "servo_read_degrees",
+        "servo_detach",
+        "servo_attached"
+      ],
+      "label": "servomoteur",
+      "softwareKey": "servo",
+      "source": "wokwi",
+      "id": "21"
+    },
+    "25": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "ntpclient",
+      "keywords": [
+        "time",
+        "clock",
+        "ntp",
+        "network"
+      ],
+      "blockTypes": [
+        "NTPCLIENT_DEFINE_UDP",
+        "NTPCLIENT_DEFINE_NTPCLIENT",
+        "NTPCLIENT_BEGIN",
+        "NTPCLIENT_UPDATE",
+        "NTPCLIENT_FORCEUPDATE",
+        "NTPCLIENT_GET_EPOCH_TIME",
+        "NTPCLIENT_GET_FORMATTED_TIME"
+      ],
+      "label": "horloge / temps",
+      "softwareKey": "ds1307",
+      "source": "wokwi",
+      "id": "25"
+    },
+    "26": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_mega",
+        "arduino_megaADK"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Mega|Arduino Mega ADK",
+      "softwareKey": "arduinoMega",
+      "source": "wokwi",
+      "id": "26"
+    },
+    "27": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_nano"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Nano",
+      "softwareKey": "arduinoNano",
+      "source": "wokwi",
+      "id": "27"
+    },
+    "28": {
+      "kind": "board",
+      "boardIds": [
+        "esp32",
+        "esp32-devkit-c"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ESP32|ESP32-DevKitC",
+      "softwareKey": "esp32Devkit",
+      "source": "wokwi",
+      "id": "28"
+    },
+    "29": {
+      "kind": "board",
+      "boardIds": [
+        "franzininho_DIY"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Franzininho DIY",
+      "softwareKey": "franzininho",
+      "source": "wokwi",
+      "id": "29"
+    },
+    "30": {
+      "kind": "board",
+      "boardIds": [
+        "pi-pico"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Raspberry Pi Pico",
+      "softwareKey": "nanoRp2040",
+      "source": "wokwi",
+      "id": "30"
+    },
+    "36": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "relay",
+      "keywords": [
+        "relay",
+        "actuator",
+        "mosfet"
+      ],
+      "blockTypes": [
+        "RELAY_LOGICAL",
+        "RELAY_MOSFET"
+      ],
+      "label": "relais",
+      "softwareKey": "ks2eRelay",
+      "source": "wokwi",
+      "id": "36"
+    },
+    "38": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital",
+        "button"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "bouton poussoir",
+      "softwareKey": "pushbutton6mm",
+      "source": "wokwi",
+      "id": "38"
+    },
+    "47": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "x-nucleo-iks01a3",
+      "keywords": [
+        "imu",
+        "accelerometer",
+        "gyroscope",
+        "sensor",
+        "gyro",
+        "magnet",
+        "humidity",
+        "temperature",
+        "pressure"
+      ],
+      "blockTypes": [
+        "X_NUCLEO_IKS01A3_HTS221_TEMP_HUMIDITY_READ",
+        "X_NUCLEO_IKS01A3_STTS751_TEMPERATURE_READ",
+        "X_NUCLEO_IKS01A3_LPS22HH_PRESSURE_READ",
+        "X_NUCLEO_IKS01A3_LIS2DW12_ACCELEROMETER",
+        "X_NUCLEO_IKS01A3_LSM6DSO_6DORIENTATION",
+        "X_NUCLEO_IKS01A3_LIS2MDL_MAGNETIC"
+      ],
+      "label": "accéléromètre / gyroscope",
+      "softwareKey": "mpu6050",
+      "source": "wokwi",
+      "id": "47"
+    },
+    "50": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "servo",
+      "keywords": [
+        "servo",
+        "motor",
+        "actuator",
+        "pwm"
+      ],
+      "blockTypes": [
+        "servo_attach",
+        "servo_move",
+        "servo_read_degrees",
+        "servo_detach",
+        "servo_attached"
+      ],
+      "label": "servomoteur (PCA9685)",
+      "softwareKey": "pca9685",
+      "source": "wokwi",
+      "id": "50"
+    }
+  },
+  "byWokwiKey": {
+    "arduinoMega": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_mega",
+        "arduino_megaADK"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Mega|Arduino Mega ADK",
+      "softwareKey": "arduinoMega",
+      "source": "wokwi",
+      "id": "26"
+    },
+    "arduinoNano": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_nano"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Nano",
+      "softwareKey": "arduinoNano",
+      "source": "wokwi",
+      "id": "27"
+    },
+    "arduinoUno": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_uno"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Uno",
+      "softwareKey": "arduinoUno",
+      "source": "wokwi",
+      "id": "0"
+    },
+    "esp32Devkit": {
+      "kind": "board",
+      "boardIds": [
+        "esp32",
+        "esp32-devkit-c"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ESP32|ESP32-DevKitC",
+      "softwareKey": "esp32Devkit",
+      "source": "wokwi",
+      "id": "28"
+    },
+    "franzininho": {
+      "kind": "board",
+      "boardIds": [
+        "franzininho_DIY"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Franzininho DIY",
+      "softwareKey": "franzininho",
+      "source": "wokwi",
+      "id": "29"
+    },
+    "nanoRp2040": {
+      "kind": "board",
+      "boardIds": [
+        "pi-pico"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Raspberry Pi Pico",
+      "softwareKey": "nanoRp2040",
+      "source": "wokwi",
+      "id": "30"
+    },
+    "led": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_buildin_led",
+        "board_base_inout_digital_write"
+      ],
+      "label": "LED",
+      "softwareKey": "led",
+      "source": "wokwi",
+      "id": "1"
+    },
+    "rgbLed": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "rgb",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_write"
+      ],
+      "label": "LED RGB",
+      "softwareKey": "rgbLed",
+      "source": "wokwi",
+      "id": "2"
+    },
+    "ledBar": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "led_bar",
+        "led"
+      ],
+      "blockTypes": [
+        "GROVE_LED_BAR_SETALLOFF",
+        "GROVE_LED_BAR_SETLEVEL",
+        "GROVE_INOUT_LED_BAR_TOGGLE"
+      ],
+      "label": "bargraphe LED Grove",
+      "softwareKey": "ledBar",
+      "source": "wokwi",
+      "id": "3"
+    },
+    "neoPixel": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "led",
+        "neopixel"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_write"
+      ],
+      "label": "NeoPixel",
+      "softwareKey": "neoPixel",
+      "source": "wokwi",
+      "id": "4"
+    },
+    "lcd1602": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "lcd_rgb",
+        "lcd"
+      ],
+      "blockTypes": [
+        "GROVE_LCD_RGB_PRINT",
+        "GROVE_LCD_RGB_POWER",
+        "GROVE_LCD_RGB_CLEAN",
+        "GROVE_LCD_RGB_EFFECT",
+        "GROVE_LCD_RGB_INIT",
+        "GROVE_LCD_RGB_CLEAR",
+        "GROVE_LCD_RGB_SCROLLING",
+        "GROVE_LCD_RGB_SET_CURSOR",
+        "GROVE_LCD_RGB_SET_RGB",
+        "GROVE_LCD_RGB_PRINT_DATA",
+        "GROVE_LCD_RGB_WRITE_DATA"
+      ],
+      "label": "écran LCD",
+      "softwareKey": "lcd1602",
+      "source": "wokwi",
+      "id": "7"
+    },
+    "lcd2004": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "seeed",
+      "keywords": [
+        "grove",
+        "lcd_rgb",
+        "lcd"
+      ],
+      "blockTypes": [
+        "GROVE_LCD_RGB_PRINT",
+        "GROVE_LCD_RGB_POWER",
+        "GROVE_LCD_RGB_CLEAN",
+        "GROVE_LCD_RGB_EFFECT",
+        "GROVE_LCD_RGB_INIT",
+        "GROVE_LCD_RGB_CLEAR",
+        "GROVE_LCD_RGB_SCROLLING",
+        "GROVE_LCD_RGB_SET_CURSOR",
+        "GROVE_LCD_RGB_SET_RGB",
+        "GROVE_LCD_RGB_PRINT_DATA",
+        "GROVE_LCD_RGB_WRITE_DATA"
+      ],
+      "label": "écran LCD",
+      "softwareKey": "lcd2004",
+      "source": "wokwi",
+      "id": "8"
+    },
+    "buzzer": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "buzzer",
+        "tone",
+        "sound"
+      ],
+      "blockTypes": [
+        "board_base_inout_tone",
+        "board_base_inout_notone"
+      ],
+      "label": "buzzer",
+      "softwareKey": "buzzer",
+      "source": "wokwi",
+      "id": "9"
+    },
+    "pushbutton": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital",
+        "button"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "bouton poussoir",
+      "softwareKey": "pushbutton",
+      "source": "wokwi",
+      "id": "10"
+    },
+    "potentiometer": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "analog"
+      ],
+      "blockTypes": [
+        "board_base_inout_analog_read"
+      ],
+      "label": "potentiomètre",
+      "softwareKey": "potentiometer",
+      "source": "wokwi",
+      "id": "11"
+    },
+    "slideSwitch": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "interrupteur",
+      "softwareKey": "slideSwitch",
+      "source": "wokwi",
+      "id": "12"
+    },
+    "slidePotentiometer": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "analog"
+      ],
+      "blockTypes": [
+        "board_base_inout_analog_read"
+      ],
+      "label": "potentiomètre",
+      "softwareKey": "slidePotentiometer",
+      "source": "wokwi",
+      "id": "14"
+    },
+    "dht22": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "dht",
+      "keywords": [
+        "dht",
+        "temperature",
+        "humidity",
+        "sensor"
+      ],
+      "blockTypes": [
+        "DHT_READ"
+      ],
+      "label": "Capteur DHT",
+      "softwareKey": "dht22",
+      "source": "wokwi",
+      "id": "16"
+    },
+    "hcsr04": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "ultrasonic",
+        "sensor",
+        "distance"
+      ],
+      "blockTypes": [],
+      "label": "HC-SR04",
+      "softwareKey": "hcsr04",
+      "source": "wokwi",
+      "id": "17"
+    },
+    "ntcTemperature": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "ds18b20",
+      "keywords": [
+        "temperature",
+        "sensor",
+        "ds18b20"
+      ],
+      "blockTypes": [
+        "DS18B20_SEARCH",
+        "DS18B20_TEMP"
+      ],
+      "label": "capteur de température",
+      "softwareKey": "ntcTemperature",
+      "source": "wokwi",
+      "id": "18"
+    },
+    "servo": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "servo",
+      "keywords": [
+        "servo",
+        "motor",
+        "actuator"
+      ],
+      "blockTypes": [
+        "servo_attach",
+        "servo_move",
+        "servo_read_degrees",
+        "servo_detach",
+        "servo_attached"
+      ],
+      "label": "servomoteur",
+      "softwareKey": "servo",
+      "source": "wokwi",
+      "id": "21"
+    },
+    "ds1307": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "ntpclient",
+      "keywords": [
+        "time",
+        "clock",
+        "ntp",
+        "network"
+      ],
+      "blockTypes": [
+        "NTPCLIENT_DEFINE_UDP",
+        "NTPCLIENT_DEFINE_NTPCLIENT",
+        "NTPCLIENT_BEGIN",
+        "NTPCLIENT_UPDATE",
+        "NTPCLIENT_FORCEUPDATE",
+        "NTPCLIENT_GET_EPOCH_TIME",
+        "NTPCLIENT_GET_FORMATTED_TIME"
+      ],
+      "label": "horloge / temps",
+      "softwareKey": "ds1307",
+      "source": "wokwi",
+      "id": "25"
+    },
+    "ks2eRelay": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "relay",
+      "keywords": [
+        "relay",
+        "actuator",
+        "mosfet"
+      ],
+      "blockTypes": [
+        "RELAY_LOGICAL",
+        "RELAY_MOSFET"
+      ],
+      "label": "relais",
+      "softwareKey": "ks2eRelay",
+      "source": "wokwi",
+      "id": "36"
+    },
+    "pushbutton6mm": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "",
+      "keywords": [
+        "sensor",
+        "digital",
+        "button"
+      ],
+      "blockTypes": [
+        "board_base_inout_digital_read"
+      ],
+      "label": "bouton poussoir",
+      "softwareKey": "pushbutton6mm",
+      "source": "wokwi",
+      "id": "38"
+    },
+    "mpu6050": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "x-nucleo-iks01a3",
+      "keywords": [
+        "imu",
+        "accelerometer",
+        "gyroscope",
+        "sensor",
+        "gyro",
+        "magnet",
+        "humidity",
+        "temperature",
+        "pressure"
+      ],
+      "blockTypes": [
+        "X_NUCLEO_IKS01A3_HTS221_TEMP_HUMIDITY_READ",
+        "X_NUCLEO_IKS01A3_STTS751_TEMPERATURE_READ",
+        "X_NUCLEO_IKS01A3_LPS22HH_PRESSURE_READ",
+        "X_NUCLEO_IKS01A3_LIS2DW12_ACCELEROMETER",
+        "X_NUCLEO_IKS01A3_LSM6DSO_6DORIENTATION",
+        "X_NUCLEO_IKS01A3_LIS2MDL_MAGNETIC"
+      ],
+      "label": "accéléromètre / gyroscope",
+      "softwareKey": "mpu6050",
+      "source": "wokwi",
+      "id": "47"
+    },
+    "pca9685": {
+      "kind": "peripheral",
+      "boardIds": [],
+      "packId": "servo",
+      "keywords": [
+        "servo",
+        "motor",
+        "actuator",
+        "pwm"
+      ],
+      "blockTypes": [
+        "servo_attach",
+        "servo_move",
+        "servo_read_degrees",
+        "servo_detach",
+        "servo_attached"
+      ],
+      "label": "servomoteur (PCA9685)",
+      "softwareKey": "pca9685",
+      "source": "wokwi",
+      "id": "50"
+    }
+  },
+  "byFritzingId": {
+    "10112": {
+      "kind": "board",
+      "boardIds": [
+        "attiny85"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ATtiny85-20PU",
+      "softwareKey": "91c6fc103d5e4575e7164fa1230d1621",
+      "source": "fritzing",
+      "id": "10112"
+    },
+    "10137": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_due_x"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Due",
+      "softwareKey": "Arduino DUE V02b",
+      "source": "fritzing",
+      "id": "10137"
+    },
+    "10138": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_esplora"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Esplora",
+      "softwareKey": "Arduino_Esplora",
+      "source": "fritzing",
+      "id": "10138"
+    },
+    "10139": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_ethernet"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Ethernet",
+      "softwareKey": "Arduino_Ethernet",
+      "source": "fritzing",
+      "id": "10139"
+    },
+    "10144": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_pro16"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Pro Mini 5V",
+      "softwareKey": "Arduino Pro",
+      "source": "fritzing",
+      "id": "10144"
+    },
+    "10206": {
+      "kind": "board",
+      "boardIds": [
+        "esp8266"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ESP8266",
+      "softwareKey": "ESP8266_7",
+      "source": "fritzing",
+      "id": "10206"
+    },
+    "10534": {
+      "kind": "board",
+      "boardIds": [
+        "teensy2"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Teensy 2.0",
+      "softwareKey": "288ea56ea458fbe4774256402d9b0e34",
+      "source": "fritzing",
+      "id": "10534"
+    },
+    "10535": {
+      "kind": "board",
+      "boardIds": [
+        "teensy2pp"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Teensy++ 2.0",
+      "softwareKey": "a0bc75e3536cc51ac28b344cead00745",
+      "source": "fritzing",
+      "id": "10535"
+    },
+    "10583": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_yun"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Yùn",
+      "softwareKey": "arduino_Yun(rev1)_v1",
+      "source": "fritzing",
+      "id": "10583"
+    }
+  },
+  "byFritzingModuleId": {
+    "Arduino DUE V02b": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_due_x"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Due",
+      "softwareKey": "Arduino DUE V02b",
+      "source": "fritzing",
+      "id": "10137"
+    },
+    "Arduino_Esplora": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_esplora"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Esplora",
+      "softwareKey": "Arduino_Esplora",
+      "source": "fritzing",
+      "id": "10138"
+    },
+    "Arduino_Ethernet": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_ethernet"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Ethernet",
+      "softwareKey": "Arduino_Ethernet",
+      "source": "fritzing",
+      "id": "10139"
+    },
+    "Arduino Pro": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_pro16"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Pro Mini 5V",
+      "softwareKey": "Arduino Pro",
+      "source": "fritzing",
+      "id": "10144"
+    },
+    "arduino_Yun(rev1)_v1": {
+      "kind": "board",
+      "boardIds": [
+        "arduino_yun"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Arduino Yùn",
+      "softwareKey": "arduino_Yun(rev1)_v1",
+      "source": "fritzing",
+      "id": "10583"
+    },
+    "91c6fc103d5e4575e7164fa1230d1621": {
+      "kind": "board",
+      "boardIds": [
+        "attiny85"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ATtiny85-20PU",
+      "softwareKey": "91c6fc103d5e4575e7164fa1230d1621",
+      "source": "fritzing",
+      "id": "10112"
+    },
+    "ESP8266_7": {
+      "kind": "board",
+      "boardIds": [
+        "esp8266"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "ESP8266",
+      "softwareKey": "ESP8266_7",
+      "source": "fritzing",
+      "id": "10206"
+    },
+    "288ea56ea458fbe4774256402d9b0e34": {
+      "kind": "board",
+      "boardIds": [
+        "teensy2"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Teensy 2.0",
+      "softwareKey": "288ea56ea458fbe4774256402d9b0e34",
+      "source": "fritzing",
+      "id": "10534"
+    },
+    "a0bc75e3536cc51ac28b344cead00745": {
+      "kind": "board",
+      "boardIds": [
+        "teensy2pp"
+      ],
+      "packId": "",
+      "keywords": [],
+      "blockTypes": [],
+      "label": "Teensy++ 2.0",
+      "softwareKey": "a0bc75e3536cc51ac28b344cead00745",
+      "source": "fritzing",
+      "id": "10535"
+    }
+  }
+}

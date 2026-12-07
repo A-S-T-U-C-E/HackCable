@@ -39,7 +39,7 @@ export function setupSimSerialPanel(
             <div class="hackCable-sim-serial-dialog-header" data-drag-handle="true">
                 <h2 id="sim-serial-dialog-title" class="hackCable-sim-serial-dialog-title"></h2>
                 <button type="button" id="sim-serial-clear" class="hackCable-sim-serial-tool"></button>
-                <button type="button" id="sim-serial-dialog-close" class="hackCable-sim-serial-dialog-close" aria-label="Close">×</button>
+                <button type="button" id="sim-serial-dialog-close" class="hackCable-sim-serial-dialog-close" aria-label="Fermer">×</button>
             </div>
             <pre id="sim-serial-output" class="hackCable-sim-serial-output" aria-live="polite"></pre>
             <form id="sim-serial-form" class="hackCable-sim-serial-form">

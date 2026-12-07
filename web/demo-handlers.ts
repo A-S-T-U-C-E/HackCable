@@ -594,18 +594,23 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         pinPanel.paint();
     };
 
-    const listMcuFigures = (): ComponentFigure[] => {
+    const listAllComponentFigures = (): ComponentFigure[] => {
         const canvas = hackCable.editor.canvas as unknown as {
             getFigures?: () => { data?: unknown[] };
         };
         const out: ComponentFigure[] = [];
         for (const fig of canvas.getFigures?.()?.data ?? []) {
-            if (fig instanceof ComponentFigure && isMicrocontrollerBoard(fig.getComponentInfo())) {
+            if (fig instanceof ComponentFigure) {
                 out.push(fig);
             }
         }
         return out;
     };
+
+    const listMcuFigures = (): ComponentFigure[] =>
+        listAllComponentFigures().filter((fig) =>
+            isMicrocontrollerBoard(fig.getComponentInfo()),
+        );
 
     const codeDialog = createMcuCodeDialog((figure) => {
         lastEditedBoardName = figure.getComponentInfo().name;
@@ -683,7 +688,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
                 setStatusKey("web.pushToEblocklyNoMcu", undefined, true);
                 return;
             }
-            const payload = collectEbPushConfig(figure);
+            const payload = collectEbPushConfig(figure, listAllComponentFigures());
             if (!payload) {
                 setStatusKey("web.pushToEblocklyNoBoard", undefined, true);
                 return;

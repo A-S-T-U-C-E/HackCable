@@ -39,7 +39,7 @@ Sélectionnez un composant (clic), ou utilisez le clic droit dessus.
 | Supprimer le composant | **Alt+K** |
 | Mettre au premier plan | **Alt+P** |
 | Pivoter de 90° (horaire) | **Alt+R** |
-| Pivoter de 90° (antihoraire) | **Alt+T** |
+| Pivoter de 90° (anti-horaire) | **Alt+T** |
 
 ## Fil sélectionné
 
