@@ -320,8 +320,7 @@ function buildContextActions(
  * @returns Fonction de nettoyage retirant menu et écouteurs.
  */
 function supportsPopoverApi(): boolean {
-    /* `in` — same feature detect as Object.hasOwn; OK on older lib targets. */
-    return "popover" in HTMLElement.prototype;
+    return Object.hasOwn(HTMLElement.prototype, "popover");
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -332,8 +331,12 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
     menu.setAttribute("role", "menu");
     menu.setAttribute("aria-label", tr("web.ctxMenu"));
     if (usePopover) {
-        /* Attribute API — avoids IDL shadowing if a polyfill loads later. */
-        menu.setAttribute("popover", "auto");
+        /*
+         * `manual` — `auto` light-dismisses on the same right-click mouseup
+         * that opened the menu (draw2d fires contextmenu before pointerup).
+         * Attribute API — avoids IDL shadowing if a polyfill loads later.
+         */
+        menu.setAttribute("popover", "manual");
     } else {
         menu.hidden = true;
     }
@@ -342,15 +345,24 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
     let open = false;
     /** @type {CtxAction[]} */
     let openActions: CtxAction[] = [];
+    /** Pending open from contextmenu — applied on pointerup (button 2). */
+    let pendingOpen: {
+        clientX: number;
+        clientY: number;
+        figure: unknown;
+        canvasX: number;
+        canvasY: number;
+    } | null = null;
 
     const isMenuOpen = (): boolean => {
         if (usePopover) {
-            return menu.matches(":popover-open, .\\:popover-open");
+            return menu.matches(":popover-open");
         }
         return !menu.hidden;
     };
 
     const hide = () => {
+        pendingOpen = null;
         if (usePopover) {
             if (isMenuOpen()) {
                 menu.hidePopover();
@@ -422,10 +434,9 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
         menu.style.top = `${top}px`;
 
         if (usePopover) {
-            if (isMenuOpen()) {
-                menu.hidePopover();
+            if (!isMenuOpen()) {
+                menu.showPopover();
             }
-            menu.showPopover();
         } else {
             menu.hidden = false;
         }
@@ -444,7 +455,32 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
         const docPt = canvas.fromCanvasToDocumentCoordinate(payload.x, payload.y);
         const px = typeof docPt.getX === "function" ? docPt.getX() : (docPt as { x: number }).x;
         const py = typeof docPt.getY === "function" ? docPt.getY() : (docPt as { y: number }).y;
-        renderAndShow(px, py, payload.figure, payload.x, payload.y);
+        /* Defer open to pointerup so light-dismiss / mouseup cannot close it. */
+        pendingOpen = {
+            clientX: px,
+            clientY: py,
+            figure: payload.figure,
+            canvasX: payload.x,
+            canvasY: payload.y,
+        };
+    };
+
+    const onDocPointerUp = (e: PointerEvent) => {
+        if (!(e.button === 2 || e.ctrlKey)) {
+            return;
+        }
+        const pending = pendingOpen;
+        if (!pending) {
+            return;
+        }
+        pendingOpen = null;
+        renderAndShow(
+            pending.clientX,
+            pending.clientY,
+            pending.figure,
+            pending.canvasX,
+            pending.canvasY,
+        );
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -479,10 +515,8 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
     };
 
     canvas.on("contextmenu", onDraw2dContextMenu);
-    /* Popover `auto` light-dismisses; keep mousedown only for the legacy path. */
-    if (!usePopover) {
-        document.addEventListener("mousedown", onDocPointerDown, true);
-    }
+    document.addEventListener("pointerup", onDocPointerUp, true);
+    document.addEventListener("mousedown", onDocPointerDown, true);
     document.addEventListener("keydown", onKeyDown, true);
 
     const blockNativeContextMenu = (e: Event) => {
@@ -496,9 +530,8 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
 
     return () => {
         canvas.off("contextmenu", onDraw2dContextMenu);
-        if (!usePopover) {
-            document.removeEventListener("mousedown", onDocPointerDown, true);
-        }
+        document.removeEventListener("pointerup", onDocPointerUp, true);
+        document.removeEventListener("mousedown", onDocPointerDown, true);
         document.removeEventListener("keydown", onKeyDown, true);
         canvasRoot?.removeEventListener("contextmenu", blockNativeContextMenu, true);
         menu.remove();
