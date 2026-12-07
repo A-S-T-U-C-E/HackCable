@@ -1,6 +1,7 @@
 # Contrôles qualité : i18n, lint, types, tests unitaires.
-# LibreCircuit est une dépendance `file:../LibreCircuit` : il est cloné à côté de HackCable.
-# Variable de dépôt optionnelle : LIBRECIRCUIT_REPOSITORY (défaut : <owner>/LibreCircuit).
+# LibreCircuit est une dépendance `file:../LibreCircuit` : cloné à côté de HackCable.
+# Requis : secret LIBRECIRCUIT_TOKEN (PAT avec lecture sur le dépôt LibreCircuit, privé).
+# Optionnel : variable LIBRECIRCUIT_REPOSITORY (défaut : <owner>/LibreCircuit).
 name: CI
 
 on:
@@ -27,6 +28,7 @@ jobs:
         with:
           repository: ${{ vars.LIBRECIRCUIT_REPOSITORY || format('{0}/LibreCircuit', github.repository_owner) }}
           path: LibreCircuit
+          token: ${{ secrets.LIBRECIRCUIT_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: "24"

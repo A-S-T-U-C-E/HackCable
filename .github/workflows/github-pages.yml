@@ -1,5 +1,7 @@
 # Déploie le build webpack (dist/web) sur GitHub Pages.
 # Dans le dépôt : Settings → Pages → Source : « GitHub Actions » (pas « Deploy from a branch »).
+# Requis : secret LIBRECIRCUIT_TOKEN (PAT lecture sur LibreCircuit, dépôt privé).
+# Optionnel : variable LIBRECIRCUIT_REPOSITORY (défaut : <owner>/LibreCircuit).
 name: Deploy GitHub Pages
 
 on:
@@ -21,19 +23,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: HackCable
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.LIBRECIRCUIT_REPOSITORY || format('{0}/LibreCircuit', github.repository_owner) }}
+          path: LibreCircuit
+          token: ${{ secrets.LIBRECIRCUIT_TOKEN }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
-      - run: npm ci
+          cache-dependency-path: |
+            HackCable/package-lock.json
+            LibreCircuit/package-lock.json
+      - name: Install LibreCircuit
+        working-directory: LibreCircuit
+        run: npm ci
+      - name: Install HackCable
+        working-directory: HackCable
+        run: npm ci
       - name: Build web bundle
+        working-directory: HackCable
         env:
           # Projet hébergé en https://<user>.github.io/<nom-du-dépôt>/
           WEB_PUBLIC_PATH: /${{ github.event.repository.name }}/
         run: npm run build:web
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/web
+          path: HackCable/dist/web
 
   deploy:
     needs: build
