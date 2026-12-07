@@ -11,6 +11,8 @@
  *
  * @see docs/mcu-pin-api.md
  */
+import type { PartRef, PartSource } from "../../components/part-ref";
+
 /** Autre extrémité d’un fil branché sur une broche MCU. */
 export type McuPinPeerConnection = {
     peerFigureId: string;
@@ -41,8 +43,10 @@ export type McuPinStatus = {
 export type McuBoardPinTable = {
     figureId: string;
     componentId: number;
+    /** Référence stable de la carte (identique d’un poste à l’autre). */
+    part: PartRef;
     boardName: string;
-    source: "wokwi" | "fritzing";
+    source: PartSource;
     /** Identifiant module FZP (Fritzing uniquement). */
     moduleId?: string;
     family?: string;

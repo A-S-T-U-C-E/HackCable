@@ -1077,6 +1077,272 @@ footer
             outline var(--hc-focus-outline-width) solid var(--hc-accent)
             outline-offset var(--hc-focus-outline-offset)
 
+.hackCable-user-part-backdrop
+    position fixed
+    inset 0
+    z-index 210000
+    background var(--hc-backdrop-strong)
+    display flex
+    align-items center
+    justify-content center
+    padding 16px
+
+.hackCable-user-part-dialog
+    width unquote("min(560px, calc(100vw - 32px))")
+    max-height unquote("calc(100vh - 32px)")
+    overflow auto
+    box-sizing border-box
+    padding 18px 20px
+    border-radius 8px
+    background var(--hc-surface)
+    border 1px solid var(--hc-surface-border)
+    box-shadow var(--hc-shadow-soft)
+    color var(--hc-text)
+    font-family var(--hc-ui-font)
+    font-size var(--hc-ui-font-size)
+    line-height var(--hc-ui-line-height)
+
+    h2
+        margin 0 0 10px
+        font-size 1.15em
+        font-weight 600
+        color var(--hc-text-strong)
+
+.hackCable-user-part-steps
+    display flex
+    flex-wrap wrap
+    gap 8px
+    list-style none
+    margin 0 0 14px
+    padding 0
+
+    li
+        padding 4px 8px
+        border-radius 4px
+        background var(--hc-btn-bg)
+        color var(--hc-text-muted)
+        font-size 0.85em
+
+        &.is-active
+            background var(--hc-accent)
+            color #fff
+
+        &.is-done
+            color var(--hc-text)
+
+.hackCable-user-part-body
+    display flex
+    flex-direction column
+    gap 10px
+    margin-bottom 12px
+
+.hackCable-user-part-field
+    display flex
+    flex-direction column
+    gap 4px
+
+    span
+        font-size 0.9em
+        color var(--hc-text-muted)
+
+    input, textarea, select
+        box-sizing border-box
+        width 100%
+        border 1px solid var(--hc-surface-border)
+        border-radius 4px
+        padding 6px 8px
+        background var(--hc-input-bg, transparent)
+        color var(--hc-text)
+        font-family inherit
+        font-size inherit
+
+    input[type="checkbox"]
+        width auto
+
+.hackCable-user-part-hint
+    margin 0
+    color var(--hc-text-muted)
+    font-size 0.9em
+
+.hackCable-user-part-issues
+    margin 0 0 10px
+    color #e57373
+    font-size 0.9em
+
+.hackCable-user-part-choice
+    display grid
+    grid-template-columns 1fr 1fr
+    gap 10px
+
+    @media (max-width: 520px)
+        grid-template-columns 1fr
+
+.hackCable-user-part-choice-card
+    display flex
+    flex-direction column
+    align-items flex-start
+    gap 6px
+    min-height 96px
+    padding 14px
+    border 1px solid var(--hc-surface-border)
+    border-radius 8px
+    background var(--hc-btn-bg)
+    color var(--hc-text)
+    text-align left
+    cursor pointer
+    font-family inherit
+    font-size inherit
+
+    strong
+        color var(--hc-text-strong)
+        font-weight 600
+
+    span
+        color var(--hc-text-muted)
+        font-size 0.9em
+        line-height 1.35
+
+    &:hover
+        border-color var(--hc-accent)
+
+    &:focus-visible
+        outline var(--hc-focus-outline-width) solid var(--hc-accent)
+        outline-offset var(--hc-focus-outline-offset)
+
+.hackCable-user-part-drop
+    display flex
+    flex-direction column
+    align-items center
+    justify-content center
+    gap 6px
+    min-height 110px
+    padding 16px
+    border 2px dashed var(--hc-surface-border)
+    border-radius 8px
+    background var(--hc-btn-bg)
+    color var(--hc-text-muted)
+    text-align center
+    cursor pointer
+    transition border-color 120ms ease, background 120ms ease
+
+    strong
+        color var(--hc-text-strong)
+        font-weight 600
+
+    span
+        font-size 0.9em
+
+    &:hover
+    &:focus-visible
+        border-color var(--hc-accent)
+        outline none
+
+    &.is-dragover
+        border-color var(--hc-accent)
+        background var(--hc-accent)
+        color #fff
+
+        strong
+            color #fff
+
+.hackCable-user-part-visual-actions
+    display flex
+    flex-wrap wrap
+    gap 8px
+
+.hackCable-user-part-preview
+    display flex
+    justify-content center
+    align-items center
+    min-height 80px
+    padding 10px
+    border 1px dashed var(--hc-surface-border)
+    border-radius 6px
+    background var(--hc-btn-bg)
+
+    svg
+        max-width 100%
+        height auto
+
+    img
+        max-width 100%
+        height auto
+
+.hackCable-user-part-pin-zoom
+    display flex
+    flex-wrap wrap
+    align-items center
+    gap 8px
+
+.hackCable-user-part-pin-zoom-label
+    min-width 4.5em
+    text-align center
+    font-variant-numeric tabular-nums
+    color var(--hc-text-muted)
+
+.hackCable-user-part-pin-viewport
+    max-height 280px
+    overflow auto
+    padding 10px
+    border 1px dashed var(--hc-surface-border)
+    border-radius 6px
+    background var(--hc-btn-bg)
+
+.hackCable-user-part-pin-canvas
+    margin 0 auto
+    line-height 0
+
+    svg
+        display block
+
+.hackCable-user-part-pin-list
+    display flex
+    flex-direction column
+    gap 6px
+
+.hackCable-user-part-pin-row
+    display grid
+    grid-template-columns 1fr 72px 72px auto
+    gap 6px
+    align-items center
+
+.hackCable-user-part-actions
+    display flex
+    flex-wrap wrap
+    gap 8px
+    justify-content flex-end
+
+.hackCable-catalog-element--user
+    .hackCable-catalog-user-actions
+        display flex
+        flex-wrap wrap
+        gap 4px
+        margin-top 6px
+
+.hackCable-catalog-user-btn
+    border none
+    border-radius 4px
+    padding 3px 8px
+    min-height 24px
+    background var(--hc-btn-bg)
+    color var(--hc-btn-fg)
+    font-family var(--hc-ui-font)
+    font-size 0.8em
+    cursor pointer
+
+    &:hover
+        background var(--hc-btn-bg-hover)
+
+    &:focus-visible
+        outline var(--hc-focus-outline-width) solid var(--hc-accent)
+        outline-offset var(--hc-focus-outline-offset)
+
+    &--danger
+        color #ff8a80
+
+        &:hover
+            background rgba(229, 115, 115, 0.2)
+
 .hackCable-load-merge-backdrop
     position fixed
     inset 0

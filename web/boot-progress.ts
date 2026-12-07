@@ -9,7 +9,7 @@
  * - Afficher phases boot (éléments / montage / prêt)
  * - Masquer l’overlay une fois le catalogue prêt
  */
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
 import type { CatalogBootProgress } from "../src/panels/catalog-boot";
 
 export type BootProgressHandle = {
@@ -23,7 +23,7 @@ export type BootProgressHandle = {
  * @returns Libellé traduit pour la phase.
  */
 function phaseLabel(phase: CatalogBootProgress["phase"]): string {
-    const t = (key: string) => i18next.t(key, { ns: "common" });
+    const t = (key: string) => hcI18n.t(key, { ns: "common" });
     switch (phase) {
         case "maps":
             return t("web.bootPhaseMaps");
@@ -55,7 +55,7 @@ export function showBootProgress(host: HTMLElement = document.body): BootProgres
 
     const title = document.createElement("p");
     title.className = "hackCable-boot-progress-title";
-    title.textContent = i18next.t("web.bootLoading", { ns: "common" });
+    title.textContent = hcI18n.t("web.bootLoading", { ns: "common" });
 
     const detail = document.createElement("p");
     detail.className = "hackCable-boot-progress-detail";

@@ -15,6 +15,7 @@
 import draw2d from "draw2d";
 import { ComponentFigure } from "./component-figure";
 import type { ContentBounds } from "./canvas-zoom";
+import { downloadText } from "../utils/download";
 
 const EXPORT_PADDING = 32;
 
@@ -117,8 +118,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
         const img = new Image();
         img.decoding = "async";
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("image load failed"));
+        img.addEventListener("load", () => resolve(img), { once: true });
+        img.addEventListener("error", () => reject(new Error("image load failed")), { once: true });
         img.src = src;
     });
 }
@@ -401,14 +402,5 @@ function buildExportFilename(ext: "png" | "svg", date = new Date()): string {
  */
 export async function downloadWorkspaceSvg(canvas: object): Promise<void> {
     const svg = await exportWorkspaceSvgString(canvas);
-    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = buildExportFilename("svg");
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    downloadText(buildExportFilename("svg"), svg, "image/svg+xml;charset=utf-8");
 }

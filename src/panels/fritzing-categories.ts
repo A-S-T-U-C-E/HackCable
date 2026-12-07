@@ -14,6 +14,8 @@ export const FRITZING_CATEGORIES = [
 
     "Wokwi",
 
+    "User",
+
     "Basic",
 
     "Input",
@@ -101,6 +103,8 @@ export interface FritzingCategoryContext {
 const CATEGORY_I18N_KEYS: Record<FritzingCategory, string> = {
 
     Wokwi: "catalog.fritzing.wokwi",
+
+    User: "catalog.fritzing.user",
 
     Basic: "catalog.fritzing.basic",
 

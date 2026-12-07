@@ -9,7 +9,7 @@
  * - Construire le `<dialog>` et les rangées logo + texte
  * - Liens fork / upstream / LibreCircuit / Fritzing / Wokwi
  */
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
 import pkg from "../package.json";
 
 const HACKCABLE_UPSTREAM = "https://github.com/ClementGre/HackCable";
@@ -28,7 +28,7 @@ const AGPL_V3 = "https://www.gnu.org/licenses/agpl-3.0.html";
  * @returns Chaîne traduite.
  */
 function t(key: string, options?: Record<string, string>): string {
-    return i18next.t(key, { ns: "common", ...options });
+    return hcI18n.t(key, { ns: "common", ...options });
 }
 
 /**

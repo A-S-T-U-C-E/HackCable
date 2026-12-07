@@ -9,10 +9,7 @@
  * - Assembler un snapshot pour une figure carte
  * - Associer chaque broche à ses peers câblés
  */
-import {
-    isFritzingComponent,
-    isMicrocontrollerBoard,
-} from "../../panels/component";
+import { componentRegistry, isFritzingComponent } from "../../components";
 import { ComponentFigure } from "../component-figure";
 import { listMcuPinDescriptors } from "./list-pins";
 import { collectPeerConnections, type PortLike } from "./port-connections";
@@ -40,12 +37,11 @@ export function buildMcuPinConnectionTable(figures: Iterable<unknown>): McuPinCo
  */
 function buildOneBoardTable(figure: ComponentFigure): McuBoardPinTable | null {
     const component = figure.getComponentInfo();
-    if (!isMicrocontrollerBoard(component)) return null;
+    if (!componentRegistry.isMicrocontroller(component)) return null;
 
     const descriptors = listMcuPinDescriptors(component, figure);
-    const portCount = figure.getHybridPorts().length;
-    const portsPending =
-        isFritzingComponent(component) && portCount === 0 && descriptors.length > 0;
+    // Géométrie chargée en asynchrone (Fritzing) : broches connues, pastilles pas encore posées.
+    const portsPending = figure.getHybridPorts().length === 0 && descriptors.length > 0;
 
     const pins: McuPinStatus[] = descriptors.map(({ pinKey, pinLabel }) => {
         const port = figure.getPortByName(pinKey) as PortLike | undefined;
@@ -58,13 +54,13 @@ function buildOneBoardTable(figure: ComponentFigure): McuBoardPinTable | null {
         };
     });
 
-    const fritzing = isFritzingComponent(component);
     return {
         figureId: String(figure.getId()),
         componentId: component.id,
+        part: componentRegistry.refOf(component),
         boardName: component.name,
-        source: fritzing ? "fritzing" : "wokwi",
-        ...(fritzing ? { moduleId: component.moduleId, family: component.family } : {}),
+        source: component.source,
+        ...(isFritzingComponent(component) ? { moduleId: component.moduleId, family: component.family } : {}),
         category: component.category,
         portsPending,
         pins,

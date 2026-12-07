@@ -53,7 +53,7 @@ function csvEscape(text) {
  * @param {(item: T, index: number) => Promise<unknown>} worker
  */
 async function mapWithConcurrency(items, limit, worker) {
-  const results = new Array(items.length);
+  const results = Array.from({ length: items.length });
   let cursor = 0;
   async function run() {
     while (cursor < items.length) {

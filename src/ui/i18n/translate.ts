@@ -6,15 +6,16 @@
  * @file Helper i18n : traduction courte depuis le namespace `common`.
  *
  * Responsabilités :
- * - Wrapper `i18next.t` → `tr(key)`
+ * - Wrapper `hcI18n.t` → `tr(key)`
  */
-import i18next from "i18next";
+import { hcI18n } from "./instance";
 
 /**
  * Traduit une clé du namespace `common`.
  * @param key - Clé i18n (ex. `catalog.searchLabel`).
+ * @param vars - Variables d’interpolation optionnelles.
  * @returns Chaîne traduite pour la locale courante.
  */
-export function tr(key: string): string {
-    return i18next.t(key, { ns: "common" });
+export function tr(key: string, vars?: Record<string, unknown>): string {
+    return String(hcI18n.t(key, { ns: "common", ...vars }));
 }

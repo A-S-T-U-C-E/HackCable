@@ -320,7 +320,7 @@ function buildContextActions(
  * @returns Fonction de nettoyage retirant menu et écouteurs.
  */
 function supportsPopoverApi(): boolean {
-    return Object.hasOwn(HTMLElement.prototype, "popover");
+    return Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover");
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

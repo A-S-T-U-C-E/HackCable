@@ -64,23 +64,23 @@ export function setComponentFaultVisual(
     }
 
     if (!fault) {
-        el.classList.remove(SIM_FAULT_CLASS, ...ALL_KIND_CLASSES);
-        el.removeAttribute("data-fault-kind");
-        el.removeAttribute("data-fault-msg");
-        el.removeAttribute("data-burn-msg");
+        el.classList?.remove(SIM_FAULT_CLASS, ...ALL_KIND_CLASSES);
+        el.removeAttribute?.("data-fault-kind");
+        el.removeAttribute?.("data-fault-msg");
+        el.removeAttribute?.("data-burn-msg");
         return;
     }
 
     const msg = fault.message.trim() || defaultMessage(fault.kind);
-    el.classList.add(SIM_FAULT_CLASS, KIND_CLASS[fault.kind]);
+    el.classList?.add(SIM_FAULT_CLASS, KIND_CLASS[fault.kind]);
     for (const cls of ALL_KIND_CLASSES) {
-        if (cls !== KIND_CLASS[fault.kind]) el.classList.remove(cls);
+        if (cls !== KIND_CLASS[fault.kind]) el.classList?.remove(cls);
     }
     el.title = msg;
-    el.setAttribute("data-fault-kind", fault.kind);
-    el.setAttribute("data-fault-msg", msg);
+    el.setAttribute?.("data-fault-kind", fault.kind);
+    el.setAttribute?.("data-fault-msg", msg);
     if (fault.kind === "burned") {
-        el.setAttribute("data-burn-msg", msg);
+        el.setAttribute?.("data-burn-msg", msg);
     }
 
     if (fault.kind === "burned" && fault.flash) {

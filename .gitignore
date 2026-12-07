@@ -11,6 +11,10 @@ docs/api/
 # Fritzing metadata cache (npm run export:composants)
 docs/.cache/
 
+# Test reports
+.vitest/
+coverage/
+
 # Playwright temp frames
 docs/demo/_raw/
 

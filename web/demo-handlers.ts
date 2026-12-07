@@ -9,7 +9,7 @@
  * - Handlers boutons toolbar
  * - Sync URL ↔ état (langue, minimap, labels, etc.)
  */
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
 import type { Editor } from "../src/editor/editor";
 import type { HackCable } from "../src/main";
 import { isMinimapVisible, setMinimapVisible } from "../src/editor/canvas-minimap";
@@ -17,7 +17,8 @@ import {
     normalizeHackCableLanguage,
     type HackCableLanguage,
 } from "../src/ui/i18n/languages";
-import { applyWebDemoUiI18n, buildHackCableExportFilename, buildHackCableSaveFilename, downloadDataUrl, downloadJsonFile, formatSyncProgress, isEditorSaveData, resolveUiLanguage } from "./demo-utils";
+import { applyWebDemoUiI18n, buildHackCableExportFilename, buildHackCableSaveFilename, downloadDataUrl, downloadJsonFile, formatSyncProgress, resolveUiLanguage } from "./demo-utils";
+import type { ProjectLoadResult } from "../src/editor/editor";
 import { askLoadMergeChoice } from "./load-merge-dialog";
 import { exportWorkspacePngDataUrl } from "../src/editor/workspace-export";
 import {
@@ -43,9 +44,16 @@ import {
     connectOptionalSimWorker,
 } from "./sim-worker-host";
 import { ComponentFigure } from "../src/editor/component-figure";
-import { isMicrocontrollerBoard, isWokwiComponent } from "../src/panels/component";
-import { NanoRP2040ConnectElement } from "@wokwi/elements";
+import { isMicrocontrollerBoard } from "../src/panels/component";
+import type { FirmwareKind } from "../src/api";
+import type { UserPartDefinition } from "../src/user-parts/types";
 import { parseUrlDemoOptions } from "./url-options";
+
+const FIRMWARE_LABELS: Record<FirmwareKind, string> = {
+    hex: "HEX",
+    "rp2040-hex": "HEX (RP2040)",
+    uf2: "UF2",
+};
 
 /**
  * Synchronise l’URL avec l’état courant de la démo.
@@ -101,7 +109,7 @@ export function setupCatalogUpdate(hackCable: HackCable, signal: AbortSignal): v
                 const result = await hackCable.updateFritzingCatalog((progress) => {
                     setButtonLabelText(updateButton, formatSyncProgress(progress));
                 });
-                const t = (k: string, vars?: Record<string, unknown>) => i18next.t(k, { ns: "common", ...vars });
+                const t = (k: string, vars?: Record<string, unknown>) => hcI18n.t(k, { ns: "common", ...vars });
                 if (result.upToDate) {
                     alert(t("web.updateUpToDate", { total: result.total }));
                 } else {
@@ -114,7 +122,7 @@ export function setupCatalogUpdate(hackCable: HackCable, signal: AbortSignal): v
                 }
             } catch (error) {
                 const detail = error instanceof Error ? error.message : String(error);
-                alert(`${i18next.t("web.updateFailed", { ns: "common" })}:\n\n${detail}`);
+                alert(`${hcI18n.t("web.updateFailed", { ns: "common" })}:\n\n${detail}`);
             } finally {
                 updateButton.classList.remove("is-syncing");
                 updateButton.removeAttribute("disabled");
@@ -126,12 +134,74 @@ export function setupCatalogUpdate(hackCable: HackCable, signal: AbortSignal): v
 }
 
 /**
+ * Branche « Créer pièce » + édition depuis les vignettes Perso.
+ */
+export function setupUserPartCreator(hackCable: HackCable, signal: AbortSignal): void {
+    const applySaved = async (part: UserPartDefinition) => {
+        await hackCable.userParts.save(part);
+        hackCable.userParts.reveal();
+        applyWebDemoUiI18n();
+        alert(
+            hcI18n.t("web.userPartSaved", {
+                ns: "common",
+                name: part.label,
+                category: hcI18n.t("catalog.fritzing.user", { ns: "common" }),
+            }),
+        );
+    };
+
+    const createBtn = document.getElementById("create-user-part");
+    createBtn?.addEventListener("click", () => {
+        void (async () => {
+            const { openUserPartCreator } = await import("./user-part-creator");
+            const result = await openUserPartCreator();
+            if (!result.ok) return;
+            await applySaved(result.part);
+        })();
+    }, { signal });
+
+    hackCable.userParts.setEditHandler((part) => {
+        void (async () => {
+            const { openUserPartCreator } = await import("./user-part-creator");
+            const result = await openUserPartCreator({ edit: part });
+            if (!result.ok) return;
+            await applySaved(result.part);
+        })();
+    });
+
+    signal.addEventListener("abort", () => {
+        hackCable.userParts.setEditHandler(null);
+    });
+}
+
+/**
+ * Signale les pièces introuvables et les fils ignorés après un chargement.
+ * @param result - Bilan renvoyé par `HackCable.loadProject`.
+ */
+function reportProjectLoad(result: ProjectLoadResult): void {
+    const t = (key: string, vars?: Record<string, unknown>) => hcI18n.t(key, { ns: "common", ...vars });
+    if (!result.ok) {
+        alert(`${t("web.loadInvalidShape")}\n${result.error}`);
+        return;
+    }
+    if (result.missingParts.length === 0 && result.droppedConnections === 0) return;
+    const names = result.missingParts
+        .map((missing) => (missing.part ? `${missing.part.source}:${missing.part.key}` : `#${missing.componentId}`))
+        .filter((name, index, all) => all.indexOf(name) === index);
+    alert(t("web.loadMissingParts", {
+        count: result.missingParts.length,
+        wires: result.droppedConnections,
+        parts: names.join(", ") || "—",
+    }));
+}
+
+/**
  * Branche sauvegarde et restauration de schéma (.hackcable / JSON).
- * @param editor - Éditeur source des données de sauvegarde.
+ * @param hackCable - Instance dont le projet est sauvegardé / chargé.
  * @param signal - Signal d’annulation pour retirer les écouteurs.
  * @returns Input fichier caché utilisé pour l’import.
  */
-export function setupSaveRestore(editor: Editor, signal: AbortSignal): HTMLInputElement {
+export function setupSaveRestore(hackCable: HackCable, signal: AbortSignal): HTMLInputElement {
     const save = document.getElementById("save");
     const restore = document.getElementById("restore");
     const restoreFileInput = document.createElement("input");
@@ -140,11 +210,10 @@ export function setupSaveRestore(editor: Editor, signal: AbortSignal): HTMLInput
     restoreFileInput.hidden = true;
     document.body.appendChild(restoreFileInput);
 
-    const tWarn = (key: string) => i18next.t(key, { ns: "common" });
+    const tWarn = (key: string) => hcI18n.t(key, { ns: "common" });
 
     const doSave = () => {
-        const data = editor.getEditorSaveData();
-        downloadJsonFile(buildHackCableSaveFilename(), data);
+        downloadJsonFile(buildHackCableSaveFilename(), hackCable.project.save());
     };
 
     const doOpen = () => {
@@ -178,32 +247,19 @@ export function setupSaveRestore(editor: Editor, signal: AbortSignal): HTMLInput
     restoreFileInput.addEventListener("change", () => {
         const file = restoreFileInput.files?.[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            void (async () => {
-                try {
-                    const text = typeof reader.result === "string" ? reader.result : "";
-                    const parsed: unknown = JSON.parse(text);
-                    if (!isEditorSaveData(parsed)) {
-                        alert(tWarn("web.loadInvalidShape"));
-                        return;
-                    }
-
-                    if (editor.isWorkspaceEmpty()) {
-                        editor.loadEditorSaveData(parsed, "replace");
-                        return;
-                    }
-
-                    const choice = await askLoadMergeChoice();
-                    if (choice === "cancel") return;
-                    editor.loadEditorSaveData(parsed, choice);
-                } catch {
-                    alert(tWarn("web.loadInvalidJson"));
-                }
-            })();
-        };
-        reader.onerror = () => alert(tWarn("web.loadFileError"));
-        reader.readAsText(file, "UTF-8");
+        void (async () => {
+            let text: string;
+            try {
+                text = await file.text();
+            } catch {
+                alert(tWarn("web.loadFileError"));
+                return;
+            }
+            const outcome = await hackCable.project.openText(text, askLoadMergeChoice);
+            if (outcome.status === "invalidJson") alert(tWarn("web.loadInvalidJson"));
+            else if (outcome.status === "invalidShape") alert(tWarn("web.loadInvalidShape"));
+            else if (outcome.status === "loaded") reportProjectLoad(outcome.result);
+        })();
     }, { signal });
 
     return restoreFileInput;
@@ -218,7 +274,7 @@ export function setupExportImage(editor: Editor, signal: AbortSignal): void {
     const button = document.getElementById("export-image");
     if (!button) return;
 
-    const t = (key: string) => i18next.t(key, { ns: "common" });
+    const t = (key: string) => hcI18n.t(key, { ns: "common" });
 
     button.addEventListener("click", () => {
         void (async () => {
@@ -243,7 +299,7 @@ export function setupExportImage(editor: Editor, signal: AbortSignal): void {
  */
 export function setupExportSimCircuits(editor: Editor, signal: AbortSignal): void {
     const t = (key: string, opts?: Record<string, string | number>) =>
-        i18next.t(key, { ns: "common", ...opts });
+        hcI18n.t(key, { ns: "common", ...opts });
 
     const warnSkipped = (skippedFritzing: number, skippedUnsupported: number) => {
         const parts: string[] = [];
@@ -533,7 +589,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
     const serialPanel = setupSimSerialPanel(hackCable, signal);
 
     const t = (k: string, vars?: Record<string, unknown>) =>
-        i18next.t(k, { ns: "common", ...vars });
+        hcI18n.t(k, { ns: "common", ...vars });
 
     const paintStatus = () => {
         if (!(statusEl instanceof HTMLElement)) return;
@@ -563,9 +619,11 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         paintStatus();
     };
 
+    const sim = hackCable.simulation;
+
     const refreshButtons = () => {
-        const firmwareReady = hackCable.emulatorManager.hasFirmware();
-        const paused = hackCable.emulatorManager.isPaused();
+        const firmwareReady = sim.hasFirmware();
+        const paused = sim.isPaused();
         runBtn.toggleAttribute("disabled", !firmwareReady);
         pauseBtn.toggleAttribute("disabled", !running);
         stopBtn.toggleAttribute("disabled", !running);
@@ -583,7 +641,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             pinsBtn.setAttribute("aria-pressed", pinsVisible ? "true" : "false");
         }
         if (probeBtn) {
-            setButtonLabelText(probeBtn, t("web.simProbe") || "Sondes");
+            setButtonLabelText(probeBtn, t("web.simProbe"));
             probeBtn.setAttribute("aria-pressed", probeVisible ? "true" : "false");
         }
         if (serialBtn) {
@@ -722,11 +780,6 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
     hackCable.editor.canvas.on("figure:editCode", onEditCodeDraw2d);
     document.addEventListener("hackcable:edit-mcu-code", onEditCodeDom);
 
-    const isPicoBoard = (board: ComponentFigure): boolean => {
-        const info = board.getComponentInfo();
-        return isWokwiComponent(info) && info.clasz === NanoRP2040ConnectElement;
-    };
-
     loadFwBtn?.addEventListener("click", () => {
         if (loadFwInput instanceof HTMLInputElement) loadFwInput.click();
     }, { signal });
@@ -737,37 +790,13 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             const file = loadFwInput.files?.[0];
             loadFwInput.value = "";
             if (!file) return;
-            const boards = listMcuFigures();
-            if (boards.length === 0) {
+            if (sim.listBoards().length === 0) {
                 setStatusKey("web.simNoMcu", undefined, true);
                 return;
             }
-            // Une seule carte : elle ; sinon préférer Pico si UF2, sinon première
-            const lower = file.name.toLowerCase();
-            const isUf2 = lower.endsWith(".uf2");
-            const target =
-                boards.length === 1
-                    ? boards[0]
-                    : (isUf2 ? boards.find(isPicoBoard) : boards.find((b) => !isPicoBoard(b))) ??
-                      boards[0];
-            if (!target) return;
-            const figureId = String(target.getId());
-            const name = target.getComponentInfo().name;
             try {
-                if (isUf2) {
-                    const buf = new Uint8Array(await file.arrayBuffer());
-                    hackCable.loadBoardUf2(figureId, buf);
-                    setStatusKey("web.simFirmwareOk", { board: name, kind: "UF2" });
-                } else {
-                    const text = await file.text();
-                    if (isPicoBoard(target)) {
-                        hackCable.loadBoardRp2040Hex(figureId, text);
-                        setStatusKey("web.simFirmwareOk", { board: name, kind: "HEX (RP2040)" });
-                    } else {
-                        hackCable.loadBoardHex(figureId, text);
-                        setStatusKey("web.simFirmwareOk", { board: name, kind: "HEX" });
-                    }
-                }
+                const loaded = await sim.loadFirmwareFile(file);
+                setStatusKey("web.simFirmwareOk", { board: loaded.boardName, kind: FIRMWARE_LABELS[loaded.kind] });
             } catch (e) {
                 setStatusRaw(
                     e instanceof Error ? e.message : t("web.simFirmwareFailed"),
@@ -780,72 +809,40 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
 
     compileBtn.addEventListener("click", () => {
         void (async () => {
-            const boards = listMcuFigures();
-            if (boards.length === 0) {
-                setStatusKey("web.simNoMcu", undefined, true);
-                return;
-            }
             compileBtn.setAttribute("disabled", "true");
-            let okCount = 0;
-            let failCount = 0;
-            const errors: string[] = [];
-
-            const avrBoards = boards.filter((b) => !isPicoBoard(b));
-            if (avrBoards.length === 0) {
-                setStatusKey("web.simCompilePicoHint", undefined, true);
+            try {
+                const outcome = await sim.compileAll(({ boardName, index, total }) => {
+                    setStatusKey("web.simCompilingBoard", { board: `${boardName} (${index + 1}/${total})` });
+                });
+                if (outcome.status === "noBoard") {
+                    setStatusKey("web.simNoMcu", undefined, true);
+                } else if (outcome.status === "rp2040Only") {
+                    setStatusKey("web.simCompilePicoHint", undefined, true);
+                } else {
+                    const errors = outcome.reports
+                        .filter((report) => !report.ok || report.message)
+                        .map((report) => `${report.boardName}: ${report.message || t("web.simCompileFailed")}`);
+                    if (outcome.okCount === 0) {
+                        setStatusRaw(errors.join(" · ") || t("web.simCompileFailed"), true);
+                    } else if (outcome.failCount === 0) {
+                        setStatusKey("web.simCompileOkMulti", { count: outcome.okCount });
+                    } else {
+                        const partial = t("web.simCompilePartial", { ok: outcome.okCount, fail: outcome.failCount });
+                        setStatusRaw(errors.length ? `${partial} — ${errors[0]}` : partial, true);
+                    }
+                }
+            } finally {
                 compileBtn.removeAttribute("disabled");
                 refreshButtons();
-                return;
             }
-            for (let i = 0; i < avrBoards.length; i++) {
-                const board = avrBoards[i];
-                if (!board) continue;
-                const name = board.getComponentInfo().name;
-                setStatusKey("web.simCompilingBoard", {
-                    board: `${name} (${i + 1}/${avrBoards.length})`,
-                });
-                try {
-                    const result = await hackCable.emulatorManager.compileAndLoadBoard(
-                        String(board.getId()),
-                        board.getSketch(),
-                    );
-                    const err = (result.stderr || "").trim();
-                    if (result.hex?.trim()) {
-                        okCount += 1;
-                        if (err) errors.push(`${name}: ${err}`);
-                    } else {
-                        failCount += 1;
-                        errors.push(`${name}: ${err || t("web.simCompileFailed")}`);
-                    }
-                } catch (e) {
-                    failCount += 1;
-                    errors.push(`${name}: ${e instanceof Error ? e.message : t("web.simCompileFailed")}`);
-                }
-            }
-
-            if (okCount === 0) {
-                setStatusRaw(errors.join(" · ") || t("web.simCompileFailed"), true);
-            } else if (failCount === 0) {
-                setStatusKey("web.simCompileOkMulti", { count: okCount });
-            } else {
-                const partial = t("web.simCompilePartial", { ok: okCount, fail: failCount });
-                setStatusRaw(
-                    errors.length ? `${partial} — ${errors[0]}` : partial,
-                    true,
-                );
-            }
-            compileBtn.removeAttribute("disabled");
-            refreshButtons();
         })();
     }, { signal });
 
     runBtn.addEventListener("click", () => {
         try {
-            hackCable.emulatorManager.run();
-            hackCable.simulationBridge.attach();
+            sim.run();
             running = true;
-            const n = hackCable.emulatorManager.activeBoardCount;
-            setStatusKey("web.simRunningMulti", { count: n });
+            setStatusKey("web.simRunningMulti", { count: sim.activeBoardCount });
         } catch (e) {
             setStatusRaw(e instanceof Error ? e.message : t("web.simRunFailed"), true);
             running = false;
@@ -855,15 +852,13 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
 
     pauseBtn.addEventListener("click", () => {
         if (!running) return;
-        const next = !hackCable.emulatorManager.isPaused();
-        hackCable.emulatorManager.setPaused(next);
-        setStatusKey(next ? "web.simPaused" : "web.simRunning");
+        setStatusKey(sim.togglePause() ? "web.simPaused" : "web.simRunning");
         refreshButtons();
     }, { signal });
 
     stepBtn?.addEventListener("click", () => {
         try {
-            hackCable.stepSimulation(1);
+            sim.step(1);
             running = true;
             setStatusKey("web.simStepped", { ms: 1 });
         } catch (e) {
@@ -916,16 +911,14 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
     signal.addEventListener("abort", () => unsubFault(), { once: true });
 
     stopBtn.addEventListener("click", () => {
-        hackCable.emulatorManager.stop();
-        hackCable.simulationBridge.detach();
+        sim.stop();
         running = false;
         setStatusKey("web.simStopped");
         refreshButtons();
     }, { signal });
 
     signal.addEventListener("abort", () => {
-        hackCable.emulatorManager.stop();
-        hackCable.simulationBridge.detach();
+        sim.stop();
         hackCable.editor.canvas.off("figure:editCode", onEditCodeDraw2d);
         document.removeEventListener("hackcable:edit-mcu-code", onEditCodeDom);
         codeDialog.destroy();

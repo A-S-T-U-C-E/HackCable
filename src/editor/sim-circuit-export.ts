@@ -10,16 +10,13 @@
  * - Produire un `diagram.json` importable dans Wokwi
  * - Produire un projet `.vlx` (format velxio-project) importable dans Velxio
  */
-import type { EditorSaveData } from "./editor";
-import type { FigureData, WiringData } from "./component-figure";
 import {
-    getComponentById,
+    componentRegistry,
     isFritzingComponent,
-    isMicrocontrollerBoard,
     isWokwiComponent,
     type CatalogComponentInfo,
-    type WokwiComponentInfo,
-} from "../panels/component";
+} from "../components";
+import type { EditorSaveData, FigureData, WiringData } from "../persistence/project-format";
 
 /** Partie Wokwi dans `diagram.json`. */
 export type WokwiDiagramPart = {
@@ -62,13 +59,13 @@ type MappedPart = {
     rotate: number;
 };
 
-/** Correspondance classe Lit → kind Velxio (cartes MCU). */
-const BOARD_KIND_BY_CLASS: Record<string, string> = {
-    ArduinoUnoElement: "arduino-uno",
-    ArduinoNanoElement: "arduino-nano",
-    ArduinoMegaElement: "arduino-mega",
-    ESP32DevkitV1Element: "esp32",
-    FranzininhoElement: "attiny85",
+/** Correspondance clé Wokwi → kind Velxio (cartes MCU). */
+const BOARD_KIND_BY_KEY: Record<string, string> = {
+    arduinoUno: "arduino-uno",
+    arduinoNano: "arduino-nano",
+    arduinoMega: "arduino-mega",
+    esp32Devkit: "esp32",
+    franzininho: "attiny85",
 };
 
 /** Préfixe d’id Wokwi préféré par kind de carte. */
@@ -85,7 +82,7 @@ const BOARD_ID_PREFIX: Record<string, string> = {
  * @param clasz - Constructeur d’élément Wokwi.
  * @returns Tag `wokwi-*` ou `null` si indétectable.
  */
-export function resolveWokwiElementTag(clasz: new () => HTMLElement): string | null {
+export function resolveWokwiElementTag(clasz: new (...args: never[]) => HTMLElement): string | null {
     try {
         const el = new clasz();
         const tag = (el.localName || el.tagName || "").toLowerCase();
@@ -130,6 +127,11 @@ function wireColorForPins(fromPin: string, toPin: string): string {
     return "green";
 }
 
+function resolveFigure(fig: FigureData): CatalogComponentInfo | undefined {
+    if (fig.part) return componentRegistry.resolve(fig.part);
+    return fig.componentId === undefined ? undefined : componentRegistry.getById(fig.componentId);
+}
+
 function mapFigures(figures: FigureData[]): {
     mapped: MappedPart[];
     skippedFritzing: number;
@@ -143,7 +145,7 @@ function mapFigures(figures: FigureData[]): {
     const figureToExportId = new Map<string, string>();
 
     for (const fig of figures) {
-        const info = getComponentById(fig.componentId) as CatalogComponentInfo | undefined;
+        const info = resolveFigure(fig);
         if (!info) {
             skippedUnsupported += 1;
             continue;
@@ -156,14 +158,13 @@ function mapFigures(figures: FigureData[]): {
             skippedUnsupported += 1;
             continue;
         }
-        const wokwi = info as WokwiComponentInfo;
-        const wokwiType = resolveWokwiElementTag(wokwi.clasz);
+        const wokwiType = resolveWokwiElementTag(info.clasz);
         if (!wokwiType) {
             skippedUnsupported += 1;
             continue;
         }
-        const boardKind = BOARD_KIND_BY_CLASS[wokwi.clasz.name] ?? null;
-        const isBoard = isMicrocontrollerBoard(wokwi) && boardKind !== null;
+        const boardKind = BOARD_KIND_BY_KEY[info.key] ?? null;
+        const isBoard = componentRegistry.isMicrocontroller(info) && boardKind !== null;
         const idPrefix = isBoard && boardKind
             ? (BOARD_ID_PREFIX[boardKind] ?? metadataIdFromWokwiType(wokwiType))
             : metadataIdFromWokwiType(wokwiType).replace(/[^a-z0-9]+/gi, "_") || "part";

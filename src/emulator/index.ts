@@ -45,3 +45,4 @@ export type {
     SimPinLevel,
 } from "librecircuit";
 export { SimulationBridge } from "./simulation-bridge";
+export { avrMcuKindForBoard, type BoardAvrMcuKind } from "./avr-mcu-kind";

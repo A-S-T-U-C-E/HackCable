@@ -10,7 +10,7 @@
  * - Plusieurs panneaux ouverts en parallèle
  * - i18n des libellés
  */
-import i18next from "i18next";
+import { hcI18n } from "../src/ui/i18n/instance";
 import type { ComponentFigure } from "../src/editor/component-figure";
 
 const PANEL_CLASS = "hackCable-mcu-code-dialog";
@@ -21,7 +21,7 @@ const MIN_H = 200;
 const CASCADE = 28;
 
 function t(key: string, vars?: Record<string, unknown>): string {
-    return i18next.t(key, { ns: "common", ...vars });
+    return hcI18n.t(key, { ns: "common", ...vars });
 }
 
 type PanelState = {
@@ -301,7 +301,7 @@ export function createMcuCodeDialog(
             for (const state of panels.values()) applyI18n(state);
         },
         destroy() {
-            for (const id of [...panels.keys()]) closePanel(id);
+            for (const id of Array.from(panels.keys())) closePanel(id);
             cascadeIndex = 0;
         },
     };

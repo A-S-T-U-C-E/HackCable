@@ -4,57 +4,37 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Figure draw2d pour un composant catalogue (overlay Wokwi ou SVG Fritzing).
+ * @file Figure draw2d d’un composant catalogue (géométrie, ports, rotation, sérialisation).
  *
- * Responsabilités :
- * - Créer ports hybrides et hit-targets
- * - Synchroniser overlay HTML (taille mm→px Wokwi, SVG Fritzing)
- * - Hit-test avec rotation ; export sérialisable
+ * Le rendu propre à chaque source (custom element Wokwi / Perso, SVG Fritzing)
+ * est délégué à une `ComponentView` fournie par le registre ; la figure lui
+ * expose un `FigureHost` (taille, ports, relayout).
  */
 import draw2d from "draw2d";
-import type { ElementPin } from "@wokwi/elements";
-import { LCD1602Element, LCD2004Element } from "@wokwi/elements";
-import type { CatalogComponentInfo, WokwiComponent, WokwiComponentInfo } from "../panels/component";
-import { isMicrocontrollerBoard, isWokwiComponent } from "../panels/component";
-import type { FritzingComponentInfo } from "../panels/fritzing-types";
 import {
-    applySvgDisplaySize,
-    buildConnectorRefs,
-    extractConnectorPins,
-    resolveSvgPhysicalInches,
-} from "../panels/fritzing-svg";
+    componentRegistry,
+    type CatalogComponentInfo,
+    type ComponentView,
+    type FigureHost,
+    type PortPlacement,
+} from "../components";
 import {
     CoordinatePortLocator,
     PercentPortLocator,
-    fritzingDisplaySizeFromInches,
     fritzingPortDiameter,
 } from "./coordinate-port-locator";
 import { resolvePortConnectionDirection } from "./port-connection-direction";
 import { getConnectionWireLabelText } from "./connection-label";
 import { rotationAwareAntSelectionPolicy } from "./rotation-aware-selection-policy";
-import { css, measureWokwiSvgSize } from "../utils/dom";
+import { css } from "../utils/dom";
 import type { Port } from "draw2d-types";
 import { DEFAULT_MCU_SKETCH } from "librecircuit";
+import type { FigureData, WiringData } from "../persistence/project-format";
 
-export type FigureData = {
-    componentId: number;
-    figureId: string;
-    x: number;
-    y: number;
-    rotation?: number;
-    /** Sketch Arduino associé (cartes MCU uniquement). */
-    sketch?: string;
-};
+export type { FigureData, WiringData } from "../persistence/project-format";
 
-export type WiringData = {
-    svgPath: string;
-    fromFigure: string;
-    fromPortName: string;
-    targetFigure: string;
-    targetPortName: string;
-    /** Texte du label sur le fil (optionnel). */
-    label?: string;
-};
+/** Diamètre des pastilles placées en pixels (custom elements). */
+const PIXEL_PORT_DIAMETER = 6;
 
 /** Pastille draw2d avec API étendue non couverte par draw2d-types. */
 type HybridDraw2dPort = Port & {
@@ -123,13 +103,13 @@ export function syncFigurePortHitTargets(figure: ComponentFigure, zoomFactor: nu
 
 export class ComponentFigure extends draw2d.shape.basic.Rectangle {
     private readonly component: CatalogComponentInfo;
+    private readonly view: ComponentView;
     private readonly overlay: HTMLElement;
-    private fritzingSvgLoading = false;
     /** Sketch Arduino (MCU) ; `undefined` = utiliser le défaut Blink. */
     private sketch: string | undefined;
 
     /**
-     * Crée une figure draw2d pour un composant catalogue (Wokwi ou Fritzing).
+     * Crée une figure draw2d pour un composant catalogue.
      * @param component - Métadonnées catalogue du composant.
      */
     constructor(component: CatalogComponentInfo) {
@@ -143,17 +123,14 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         this.setDraggable(true);
         this.installEditPolicy(new rotationAwareAntSelectionPolicy());
 
-        this.overlay = isWokwiComponent(component)
-            ? this.createWokwiOverlay(component)
-            : this.createFritzingOverlay(component);
+        const host = this.createFigureHost();
+        this.view = componentRegistry.createView(component);
+        this.overlay = this.view.element;
+        this.view.mount(host);
 
         this.on("added", (_emitter: unknown, event: { canvas: { overlayContainer: HTMLElement; getZoom?: () => number; isSimulationInteractionMode?: () => boolean } }) => {
             event.canvas.overlayContainer.append(this.overlay);
-            if (isWokwiComponent(this.component)) {
-                void this.syncWokwiOverlaySizeAsync();
-            } else {
-                this.syncOverlayLayout();
-            }
+            void this.view.onAdded(host);
             const zoom = typeof event.canvas.getZoom === "function" ? event.canvas.getZoom() : 1;
             syncFigurePortHitTargets(this, zoom);
             // Si ajout pendant une simu déjà active, appliquer le mode interaction.
@@ -169,117 +146,49 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         this.on("click", () => this.toFront());
     }
 
-    private createWokwiOverlay(component: WokwiComponentInfo): HTMLElement {
-        const element: WokwiComponent = new component.clasz();
-        // LCD : mode backpack I²C (SDA/SCL) pour Wire / LiquidCrystal_I2C.
-        if (component.clasz === LCD1602Element || component.clasz === LCD2004Element) {
-            (element as LCD1602Element).pins = "i2c";
-        }
-        css(element, { pointerEvents: "none" });
-        const pins = (element as { pinInfo?: ElementPin[] }).pinInfo ?? [];
-        // Taille initiale dès la création — sinon le hit-test draw2d reste trop petit pour déplacer.
-        this.applyWokwiSizeFromPins(pins);
-        for (const pinInfo of pins) {
+    private createFigureHost(): FigureHost {
+        return {
+            setSize: (width, height) => {
+                this.setWidth(width);
+                this.setHeight(height);
+            },
+            addPort: (placement) => this.addPlacedPort(placement),
+            clearPorts: () => {
+                for (const port of [...this.hybridPorts.data] as Port[]) {
+                    this.removePort(port);
+                }
+            },
+            relayout: () => {
+                this.relocatePorts();
+                this.syncOverlayLayout();
+                syncFigurePortHitTargets(this, this.currentZoom());
+            },
+            notifyPortsReady: () => {
+                // Ports définitifs posés → la table MCU peut se mettre à jour.
+                this.getCanvas?.()?.fire?.("figure:ports", { figure: this });
+            },
+        };
+    }
+
+    private addPlacedPort(placement: PortPlacement): void {
+        if (placement.unit === "px") {
             const port = this.createPort(
                 "hybrid",
-                new CoordinatePortLocator(pinInfo.name, pinInfo.x, pinInfo.y),
+                new CoordinatePortLocator(placement.name, placement.x, placement.y),
             );
-            wireHybridPort(port as HybridDraw2dPort, 6, 0.8);
-        }
-        return element;
-    }
-
-    /** Emprise approximative d’après les broches Wokwi (avant mesure du SVG). */
-    private applyWokwiSizeFromPins(pins: ElementPin[]): void {
-        if (pins.length === 0) {
-            this.setWidth(80);
-            this.setHeight(80);
+            wireHybridPort(port as HybridDraw2dPort, PIXEL_PORT_DIAMETER, 0.8);
             return;
         }
-        let maxX = 0;
-        let maxY = 0;
-        for (const pin of pins) {
-            maxX = Math.max(maxX, Number(pin.x) || 0);
-            maxY = Math.max(maxY, Number(pin.y) || 0);
-        }
-        this.setWidth(Math.max(40, Math.ceil(maxX + 10)));
-        this.setHeight(Math.max(40, Math.ceil(maxY + 10)));
-    }
-
-    private createFritzingOverlay(component: FritzingComponentInfo): HTMLElement {
-        const wrapper = document.createElement("div");
-        wrapper.className = "hackCable-fritzing-overlay";
-
-        const { width, height } = fritzingDisplaySizeFromInches(
-            component.physicalWidthInches,
-            component.physicalHeightInches,
+        const port = this.createPort(
+            "hybrid",
+            new PercentPortLocator(placement.name, placement.x, placement.y),
         );
-        this.setWidth(width);
-        this.setHeight(height);
-        css(wrapper, { width, height });
-
-        void this.loadFritzingSvg(component, wrapper);
-        return wrapper;
-    }
-
-    private createFritzingPort(pin: { id: string; x: number; y: number }): void {
-        const port = this.createPort("hybrid", new PercentPortLocator(pin.id, pin.x, pin.y));
         wireHybridPort(port as HybridDraw2dPort, fritzingPortDiameter(this.getWidth(), this.getHeight()));
     }
 
-    private clearFritzingPorts(): void {
-        for (const port of [...this.hybridPorts.data] as Port[]) {
-            this.removePort(port);
-        }
-    }
-
-    private applyFritzingGeometry(
-        component: FritzingComponentInfo,
-        wrapper: HTMLElement,
-        svgText: string,
-    ): void {
-        const { pins } = extractConnectorPins(svgText, buildConnectorRefs(component.pins));
-        const physical = resolveSvgPhysicalInches(svgText);
-        const { width, height } = fritzingDisplaySizeFromInches(
-            physical.widthInches,
-            physical.heightInches,
-        );
-
-        wrapper.innerHTML = svgText;
-        const svg = wrapper.querySelector("svg");
-        if (!(svg instanceof SVGSVGElement)) return;
-
-        applySvgDisplaySize(svg, width, height);
-        this.setWidth(width);
-        this.setHeight(height);
-        css(wrapper, { width, height });
-
-        this.clearFritzingPorts();
-        for (const pin of pins) this.createFritzingPort(pin);
-
-        this.relocatePorts();
-        this.syncOverlayLayout();
+    private currentZoom(): number {
         const canvas = this.getCanvas?.();
-        const zoom = canvas && typeof canvas.getZoom === "function" ? canvas.getZoom() : 1;
-        syncFigurePortHitTargets(this, zoom);
-        // Ports Fritzing prêts → table MCU peut se mettre à jour.
-        canvas?.fire?.("figure:ports", { figure: this });
-    }
-
-    private async loadFritzingSvg(component: FritzingComponentInfo, wrapper: HTMLElement): Promise<void> {
-        if (this.fritzingSvgLoading) return;
-        this.fritzingSvgLoading = true;
-
-        try {
-            const response = await fetch(component.breadboardSvgUrl);
-            if (!response.ok) return;
-            const svgText = await response.text();
-            this.applyFritzingGeometry(component, wrapper, svgText);
-        } catch (error) {
-            console.error("[HackCable] Impossible de charger la géométrie Fritzing", error);
-        } finally {
-            this.fritzingSvgLoading = false;
-        }
+        return canvas && typeof canvas.getZoom === "function" ? canvas.getZoom() : 1;
     }
 
     private relocatePorts(): void {
@@ -287,49 +196,6 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         const self = this as unknown as { portRelayoutRequired: boolean; layoutPorts: () => void };
         self.portRelayoutRequired = true;
         self.layoutPorts();
-    }
-
-    private async syncWokwiOverlaySizeAsync(): Promise<void> {
-        const host = this.overlay as HTMLElement & { updateComplete?: Promise<unknown> };
-        try {
-            if (host.updateComplete) {
-                await host.updateComplete;
-            }
-        } catch {
-            // Élément non Lit ou rendu déjà fait.
-        }
-
-        for (let attempt = 0; attempt < 12; attempt += 1) {
-            if (this.overlay.shadowRoot?.querySelector("svg")) {
-                this.syncOverlaySize();
-                const canvas = this.getCanvas?.();
-                const zoom = canvas && typeof canvas.getZoom === "function" ? canvas.getZoom() : 1;
-                syncFigurePortHitTargets(this, zoom);
-                return;
-            }
-            await new Promise<void>((resolve) => {
-                window.requestAnimationFrame(() => resolve());
-            });
-        }
-
-        // SVG indisponible : conserver l’emprise pins + layout overlay.
-        this.syncOverlayLayout();
-    }
-
-    private syncOverlaySize(): void {
-        if (!isWokwiComponent(this.component)) return;
-
-        const svg = this.overlay.shadowRoot?.querySelector("svg");
-        if (!svg) return;
-
-        const { width, height } = measureWokwiSvgSize(svg);
-        if (!(width > 0) || !(height > 0)) return;
-
-        this.setWidth(width);
-        this.setHeight(height);
-        css(this.overlay, { width, height });
-        this.relocatePorts();
-        this.syncOverlayLayout();
     }
 
     /** Met la figure et son overlay au premier plan lors de la sélection. */
@@ -364,11 +230,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
             return;
         }
         // Par défaut non cliquable : le bridge active `hackCable-sim-hit` pour les entrées.
-        if (isWokwiComponent(this.component)) {
-            this.overlay.style.pointerEvents = "";
-        } else {
-            this.overlay.style.pointerEvents = "none";
-        }
+        this.overlay.style.pointerEvents = this.view.interactiveInSimulation ? "" : "none";
     }
 
     /** Marque l’overlay comme cible de pointeur pendant la simu (entrées). */
@@ -382,7 +244,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
      */
     public getSketch(): string {
         if (this.sketch !== undefined) return this.sketch;
-        if (isMicrocontrollerBoard(this.component)) return DEFAULT_MCU_SKETCH;
+        if (componentRegistry.isMicrocontroller(this.component)) return DEFAULT_MCU_SKETCH;
         return "";
     }
 
@@ -501,18 +363,17 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         this.setRotationAngle(next);
         this.relocatePorts();
         this.syncOverlayLayout();
-        const canvas = this.getCanvas?.();
-        const zoom = canvas && typeof canvas.getZoom === "function" ? canvas.getZoom() : 1;
-        syncFigurePortHitTargets(this, zoom);
+        syncFigurePortHitTargets(this, this.currentZoom());
     }
 
     /**
      * Exporte les données sérialisables de la figure pour sauvegarde.
-     * @returns Position, rotation et identifiants catalogue/figure.
+     * @returns Position, rotation, référence stable de la pièce et id de figure.
      */
     public getFigureData(): FigureData {
         const angle = Number(this.getRotationAngle()) || 0;
         return {
+            part: componentRegistry.refOf(this.component),
             componentId: this.component.id,
             figureId: this.getId(),
             x: this.getX(),

@@ -5,11 +5,17 @@
   "main": "dist/src/bundle.js",
   "types": "dist/types/src/main.d.ts",
   "scripts": {
-    "sync:librecircuit": "node scripts/sync-librecircuit.mjs",
+    "sync": "node scripts/sync-librecircuit.mjs",
     "build:librecircuit": "npm run build --prefix ../LibreCircuit",
     "pretype-check": "npm run build:librecircuit",
-    "type-check": "tsc --noEmit",
-    "type-check:watch": "npm run type-check -- --watch",
+    "type-check": "tsc --noEmit && tsc --noEmit -p test",
+    "type-check:watch": "tsc --noEmit --watch",
+    "lint": "oxlint src web scripts test",
+    "lint:biome": "node scripts/lint.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run type-check && npm run lint && npm run check:i18n && npm test",
     "build:types": "tsc --emitDeclarationOnly",
     "prebuild:src": "npm run build:librecircuit",
     "build:src": "webpack --mode=production",
@@ -21,8 +27,7 @@
     "docs:watch": "node --watch-path=src scripts/generate-docs.mjs",
     "export:composants": "node scripts/export-composants.mjs",
     "export:mapping": "node scripts/export-mapping-table.mjs",
-    "compare:composants-blocs": "node scripts/compare-composants-blocs.mjs",
-    "lint": "node scripts/lint.mjs"
+    "compare:composants-blocs": "node scripts/compare-composants-blocs.mjs"
   },
   "exports": {
     ".": "./dist/src/bundle.js"
@@ -44,7 +49,10 @@
   "homepage": "https://github.com/A-S-T-U-C-E/HackCable#readme",
   "keywords": [],
   "overrides": {
-    "xmldom": "npm:@xmldom/xmldom@^0.9.0"
+    "xmldom": "npm:@xmldom/xmldom@^0.9.0",
+    "stylus": {
+      "glob": "14.0.8"
+    }
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -58,13 +66,16 @@
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
     "draw2d-types": "^1.0.3",
+    "happy-dom": "^21.0.4",
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.6.8",
     "lint": "^1.2.3",
+    "oxlint": "^1.96.0",
     "style-loader": "^4.0.0",
     "stylus": "^0.64.0",
     "stylus-loader": "^9.1.1",
     "typescript": "7.0.2",
+    "vitest": "^5.1.2",
     "webpack": "5.113.0",
     "webpack-cli": "^7.3.1",
     "webpack-dev-server": "^6.1.0"

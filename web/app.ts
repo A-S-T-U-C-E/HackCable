@@ -35,6 +35,7 @@ import {
     setupSaveRestore,
     setupSimulation,
     setupUndoRedo,
+    setupUserPartCreator,
 } from "./demo-handlers";
 import { parseUrlDemoOptions, writeUrlDemoOptions } from "./url-options";
 import { applyHackCableCompileUrl } from "./compile-url";
@@ -74,7 +75,7 @@ export async function mountWebDemoApp(): Promise<() => void> {
 
     const a11y = normalizeA11ySettings({
         ...readA11ySettings(),
-        ...(urlOptions.a11y ?? {}),
+        ...urlOptions.a11y,
     });
     writeA11ySettings(a11y);
     applyA11ySettings(a11y);
@@ -106,7 +107,8 @@ export async function mountWebDemoApp(): Promise<() => void> {
     };
 
     setupCatalogUpdate(hackCable, signal);
-    const restoreFileInput = setupSaveRestore(hackCable.editor, signal);
+    setupUserPartCreator(hackCable, signal);
+    const restoreFileInput = setupSaveRestore(hackCable, signal);
     setupExportImage(hackCable.editor, signal);
     setupExportSimCircuits(hackCable.editor, signal);
     const refreshSimI18n = setupSimulation(hackCable, signal);

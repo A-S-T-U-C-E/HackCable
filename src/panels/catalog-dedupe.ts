@@ -11,68 +11,67 @@
  */
 import type { FritzingComponentInfo } from "./fritzing-types";
 
-/** Sous-ensemble Wokwi suffisant pour le rapprochement (évite un import circulaire). */
+/** Sous-ensemble Wokwi suffisant pour le rapprochement (clé stable du composant). */
 export type WokwiDedupeSource = {
-    name: string;
-    clasz: { name: string };
+    key: string;
 };
 
 /**
  * Clés de rapprochement (anglais + aliases Fritzing), indépendantes de la locale UI.
- * Indexées par `clasz.name` Wokwi.
+ * Indexées par la clé Wokwi stable (`WokwiComponentInfo.key`).
  */
 const WOKWI_DEDUPE_KEYS: Record<string, string[]> = {
-    ArduinoUnoElement: ["arduino uno"],
-    ArduinoMegaElement: ["arduino mega", "arduino mega 2560"],
-    ArduinoNanoElement: ["arduino nano"],
-    ESP32DevkitV1Element: ["esp32 devkit v1", "esp32 devkit"],
-    FranzininhoElement: ["franzininho"],
-    NanoRP2040ConnectElement: ["nano rp2040 connect", "arduino nano rp2040 connect"],
-    LEDElement: ["led"],
-    RGBLedElement: ["rgb led"],
-    LedBarGraphElement: ["led bar", "led bar graph"],
-    NeoPixelElement: ["neopixel", "neo pixel", "ws2812"],
-    SevenSegmentElement: ["seven segment display", "7 segment display"],
-    LEDRingElement: ["led ring"],
-    LCD1602Element: ["16x2 lcd", "lcd 16x2", "lcd16x2"],
-    LCD2004Element: ["20x4 lcd", "lcd 20x4", "lcd20x4"],
-    NeopixelMatrixElement: ["neopixel matrix", "neo pixel matrix"],
-    SSD1306Element: ["ssd1306", "ssd1306 oled"],
-    ILI9341Element: ["ili9341", "ili9341 display"],
-    BuzzerElement: ["buzzer"],
-    ServoElement: ["servo motor", "servo"],
-    Pca9685Element: ["pca9685", "pca 9685", "pwm driver"],
-    StepperMotorElement: ["stepper motor"],
-    BiaxialStepperElement: ["biaxial stepper"],
-    KS2EMDC5Element: ["ks2e m dc5", "ks2e m dc5 relay"],
-    IRRemoteElement: ["ir remote"],
-    PushbuttonElement: ["push button", "pushbutton"],
-    Pushbutton6mmElement: ["6 mm push button", "pushbutton 6mm"],
-    PotentiometerElement: ["potentiometer"],
-    SlideSwitchElement: ["slide switch"],
-    AnalogJoystickElement: ["joystick", "analog joystick"],
-    SlidePotentiometerElement: ["slide potentiometer"],
-    DipSwitch8Element: ["8 switch dip", "dip switch 8"],
-    KY040Element: ["ky040", "ky040 rotary encoder"],
-    MembraneKeypadElement: ["membrane keypad"],
-    RotaryDialerElement: ["rotary dialer"],
-    Dht22Element: ["dht22"],
-    HCSR04Element: ["hc sr04", "hcsr04"],
-    NTCTemperatureSensorElement: ["ntc temperature sensor", "ntc"],
-    SmallSoundSensorElement: ["small sound sensor"],
-    BigSoundSensorElement: ["large sound sensor", "big sound sensor"],
-    PhotoresistorSensorElement: ["photoresistor", "photocell", "ldr"],
-    PIRMotionSensorElement: ["pir motion sensor", "pir"],
-    FlameSensorElement: ["flame sensor"],
-    GasSensorElement: ["gas sensor"],
-    HeartBeatSensorElement: ["heartbeat sensor", "heart beat sensor"],
-    TiltSwitchElement: ["tilt switch"],
-    IRReceiverElement: ["ir receiver"],
-    MPU6050Element: ["mpu6050"],
-    HX711Element: ["hx711"],
-    ResistorElement: ["resistor"],
-    Ds1307Element: ["ds1307", "ds1307 clock"],
-    MicrosdCardElement: ["microsd module", "microsd card module", "micro sd card module"],
+    arduinoUno: ["arduino uno"],
+    arduinoMega: ["arduino mega", "arduino mega 2560"],
+    arduinoNano: ["arduino nano"],
+    esp32Devkit: ["esp32 devkit v1", "esp32 devkit"],
+    franzininho: ["franzininho"],
+    nanoRp2040: ["nano rp2040 connect", "arduino nano rp2040 connect"],
+    led: ["led"],
+    rgbLed: ["rgb led"],
+    ledBar: ["led bar", "led bar graph"],
+    neoPixel: ["neopixel", "neo pixel", "ws2812"],
+    sevenSegment: ["seven segment display", "7 segment display"],
+    ledRing: ["led ring"],
+    lcd1602: ["16x2 lcd", "lcd 16x2", "lcd16x2"],
+    lcd2004: ["20x4 lcd", "lcd 20x4", "lcd20x4"],
+    neopixelMatrix: ["neopixel matrix", "neo pixel matrix"],
+    ssd1306: ["ssd1306", "ssd1306 oled"],
+    ili9341: ["ili9341", "ili9341 display"],
+    buzzer: ["buzzer"],
+    servo: ["servo motor", "servo"],
+    pca9685: ["pca9685", "pca 9685", "pwm driver"],
+    stepperMotor: ["stepper motor"],
+    biaxialStepper: ["biaxial stepper"],
+    ks2eRelay: ["ks2e m dc5", "ks2e m dc5 relay"],
+    irRemote: ["ir remote"],
+    pushbutton: ["push button", "pushbutton"],
+    pushbutton6mm: ["6 mm push button", "pushbutton 6mm"],
+    potentiometer: ["potentiometer"],
+    slideSwitch: ["slide switch"],
+    analogJoystick: ["joystick", "analog joystick"],
+    slidePotentiometer: ["slide potentiometer"],
+    dipSwitch8: ["8 switch dip", "dip switch 8"],
+    ky040: ["ky040", "ky040 rotary encoder"],
+    membraneKeypad: ["membrane keypad"],
+    rotaryDialer: ["rotary dialer"],
+    dht22: ["dht22"],
+    hcsr04: ["hc sr04", "hcsr04"],
+    ntcTemperature: ["ntc temperature sensor", "ntc"],
+    smallSound: ["small sound sensor"],
+    bigSound: ["large sound sensor", "big sound sensor"],
+    photoresistor: ["photoresistor", "photocell", "ldr"],
+    pirMotion: ["pir motion sensor", "pir"],
+    flameSensor: ["flame sensor"],
+    gasSensor: ["gas sensor"],
+    heartBeat: ["heartbeat sensor", "heart beat sensor"],
+    tiltSwitch: ["tilt switch"],
+    irReceiver: ["ir receiver"],
+    mpu6050: ["mpu6050"],
+    hx711: ["hx711"],
+    resistor: ["resistor"],
+    ds1307: ["ds1307", "ds1307 clock"],
+    microsdCard: ["microsd module", "microsd card module", "micro sd card module"],
 };
 
 const NOISE_TOKENS = new Set([
@@ -119,7 +118,7 @@ function sortedKey(value: string): string {
 }
 
 function keysForWokwi(component: WokwiDedupeSource): string[] {
-    return [...new Set((WOKWI_DEDUPE_KEYS[component.clasz.name] ?? []).map(baseKey).filter(Boolean))];
+    return [...new Set((WOKWI_DEDUPE_KEYS[component.key] ?? []).map(baseKey).filter(Boolean))];
 }
 
 function candidateKeys(part: FritzingComponentInfo): string[] {
@@ -163,19 +162,18 @@ export function isFritzingDuplicateOfWokwi(
 }
 
 /**
- * Fusionne Wokwi et Fritzing en masquant les doublons Fritzing.
- * @param wokwi - Composants Wokwi (prioritaires).
+ * Retire les pièces Fritzing qui ont un équivalent Wokwi (Wokwi prioritaire).
  * @param fritzing - Pièces Fritzing candidates.
- * @returns Catalogue fusionné (Wokwi en premier).
+ * @param wokwi - Composants Wokwi de référence.
+ * @returns Pièces Fritzing conservées, ordre d’origine.
  */
-export function dedupeCatalogAgainstWokwi<W extends WokwiDedupeSource>(
-    wokwi: W[],
+export function filterFritzingDuplicatesOfWokwi(
     fritzing: FritzingComponentInfo[],
-): Array<W | FritzingComponentInfo> {
+    wokwi: WokwiDedupeSource[],
+): FritzingComponentInfo[] {
     const wokwiKeys = [...new Set(wokwi.flatMap(keysForWokwi))];
-    const kept = fritzing.filter((part) => {
+    return fritzing.filter((part) => {
         const candidates = candidateKeys(part);
         return !wokwiKeys.some((key) => candidates.some((candidate) => matchesKey(candidate, key)));
     });
-    return [...wokwi, ...kept];
 }

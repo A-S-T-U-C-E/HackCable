@@ -182,11 +182,11 @@ export function isMinimapVisible(): boolean {
 /**
  * Affiche ou masque la minicarte et persiste la préférence.
  * @param visible - `true` pour afficher, `false` pour masquer.
+ * @param root - Racine de l’instance (défaut : toutes les minicartes du document).
  */
-export function setMinimapVisible(visible: boolean): void {
+export function setMinimapVisible(visible: boolean, root: ParentNode = document): void {
     localStorage.setItem(MINIMAP_VISIBILITY_KEY, visible ? "true" : "false");
-    const minimap = document.querySelector(".hackCable-canvas-minimap");
-    if (minimap instanceof HTMLElement) {
+    for (const minimap of root.querySelectorAll<HTMLElement>(".hackCable-canvas-minimap")) {
         minimap.hidden = !visible;
     }
 }
@@ -249,7 +249,7 @@ function defaultMinimapPosition(host: HTMLElement, root: HTMLElement): MinimapPo
  * @returns Fonction de nettoyage retirant la minicarte et les écouteurs.
  */
 export function setupCanvasMinimap(canvas: Canvas): () => void {
-    const host = document.querySelector(".hackCable-editor");
+    const host = canvas.root.querySelector(".hackCable-editor");
     if (!(host instanceof HTMLElement)) {
         console.error("[HackCable] Unable to find element .hackCable-editor");
         return () => undefined;
@@ -436,7 +436,7 @@ export function setupCanvasMinimap(canvas: Canvas): () => void {
     root.addEventListener("mousedown", onRootPointerDown);
     surface.addEventListener("mousedown", onPointerDown);
 
-    const viewport = getEditorViewport();
+    const viewport = getEditorViewport(canvas.root);
     viewport?.addEventListener("scroll", scheduleRender, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => {
@@ -458,11 +458,11 @@ export function setupCanvasMinimap(canvas: Canvas): () => void {
     const bindFigureMove = (figure: unknown) => {
         if (!figure || typeof figure !== "object") return;
         if (figureMoveHandlers.has(figure)) return;
-        const host = figure as FigureMoveHost;
-        if (typeof host.on !== "function") return;
+        const movable = figure as FigureMoveHost;
+        if (typeof movable.on !== "function") return;
         const handler = () => scheduleRender();
         figureMoveHandlers.set(figure, handler);
-        host.on("move", handler);
+        movable.on("move", handler);
     };
 
     const unbindFigureMove = (figure: unknown) => {

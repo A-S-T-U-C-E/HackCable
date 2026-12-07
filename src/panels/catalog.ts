@@ -16,13 +16,11 @@ import { addFigureWithUndo } from "../editor/canvas-commands";
 import { snapPointToCanvasGrid } from "../editor/canvas-scale";
 import type { Editor } from "../editor/editor";
 import { tr } from "../ui/i18n/translate";
-import {
-    ComponentElement,
-    catalogComponentById,
-    getCatalogComponents,
-    isWokwiComponent,
-    type CatalogComponentInfo,
-} from "./component";
+import { componentRegistry, isUserComponent } from "../components";
+import { ComponentElement } from "./component";
+import { exportUserPartJson } from "../user-parts/storage";
+import { downloadText } from "../utils/download";
+import type { UserPartDefinition } from "../user-parts/types";
 import { normalizeCatalogKey } from "./catalog-dedupe";
 import {
     CATALOG_BOOT_BATCH_SIZE,
@@ -63,11 +61,20 @@ function categoryDomId(category: FritzingCategory): string {
     return `hackCable-catalog-cat-${category.replace(/\s+/g, "-").toLowerCase()}`;
 }
 
+/** Actions Perso des vignettes (fournies par `HackCable.userParts`). */
+export type CatalogUserPartsHost = {
+    remove(type: string): Promise<boolean>;
+    requestEdit(part: UserPartDefinition): void;
+};
+
 export class Catalog {
     elements: ComponentElement[] = [];
     private readonly catalog: HTMLDivElement | undefined;
     private readonly nav: HTMLElement | undefined;
-    private readonly hackCable: { editor: Editor };
+    private readonly hackCable: {
+        editor: Editor;
+        userParts?: CatalogUserPartsHost;
+    };
     private activeCategory: FritzingCategory | "" = "";
     private listOpen = false;
     private autoCollapse = true;
@@ -77,18 +84,27 @@ export class Catalog {
     private searchQuery = "";
     private searchDebounceTimer: number | undefined;
     private catalogListGeneration = 0;
+    private readonly root: ParentNode;
 
     /**
      * Initialise le panneau catalogue (nav, recherche, liste de vignettes).
      * @param hackCable - Instance parente exposant l’éditeur canvas.
-     * @param options - `deferBuild` retarde le premier montage asynchrone.
+     * @param options - `deferBuild` retarde le premier montage asynchrone ;
+     *   `root` borne les recherches DOM à l’instance (défaut : document).
      */
-    constructor(hackCable: { editor: Editor }, options?: { deferBuild?: boolean }) {
+    constructor(
+        hackCable: {
+            editor: Editor;
+            userParts?: CatalogUserPartsHost;
+        },
+        options?: { deferBuild?: boolean; root?: ParentNode },
+    ) {
         this.hackCable = hackCable;
+        this.root = options?.root ?? document;
         this.autoCollapse = readAutoCollapsePreference();
 
-        const root = document.querySelector(".hackCable-catalog-list");
-        const nav = document.querySelector(".hackCable-catalog-nav");
+        const root = this.root.querySelector(".hackCable-catalog-list");
+        const nav = this.root.querySelector(".hackCable-catalog-nav");
         if (root instanceof HTMLDivElement && nav instanceof HTMLElement) {
             this.catalog = root;
             this.nav = nav;
@@ -142,24 +158,14 @@ export class Catalog {
     }
 
     /**
-     * Recharge les éléments catalogue depuis les maps composants en mémoire.
+     * Recharge les éléments catalogue depuis le registre.
      */
     reloadElements(): void {
-        this.elements = this.listCatalogComponents()
-            .map((component) => new ComponentElement(component));
-    }
-
-    /** Composants catalogue (évite un 2ᵉ parse localStorage si les maps sont déjà remplies). */
-    private listCatalogComponents(): CatalogComponentInfo[] {
-        const fromMaps = Object.values(catalogComponentById);
-        if (fromMaps.length > 0) {
-            return fromMaps;
-        }
-        return getCatalogComponents();
+        this.elements = componentRegistry.all().map((component) => new ComponentElement(component));
     }
 
     private async reloadElementsAsync(onProgress?: CatalogBootProgressCallback): Promise<void> {
-        const components = this.listCatalogComponents();
+        const components = componentRegistry.all();
         const total = components.length;
         this.elements = [];
         reportCatalogBoot(onProgress, "elements", 0, total);
@@ -175,7 +181,7 @@ export class Catalog {
     }
 
     private sideBar(): HTMLElement | null {
-        const sideBar = document.querySelector(".hackCable-sideBar");
+        const sideBar = this.root.querySelector(".hackCable-sideBar");
         return sideBar instanceof HTMLElement ? sideBar : null;
     }
 
@@ -202,9 +208,8 @@ export class Catalog {
     }
 
     private compareCatalogElements(a: ComponentElement, b: ComponentElement): number {
-        const aWokwi = isWokwiComponent(a.componentInfo) ? 0 : 1;
-        const bWokwi = isWokwiComponent(b.componentInfo) ? 0 : 1;
-        if (aWokwi !== bWokwi) return aWokwi - bWokwi;
+        const rank = componentRegistry.sourceRank(a.componentInfo) - componentRegistry.sourceRank(b.componentInfo);
+        if (rank !== 0) return rank;
         return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
     }
 
@@ -319,7 +324,7 @@ export class Catalog {
         if (this.autoCollapseBound) return;
         this.autoCollapseBound = true;
 
-        const editor = document.querySelector(".hackCable-editor");
+        const editor = this.root.querySelector(".hackCable-editor");
         editor?.addEventListener("pointerdown", () => this.collapseFlyout());
 
         document.addEventListener("keydown", (event) => {
@@ -337,6 +342,13 @@ export class Catalog {
         if (!this.listOpen || !this.autoCollapse) return;
         this.setListOpen(false);
         this.setActiveCategory("");
+    }
+
+    /**
+     * Ouvre le flyout et scrolle jusqu’à une catégorie (ex. après création Perso).
+     */
+    public revealCategory(category: FritzingCategory | ""): void {
+        this.openCategory(category);
     }
 
     private openCategory(category: FritzingCategory | ""): void {
@@ -616,6 +628,62 @@ private async rebuildKeepingListState(onProgress?: CatalogBootProgressCallback):
         });
 
         div.appendChild(previewNode);
+
+        if (isUserComponent(element.componentInfo)) {
+            div.classList.add("hackCable-catalog-element--user");
+            div.appendChild(this.createUserPartActions(element));
+        }
+    }
+
+    private createUserPartActions(element: ComponentElement): HTMLElement {
+        const info = element.componentInfo;
+        if (!isUserComponent(info)) {
+            return document.createElement("div");
+        }
+        const actions = document.createElement("div");
+        actions.className = "hackCable-catalog-user-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "hackCable-catalog-user-btn";
+        editBtn.textContent = tr("web.userPartEdit");
+        editBtn.title = tr("web.userPartEdit");
+        editBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.hackCable.userParts?.requestEdit(info.definition);
+        });
+
+        const exportBtn = document.createElement("button");
+        exportBtn.type = "button";
+        exportBtn.className = "hackCable-catalog-user-btn";
+        exportBtn.textContent = tr("web.userPartExport");
+        exportBtn.title = tr("web.userPartExport");
+        exportBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            downloadText(`${info.definition.type}.json`, exportUserPartJson(info.definition));
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "hackCable-catalog-user-btn hackCable-catalog-user-btn--danger";
+        deleteBtn.textContent = tr("web.userPartDelete");
+        deleteBtn.title = tr("web.userPartDelete");
+        deleteBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const ok = window.confirm(
+                tr("web.userPartDeleteConfirm", { name: info.definition.label }),
+            );
+            if (!ok) return;
+            void this.hackCable.userParts?.remove(info.definition.type).then(() => {
+                this.revealCategory("User");
+            });
+        });
+
+        actions.append(editBtn, exportBtn, deleteBtn);
+        return actions;
     }
 
     /**

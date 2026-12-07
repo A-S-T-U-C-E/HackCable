@@ -70,9 +70,16 @@ Une seule configuration npm, deux configurations Webpack et deux dossiers princi
 
 Vérification / génération TypeScript :
 
-- `type-check`
+- `type-check` (bibliothèque + démo, puis tests via `test/tsconfig.json`)
 - `type-check:watch`
 - `build:types`
+
+Qualité (exécutée aussi par `.github/workflows/ci.yml`) :
+
+- `check` : enchaîne les quatre contrôles ci-dessous
+- `lint` : oxlint (`.oxlintrc.json`) sur `src`, `web`, `scripts`, `test`
+- `check:i18n` : parité des locales avec `fr_fr.json` et clés citées dans le code
+- `test` / `test:watch` : vitest + happy-dom (`test/**/*.test.ts`)
 
 Build de la bibliothèque :
 
