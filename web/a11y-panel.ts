@@ -19,6 +19,14 @@ import {
     writeA11ySettings,
 } from "./a11y-settings";
 import { WIRE_ROUTER_OPTIONS } from "../src/editor/connection-router-preference";
+import {
+    DEFAULT_COMPILE_URL,
+    hasCustomCompileUrl,
+    hasSameOriginCompileProxy,
+    readStoredCompileUrl,
+    resetStoredCompileUrl,
+    writeStoredCompileUrl,
+} from "./compile-url";
 
 type OnChange = (settings: A11ySettings) => void;
 
@@ -258,6 +266,7 @@ export function setupA11yPanel(signal: AbortSignal, onChange: OnChange): () => v
             settings = normalizeA11ySettings(null);
             writeA11ySettings(settings);
             applyA11ySettings(settings);
+            resetStoredCompileUrl();
             onChange(settings);
             rebuild();
         });
@@ -269,6 +278,56 @@ export function setupA11yPanel(signal: AbortSignal, onChange: OnChange): () => v
 
         actions.append(resetBtn, closeBtn);
 
+        // —— Compilation (hors accessibilité) ————————————————————————
+        const compileSection = document.createElement("section");
+        compileSection.className = "hackCable-a11y-section hackCable-a11y-section--compile";
+        compileSection.setAttribute("aria-labelledby", "a11y-compile-heading");
+
+        const compileHeading = document.createElement("h3");
+        compileHeading.id = "a11y-compile-heading";
+        compileHeading.className = "hackCable-a11y-section-title";
+        compileHeading.textContent = t("compile.section");
+
+        const compileUrlLabel = document.createElement("label");
+        compileUrlLabel.htmlFor = "a11y-compile-url";
+        compileUrlLabel.textContent = t("compile.url");
+
+        const compileUrlInput = document.createElement("input");
+        compileUrlInput.type = "url";
+        compileUrlInput.id = "a11y-compile-url";
+        compileUrlInput.autocomplete = "off";
+        compileUrlInput.spellcheck = false;
+        compileUrlInput.placeholder = DEFAULT_COMPILE_URL;
+        compileUrlInput.value = readStoredCompileUrl();
+        compileUrlInput.title = t("compile.urlHint");
+
+        const compileHint = document.createElement("p");
+        compileHint.className = "hackCable-a11y-section-hint";
+        const paintCompileHint = () => {
+            compileHint.textContent = hasSameOriginCompileProxy() && !hasCustomCompileUrl()
+                ? t("compile.proxyHint")
+                : t("compile.urlHint");
+        };
+        paintCompileHint();
+
+        const commitCompileUrl = () => {
+            compileUrlInput.value = writeStoredCompileUrl(compileUrlInput.value);
+            paintCompileHint();
+        };
+        compileUrlInput.addEventListener("change", commitCompileUrl);
+        compileUrlInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                commitCompileUrl();
+            }
+        });
+
+        compileSection.append(
+            compileHeading,
+            fieldRow(compileUrlLabel, compileUrlInput),
+            compileHint,
+        );
+
         form.append(
             fieldRow(labelsLabel, labelsSelect),
             fieldRow(fontLabel, fontSelect),
@@ -279,6 +338,7 @@ export function setupA11yPanel(signal: AbortSignal, onChange: OnChange): () => v
             fieldRow(themeLabel, themeSelect),
             fieldRow(accentLabel, accentInput),
             fieldRow(routerLabel, routerSelect),
+            compileSection,
             actions,
         );
 

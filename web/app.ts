@@ -39,6 +39,7 @@ import {
 } from "./demo-handlers";
 import { parseUrlDemoOptions, writeUrlDemoOptions } from "./url-options";
 import { applyHackCableCompileUrl } from "./compile-url";
+import { isElectroBlocklyHostContext } from "./eb-host";
 
 /**
  * Monte la démo web HackCable (toolbar, panneaux, cycle de vie).
@@ -56,6 +57,12 @@ export async function mountWebDemoApp(): Promise<() => void> {
 
     // eBlockly :8084 (et serve:web :9000) proxy `/api/compile` → pas de CORS.
     applyHackCableCompileUrl();
+
+    // Bouton « → eBlockly » : visible uniquement dans l’iframe hôte.
+    const pushEbBtn = document.getElementById("push-to-eblockly");
+    if (pushEbBtn instanceof HTMLButtonElement) {
+        pushEbBtn.hidden = !isElectroBlocklyHostContext();
+    }
 
     const urlOptions = parseUrlDemoOptions();
     const storedLang = localStorage.getItem("hackCable-webExample-language");
