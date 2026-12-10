@@ -81,6 +81,17 @@ Qualité (exécutée aussi par `.github/workflows/ci.yml`) :
 - `check:i18n` : parité des locales avec `fr_fr.json` et clés citées dans le code
 - `test` / `test:watch` : vitest + happy-dom (`test/**/*.test.ts`)
 
+### CI / GitHub Pages
+
+Les workflows clonent **LibreCircuit** à côté de HackCable (`file:../LibreCircuit`).
+Comme LibreCircuit est privé, il faut un secret de dépôt :
+
+1. Créer un PAT (fine-grained : lecture contenu sur `A-S-T-U-C-E/LibreCircuit`, ou classic `repo`)
+2. Settings → Secrets → Actions → `LIBRECIRCUIT_TOKEN`
+3. Optionnel : variable `LIBRECIRCUIT_REPOSITORY` si le fork n’est pas `<owner>/LibreCircuit`
+
+Node **24** pour CI et Pages.
+
 Build de la bibliothèque :
 
 - `build:src`
