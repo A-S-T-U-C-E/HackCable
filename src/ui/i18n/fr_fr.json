@@ -1,56 +1,209 @@
 {
   "wokwiComponents": {
-    "arduinoUno": { "name": "Arduino Uno", "description": "Carte Arduino Uno" },
-    "arduinoMega": { "name": "Arduino Mega", "description": "Carte Arduino Mega 2560" },
-    "arduinoNano": { "name": "Arduino Nano", "description": "Carte Arduino Nano" },
-    "esp32Devkit": { "name": "ESP32 DevKit V1", "description": "Carte ESP32 DevKit V1" },
-    "franzininho": { "name": "Franzininho", "description": "Carte Franzininho (ATtiny85)" },
-    "nanoRp2040": { "name": "Nano RP2040 Connect", "description": "Arduino Nano RP2040 Connect" },
-    "led": { "name": "LED", "description": "Diode électroluminescente" },
-    "rgbLed": { "name": "LED RGB", "description": "Diode électroluminescente à couleur contrôlable" },
-    "ledBar": { "name": "Barre de LEDs", "description": "Barre de 10 diodes électroluminescentes" },
-    "neoPixel": { "name": "Pixel", "description": "Diode électroluminescente" },
-    "sevenSegment": { "name": "Afficheur 7 segments", "description": "Peut afficher un chiffre ou une lettre" },
-    "ledRing": { "name": "Anneau de LEDs", "description": "Anneau de LEDs" },
-    "lcd1602": { "name": "Écran 2×16 caractères", "description": "Peut afficher du texte (jusqu'à 32 caractères sur 2 lignes)" },
-    "lcd2004": { "name": "Écran 4×20 caractères", "description": "Peut afficher du texte (jusqu'à 80 caractères sur 4 lignes)" },
-    "neopixelMatrix": { "name": "Matrice NeoPixel", "description": "Matrice de LEDs adressables" },
-    "ssd1306": { "name": "OLED SSD1306", "description": "Écran OLED I²C" },
-    "ili9341": { "name": "Écran ILI9341", "description": "Écran TFT couleur" },
-    "buzzer": { "name": "Buzzer", "description": "Haut-parleur" },
-    "pushbutton": { "name": "Bouton poussoir", "description": "Bouton poussoir" },
-    "pushbutton6mm": { "name": "Bouton 6 mm", "description": "Bouton poussoir miniature 6 mm" },
-    "potentiometer": { "name": "Potentiomètre", "description": "Résistance variable" },
-    "slideSwitch": { "name": "Interrupteur à glissière", "description": "Interrupteur" },
-    "analogJoystick": { "name": "Joystick", "description": "Joystick" },
-    "slidePotentiometer": { "name": "Potentiomètre à glissière", "description": "Résistance variable" },
-    "dipSwitch8": { "name": "DIP 8 interrupteurs", "description": "Barre de 8 interrupteurs" },
-    "dht22": { "name": "DHT22 (T° et humidité)", "description": "Capteur de température et d'humidité" },
-    "hcsr04": { "name": "HC-SR04", "description": "Détecteur de proximité" },
-    "ntcTemperature": { "name": "Capteur de température", "description": "Capteur de température" },
-    "smallSound": { "name": "Détecteur de son faible", "description": "Détecteur de son faible" },
-    "bigSound": { "name": "Détecteur de son fort", "description": "Détecteur de son fort" },
-    "servo": { "name": "Servomoteur", "description": "Moteur de précision (angle de rotation contrôlable)" },
-    "pca9685": { "name": "PCA9685", "description": "Driver PWM I²C 16 canaux (servos)" },
-    "stepperMotor": { "name": "Moteur pas à pas", "description": "Moteur pas à pas" },
-    "biaxialStepper": { "name": "Moteur pas à pas biaxial", "description": "Moteur pas à pas à deux axes" },
-    "ks2eRelay": { "name": "Relais KS2E-M-DC5", "description": "Relais électromagnétique" },
-    "irRemote": { "name": "Télécommande IR", "description": "Émetteur infrarouge" },
-    "ky040": { "name": "Encodeur KY040", "description": "Résistance variable" },
-    "membraneKeypad": { "name": "Clavier à membrane", "description": "Clavier 4×4" },
-    "rotaryDialer": { "name": "Cadran rotatif", "description": "Cadran téléphonique rotatif" },
-    "photoresistor": { "name": "Photorésistance", "description": "Capteur de lumière" },
-    "pirMotion": { "name": "Détecteur PIR", "description": "Capteur de mouvement" },
-    "flameSensor": { "name": "Capteur de flamme", "description": "Détecteur de flamme" },
-    "gasSensor": { "name": "Capteur de gaz", "description": "Détecteur de gaz" },
-    "heartBeat": { "name": "Capteur cardiaque", "description": "Capteur de pouls" },
-    "tiltSwitch": { "name": "Interrupteur à bascule", "description": "Capteur d’inclinaison" },
-    "irReceiver": { "name": "Récepteur IR", "description": "Récepteur infrarouge" },
-    "mpu6050": { "name": "MPU6050", "description": "Accéléromètre et gyroscope" },
-    "hx711": { "name": "HX711", "description": "Amplificateur pour cellule de charge" },
-    "resistor": { "name": "Résistance", "description": "Résistance" },
-    "ds1307": { "name": "DS1307 (horloge)", "description": "Horloge temps réel" },
-    "microsdCard": { "name": "Module microSD", "description": "Lecteur de carte microSD" }
+    "arduinoUno": {
+      "name": "Arduino Uno",
+      "description": "Carte Arduino Uno"
+    },
+    "arduinoMega": {
+      "name": "Arduino Mega",
+      "description": "Carte Arduino Mega 2560"
+    },
+    "arduinoNano": {
+      "name": "Arduino Nano",
+      "description": "Carte Arduino Nano"
+    },
+    "esp32Devkit": {
+      "name": "ESP32 DevKit V1",
+      "description": "Carte ESP32 DevKit V1"
+    },
+    "franzininho": {
+      "name": "Franzininho",
+      "description": "Carte Franzininho (ATtiny85)"
+    },
+    "nanoRp2040": {
+      "name": "Nano RP2040 Connect",
+      "description": "Arduino Nano RP2040 Connect"
+    },
+    "led": {
+      "name": "LED",
+      "description": "Diode électroluminescente"
+    },
+    "rgbLed": {
+      "name": "LED RGB",
+      "description": "Diode électroluminescente à couleur contrôlable"
+    },
+    "ledBar": {
+      "name": "Barre de LEDs",
+      "description": "Barre de 10 diodes électroluminescentes"
+    },
+    "neoPixel": {
+      "name": "Pixel",
+      "description": "Diode électroluminescente"
+    },
+    "sevenSegment": {
+      "name": "Afficheur 7 segments",
+      "description": "Peut afficher un chiffre ou une lettre"
+    },
+    "ledRing": {
+      "name": "Anneau de LEDs",
+      "description": "Anneau de LEDs"
+    },
+    "lcd1602": {
+      "name": "Écran 2×16 caractères",
+      "description": "Peut afficher du texte (jusqu'à 32 caractères sur 2 lignes)"
+    },
+    "lcd2004": {
+      "name": "Écran 4×20 caractères",
+      "description": "Peut afficher du texte (jusqu'à 80 caractères sur 4 lignes)"
+    },
+    "neopixelMatrix": {
+      "name": "Matrice NeoPixel",
+      "description": "Matrice de LEDs adressables"
+    },
+    "ssd1306": {
+      "name": "OLED SSD1306",
+      "description": "Écran OLED I²C"
+    },
+    "ili9341": {
+      "name": "Écran ILI9341",
+      "description": "Écran TFT couleur"
+    },
+    "buzzer": {
+      "name": "Buzzer",
+      "description": "Haut-parleur"
+    },
+    "pushbutton": {
+      "name": "Bouton poussoir",
+      "description": "Bouton poussoir"
+    },
+    "pushbutton6mm": {
+      "name": "Bouton 6 mm",
+      "description": "Bouton poussoir miniature 6 mm"
+    },
+    "potentiometer": {
+      "name": "Potentiomètre",
+      "description": "Résistance variable"
+    },
+    "slideSwitch": {
+      "name": "Interrupteur à glissière",
+      "description": "Interrupteur"
+    },
+    "analogJoystick": {
+      "name": "Joystick",
+      "description": "Joystick"
+    },
+    "slidePotentiometer": {
+      "name": "Potentiomètre à glissière",
+      "description": "Résistance variable"
+    },
+    "dipSwitch8": {
+      "name": "DIP 8 interrupteurs",
+      "description": "Barre de 8 interrupteurs"
+    },
+    "dht22": {
+      "name": "DHT22 (T° et humidité)",
+      "description": "Capteur de température et d'humidité"
+    },
+    "hcsr04": {
+      "name": "HC-SR04",
+      "description": "Détecteur de proximité"
+    },
+    "ntcTemperature": {
+      "name": "Capteur de température",
+      "description": "Capteur de température"
+    },
+    "smallSound": {
+      "name": "Détecteur de son faible",
+      "description": "Détecteur de son faible"
+    },
+    "bigSound": {
+      "name": "Détecteur de son fort",
+      "description": "Détecteur de son fort"
+    },
+    "servo": {
+      "name": "Servomoteur",
+      "description": "Moteur de précision (angle de rotation contrôlable)"
+    },
+    "pca9685": {
+      "name": "PCA9685",
+      "description": "Driver PWM I²C 16 canaux (servos)"
+    },
+    "stepperMotor": {
+      "name": "Moteur pas à pas",
+      "description": "Moteur pas à pas"
+    },
+    "biaxialStepper": {
+      "name": "Moteur pas à pas biaxial",
+      "description": "Moteur pas à pas à deux axes"
+    },
+    "ks2eRelay": {
+      "name": "Relais KS2E-M-DC5",
+      "description": "Relais électromagnétique"
+    },
+    "irRemote": {
+      "name": "Télécommande IR",
+      "description": "Émetteur infrarouge"
+    },
+    "ky040": {
+      "name": "Encodeur KY040",
+      "description": "Résistance variable"
+    },
+    "membraneKeypad": {
+      "name": "Clavier à membrane",
+      "description": "Clavier 4×4"
+    },
+    "rotaryDialer": {
+      "name": "Cadran rotatif",
+      "description": "Cadran téléphonique rotatif"
+    },
+    "photoresistor": {
+      "name": "Photorésistance",
+      "description": "Capteur de lumière"
+    },
+    "pirMotion": {
+      "name": "Détecteur PIR",
+      "description": "Capteur de mouvement"
+    },
+    "flameSensor": {
+      "name": "Capteur de flamme",
+      "description": "Détecteur de flamme"
+    },
+    "gasSensor": {
+      "name": "Capteur de gaz",
+      "description": "Détecteur de gaz"
+    },
+    "heartBeat": {
+      "name": "Capteur cardiaque",
+      "description": "Capteur de pouls"
+    },
+    "tiltSwitch": {
+      "name": "Interrupteur à bascule",
+      "description": "Capteur d’inclinaison"
+    },
+    "irReceiver": {
+      "name": "Récepteur IR",
+      "description": "Récepteur infrarouge"
+    },
+    "mpu6050": {
+      "name": "MPU6050",
+      "description": "Accéléromètre et gyroscope"
+    },
+    "hx711": {
+      "name": "HX711",
+      "description": "Amplificateur pour cellule de charge"
+    },
+    "resistor": {
+      "name": "Résistance",
+      "description": "Résistance"
+    },
+    "ds1307": {
+      "name": "DS1307 (horloge)",
+      "description": "Horloge temps réel"
+    },
+    "microsdCard": {
+      "name": "Module microSD",
+      "description": "Lecteur de carte microSD"
+    }
   },
   "web": {
     "updateCatalog": "Mise à jour",
@@ -322,5 +475,11 @@
       "tools": "Outils",
       "measuringTools": "Instruments de mesure"
     }
+  },
+  "compile": {
+    "section": "Compilation",
+    "url": "URL de compilation",
+    "urlHint": "Service utilisé pour Compiler (défaut : compile.libreduc.cc).",
+    "proxyHint": "En local, le proxy /api/compile est utilisé tant qu’aucune URL personnalisée n’est enregistrée."
   }
 }

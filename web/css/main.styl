@@ -325,6 +325,10 @@ header.hackCable-app-header
             justify-content center
             gap 6px
 
+            // `display: inline-flex` sinon écrase l’attribut HTML `hidden`
+            &[hidden]
+                display none !important
+
             .hackCable-btn-icon
                 flex 0 0 auto
                 display inline-flex
@@ -883,7 +887,7 @@ footer
         label
             color var(--hc-text-label)
 
-        select, input[type="color"]
+        select, input[type="color"], input[type="url"], input[type="text"]
             width 100%
             box-sizing border-box
             min-height 28px
@@ -898,6 +902,9 @@ footer
             &:focus-visible
                 outline var(--hc-focus-outline-width) solid var(--hc-accent)
                 outline-offset var(--hc-focus-outline-offset)
+
+        input[type="url"], input[type="text"]
+            padding 4px 8px
 
         select option
             background-color #ffffff
@@ -939,6 +946,26 @@ footer
             &:focus-visible
                 outline var(--hc-focus-outline-width) solid var(--hc-accent)
                 outline-offset var(--hc-focus-outline-offset)
+
+    .hackCable-a11y-section
+        display flex
+        flex-direction column
+        gap 10px
+        margin-top 8px
+        padding-top 14px
+        border-top 1px solid var(--hc-input-border)
+
+        .hackCable-a11y-section-title
+            margin 0
+            font-size 0.95em
+            font-weight 600
+            color var(--hc-text-strong)
+
+        .hackCable-a11y-section-hint
+            margin 0
+            font-size 0.85em
+            line-height 1.35
+            color var(--hc-text-value)
 
     .hackCable-a11y-actions
         display flex
