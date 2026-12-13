@@ -7,8 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
-### Simulation déplacée sur `feature/simulation`
-`main` redevient un éditeur de câblage autonome : plus de dépendance `librecircuit` / `avr8js` / `intel-hex`, plus de dépôt voisin ni de secret en CI. La simulation (bridge GPIO, `hc.simulation`, Compiler / Exécuter, sondes, série, worker, URL de compile) vit sur la branche `feature/simulation`. Restent sur `main` : export Wokwi / Velxio, pont electroBlockly (« → eBlockly »), pièces Perso, table des broches MCU. Les sections ci-dessous décrivent l’état de `feature/simulation`.
+### Branche `feature/simulation`
+Cette branche = **`main` (éditeur) + couche simulation** (LibreCircuit, `hc.simulation`, UI Compiler/Exécuter/sondes/série). `main` reste sans moteur de simu.
 
 Depuis la **1.1.0**, deux idées ont guidé le travail : **séparer clairement** « moteur de simulation » et « éditeur de câblage », puis **mieux voir** ce qui se passe pendant une simu. Mis à jour en **novembre 2026**.
 

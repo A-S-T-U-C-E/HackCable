@@ -28,16 +28,17 @@ import { applyWebDemoUiI18n, resolveUiLanguage } from "./demo-utils";
 import {
     setupCatalogUpdate,
     setupCatalogUrlSync,
-    setupElectroBlocklyHost,
     setupExportImage,
     setupExportSimCircuits,
     setupLanguageSelect,
     setupMinimapToggle,
     setupSaveRestore,
+    setupSimulation,
     setupUndoRedo,
     setupUserPartCreator,
 } from "./demo-handlers";
 import { parseUrlDemoOptions, writeUrlDemoOptions } from "./url-options";
+import { applyHackCableCompileUrl } from "./compile-url";
 import { isElectroBlocklyHostContext } from "./eb-host";
 
 /**
@@ -54,13 +55,13 @@ export async function mountWebDemoApp(): Promise<() => void> {
     mountingDiv.innerHTML = "";
     mountingDiv.classList.remove("hackCable-root");
 
+    // eBlockly :8084 (et serve:web :9000) proxy `/api/compile` → pas de CORS.
+    applyHackCableCompileUrl();
+
     // Bouton « → eBlockly » : visible uniquement dans l’iframe hôte.
-    const ebHost = isElectroBlocklyHostContext();
-    const ebGroup = document.getElementById("eblockly-group");
-    if (ebGroup instanceof HTMLElement) ebGroup.hidden = !ebHost;
     const pushEbBtn = document.getElementById("push-to-eblockly");
     if (pushEbBtn instanceof HTMLButtonElement) {
-        pushEbBtn.hidden = !ebHost;
+        pushEbBtn.hidden = !isElectroBlocklyHostContext();
     }
 
     const urlOptions = parseUrlDemoOptions();
@@ -117,7 +118,7 @@ export async function mountWebDemoApp(): Promise<() => void> {
     const restoreFileInput = setupSaveRestore(hackCable, signal);
     setupExportImage(hackCable.editor, signal);
     setupExportSimCircuits(hackCable.editor, signal);
-    const refreshEbI18n = setupElectroBlocklyHost(hackCable, signal);
+    const refreshSimI18n = setupSimulation(hackCable, signal);
 
     let lastWireRouter = a11y.wireRouter;
     const refreshA11yI18n = setupA11yPanel(signal, (settings) => {
@@ -132,7 +133,7 @@ export async function mountWebDemoApp(): Promise<() => void> {
     setupLanguageSelect(hackCable, signal, () => {
         refreshA11yI18n();
         refreshAboutI18n();
-        refreshEbI18n();
+        refreshSimI18n();
     });
     setupMinimapToggle(hackCable, signal);
     setupUndoRedo(hackCable.editor, signal);
@@ -144,5 +145,9 @@ export async function mountWebDemoApp(): Promise<() => void> {
         restoreFileInput.remove();
         document.getElementById("a11y-dialog")?.remove();
         document.getElementById("about-dialog")?.remove();
+        document.querySelectorAll(".hackCable-mcu-code-dialog").forEach((el) => {
+            el.remove();
+        });
+        document.getElementById("sim-pin-dialog")?.remove();
     };
 }
