@@ -52,14 +52,15 @@
     "xmldom": "npm:@xmldom/xmldom@^0.9.0",
     "stylus": {
       "glob": "14.0.8"
-    }
+    },
+    "css-what": "8.1.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
+    "@babel/core": "^8.1.7",
     "@babel/polyfill": "^7.12.1",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-typescript": "8.1.5",
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@types/jquery": "^4.0.1",
     "babel-loader": "^10.1.1",
     "buffer": "^6.0.3",
@@ -84,7 +85,7 @@
     "@wokwi/elements": "^1.9.2",
     "avr8js": "^0.21.1",
     "draw2d": "^1.0.38",
-    "i18next": "^27.2.11",
+    "i18next": "^27.2.12",
     "intel-hex": "^0.2.0",
     "jquery": "^4.1.0",
     "jquery-ui": "^1.14.2",
