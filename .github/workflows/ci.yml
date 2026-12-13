@@ -1,7 +1,4 @@
 # Contrôles qualité : i18n, lint, types, tests unitaires.
-# LibreCircuit est une dépendance `file:../LibreCircuit` : cloné à côté de HackCable.
-# Requis : secret LIBRECIRCUIT_TOKEN (PAT avec lecture sur le dépôt LibreCircuit, privé).
-# Optionnel : variable LIBRECIRCUIT_REPOSITORY (défaut : <owner>/LibreCircuit).
 name: CI
 
 on:
@@ -22,35 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: HackCable
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ vars.LIBRECIRCUIT_REPOSITORY || format('{0}/LibreCircuit', github.repository_owner) }}
-          path: LibreCircuit
-          token: ${{ secrets.LIBRECIRCUIT_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: |
-            HackCable/package-lock.json
-            LibreCircuit/package-lock.json
-      - name: Install LibreCircuit
-        working-directory: LibreCircuit
-        run: npm ci
-      - name: Install HackCable
-        working-directory: HackCable
+      - name: Install
         run: npm ci
       - name: i18n
-        working-directory: HackCable
         run: npm run check:i18n
       - name: Lint
-        working-directory: HackCable
         run: npm run lint
       - name: Type-check
-        working-directory: HackCable
         run: npm run type-check
       - name: Tests
-        working-directory: HackCable
         run: npm test

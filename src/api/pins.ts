@@ -3,12 +3,10 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file `hc.pins` : table des broches MCU, statut d’une broche, schéma et netlist.
+ * @file `hc.pins` : table des broches MCU et statut d’une broche.
  */
-import { buildNetlist, type Diagram, type Netlist } from "librecircuit";
 import type { Editor } from "../editor/editor";
 import type { McuPinConnectionTable } from "../editor/mcu-pin";
-import { buildEditorDiagram } from "../emulator/bridge/netlist";
 
 export class PinsApi {
     constructor(private readonly editor: Editor) {}
@@ -35,15 +33,5 @@ export class PinsApi {
     /** @returns Désabonnement. */
     onChange(listener: (table: McuPinConnectionTable) => void): () => void {
         return this.editor.onMcuPinTableChange(listener);
-    }
-
-    /** Schéma LibreCircuit dérivé de la table (type de pièce = clé stable). */
-    diagram(): Diagram {
-        return buildEditorDiagram(this.editor.canvas.getFigures?.()?.data ?? [], this.table());
-    }
-
-    /** Netlist électrique (union-find) du plan courant. */
-    netlist(): Netlist {
-        return buildNetlist(this.diagram());
     }
 }

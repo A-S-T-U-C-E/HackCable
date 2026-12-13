@@ -16,16 +16,14 @@ module.exports = {
     resolve: {
         extensions: ['.ts', '.js', '.json'],
         alias: {
-            // Pin le build dist (évite un graphe webpack obsolète sur le src lié en file:)
-            librecircuit: path.resolve(__dirname, 'node_modules/librecircuit/dist/index.js'),
             'draw2d-types': false,
         },
     },
     module: {
         rules: [
-            { // TS loader (transpile local file: librecircuit as well)
+            { // TS loader
                 test: /\.(js|ts)$/,
-                exclude: /node_modules[\\/](?!librecircuit)/,
+                exclude: /node_modules/,
                 use: {
                     loader: 'babel-loader'
                 },

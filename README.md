@@ -24,30 +24,14 @@ Les idées, l’architecture d’origine et la licence du projet amont restent l
 - Amont / upstream : <https://github.com/ClementGre/HackCable>  
 - Démo du projet d’origine : <https://clementgre.github.io/HackCable/>
 
-## Trois couches, un même fil
+## Deux couches
 
 ```
-LibreCircuit   →  fait tourner le microcontrôleur « en logiciel » (AVR)
-HackCable      →  place les composants, tire les fils, montre le résultat
+HackCable      →  place les composants, tire les fils, exporte le schéma (image, Wokwi, Velxio)
 electroBlockly →  (ou un autre hôte) embarque HackCable dans un IDE par blocs
 ```
 
-En clair : **LibreCircuit** est le moteur ; **HackCable** est le plan de câblage et le pont vers les LEDs / boutons dessinés ; l’IDE appelle HackCable sans avoir à connaître les détails AVR.
-
-Dépôt voisin : [LibreCircuit](https://github.com/A-S-T-U-C-E/LibreCircuit) (`../LibreCircuit` en local).  
-Compile dans le navigateur : `https://compile.libreduc.cc`. Pour flasher une vraie carte hors navigateur, c’est plutôt le chemin desktop BlocklyDuino (`loadBoardHex`).
-
-```bash
-# après un clone, ou si LibreCircuit a bougé :
-npm run sync:librecircuit
-# autre emplacement :
-# $env:LIBRECIRCUIT_PATH="D:\chemin\LibreCircuit"; npm run sync:librecircuit
-```
-
-**Regarder une simu**  
-- Bouton **Oscillo** : clique une broche dans le panneau Broches pour y poser une sonde.  
-- `?worker=1` : la simu tourne aussi dans un fil parallèle (interface plus fluide).  
-- `?worker=exclusive` : le calcul CPU est entièrement dans le worker ; l’UI ne fait qu’afficher les états.
+La branche `main` est l’éditeur de câblage seul. La simulation du microcontrôleur (LibreCircuit, AVR, Compiler / Exécuter, sondes, moniteur série) vit sur la branche [`feature/simulation`](https://github.com/A-S-T-U-C-E/HackCable/tree/feature/simulation).
 
 ## Objectifs
 
@@ -83,12 +67,7 @@ Qualité (exécutée aussi par `.github/workflows/ci.yml`) :
 
 ### CI / GitHub Pages
 
-Les workflows clonent **LibreCircuit** à côté de HackCable (`file:../LibreCircuit`).
-Comme LibreCircuit est privé, il faut un secret de dépôt :
-
-1. Créer un PAT (fine-grained : lecture contenu sur `A-S-T-U-C-E/LibreCircuit`, ou classic `repo`)
-2. Settings → Secrets → Actions → `LIBRECIRCUIT_TOKEN`
-3. Optionnel : variable `LIBRECIRCUIT_REPOSITORY` si le fork n’est pas `<owner>/LibreCircuit`
+Aucun dépôt voisin ni secret requis : `npm ci` suffit.
 
 Node **24** pour CI et Pages.
 
@@ -115,11 +94,10 @@ Plus de détails : [docs/demo/README.md](docs/demo/README.md).
 
 ## Documentation
 
-- [Changelog](CHANGELOG.md) — ce qui a changé (LibreCircuit, sondes, releases 1.x…)
-- [API simulation](docs/simulation-api.md) — comment un IDE lance Compiler / Exécuter
+- [Changelog](CHANGELOG.md) — ce qui a changé (releases 1.x…)
 - [Raccourcis clavier](docs/keyboard-shortcuts.md) — Alt+O, Alt+S, menu contextuel…
 - [Guide de maintenance](docs/MAINTENANCE.md) — où chercher dans le code
-- [Architecture](docs/architecture.md) — qui fait quoi entre HackCable et LibreCircuit
+- [Architecture](docs/architecture.md) — catalogue, éditeur, persistance, sous-API
 - [Tracé des fils](docs/wire-routers.md) — les différents routeurs draw2d
 - [Broches MCU](docs/mcu-pin-api.md) — savoir ce qui est connecté (pour µcBlockly / eBlockly)
 - [Référence API](docs/api-reference.md) — générer `docs/api/` avec `npm run docs`
