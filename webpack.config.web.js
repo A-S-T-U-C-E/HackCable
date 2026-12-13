@@ -24,6 +24,21 @@ module.exports = {
         },
         compress: true,
         port: 9000,
+        // Same-origin compile (avoid CORS when DEFAULT_COMPILE_URL is rewritten to /api/compile).
+        proxy: [
+            {
+                context: [
+                    "/api/compile",
+                    "/api/core",
+                    "/api/board",
+                    "/api/lib",
+                    "/health",
+                ],
+                target: "https://compile.libreduc.cc",
+                changeOrigin: true,
+                secure: true,
+            },
+        ],
     },
 
     output: {
@@ -43,14 +58,16 @@ module.exports = {
         // (setting 'htmlMenuitem')". The UMD dist file exports the function directly.
         alias: {
             jquery: path.resolve(__dirname, 'node_modules/jquery/dist/jquery.js'),
+            // Pin le build dist (évite un graphe webpack obsolète sur le src lié en file:)
+            librecircuit: path.resolve(__dirname, 'node_modules/librecircuit/dist/index.js'),
             'draw2d-types': false,
         },
     },
     module: {
         rules: [
-            { // TS loader
+            { // TS loader (transpile local file: librecircuit as well)
                 test: /\.(js|ts)$/,
-                exclude: /node_modules/,
+                exclude: /node_modules[\\/](?!librecircuit)/,
                 use: {
                     loader: 'babel-loader'
                 }

@@ -71,14 +71,70 @@
                 </button>
             </div>
             <!-- biome-ignore lint/a11y/useSemanticElements: groupe de boutons, un fieldset casserait la barre -->
-            <div class="hackCable-app-toolbar-group" id="eblockly-group" role="group" aria-label="eBlockly" hidden>
+            <div class="hackCable-app-toolbar-group" role="group" aria-label="Simulation">
+                <button type="button" id="sim-compile">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Compiler</title><path fill="currentColor" d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 1.4 1.4 6-6-6-6-1.4 1.4 4.6 4.6-4.6 4.6z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Compiler</span>
+                </button>
                 <button type="button" id="push-to-eblockly" hidden title="Appliquer à eBlockly">
                     <span class="hackCable-btn-icon" aria-hidden="true">
                         <img class="hackCable-btn-favicon" src="./assets/eblockly-favicon.png" alt="" width="20" height="20" decoding="async" />
                     </span>
                     <span class="hackCable-btn-label">→ eBlockly</span>
                 </button>
-                <span id="eb-status" class="hackCable-sim-status-inline" aria-live="polite"></span>
+                <button type="button" id="sim-load-fw" title="Charger HEX ou UF2">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Firmware</title><path fill="currentColor" d="M5 20h14v-2H5v2zM12 2 6.5 8.5h3.5V16h4V8.5h3.5L12 2z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Firmware</span>
+                </button>
+                <input type="file" id="sim-load-fw-input" accept=".hex,.uf2,.HEX,.UF2" hidden />
+                <button type="button" id="sim-run" disabled>
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Exécuter</title><path fill="currentColor" d="M8 5v14l11-7L8 5z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Exécuter</span>
+                </button>
+                <button type="button" id="sim-pause" disabled>
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Pause</title><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Pause</span>
+                </button>
+                <button type="button" id="sim-step" disabled title="Pas à pas">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <!-- Skip / step : triangle + barre (avance d’un cran) -->
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Pas à pas</title><path fill="currentColor" d="M6 18 14.5 12 6 6v12zm10-12v12h2V6h-2z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Pas à pas</span>
+                </button>
+                <button type="button" id="sim-stop" disabled>
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Stop</title><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Stop</span>
+                </button>
+                <button type="button" id="sim-pins" aria-pressed="false" title="Broches">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <img class="hackCable-btn-favicon" src="./assets/pinout.svg" alt="" width="20" height="20" decoding="async" />
+                    </span>
+                    <span class="hackCable-btn-label">Broches</span>
+                </button>
+                <button type="button" id="sim-probe" aria-pressed="false" title="Sondes">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Sondes</title><path fill="currentColor" d="M3 17h2v-7H3v7zm4 0h2V7H7v10zm4 0h2v-4h-2v4zm4 0h2V4h-2v13zm4 0h2v-9h-2v9z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Sondes</span>
+                </button>
+                <button type="button" id="sim-serial" aria-pressed="false" title="Série">
+                    <span class="hackCable-btn-icon" aria-hidden="true">
+                        <svg class="hackCable-btn-svg" viewBox="0 0 24 24" focusable="false"><title>Série</title><path fill="currentColor" d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z"/></svg>
+                    </span>
+                    <span class="hackCable-btn-label">Série</span>
+                </button>
+                <span id="sim-status" class="hackCable-sim-status-inline" aria-live="polite"></span>
             </div>
             <div class="hackCable-app-toolbar-group hackCable-app-toolbar-group--end">
                 <button type="button" id="show-minimap" class="hackCable-app-minimap-btn" aria-pressed="true">
