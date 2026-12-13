@@ -28,10 +28,22 @@ import { getConnectionWireLabelText } from "./connection-label";
 import { rotationAwareAntSelectionPolicy } from "./rotation-aware-selection-policy";
 import { css } from "../utils/dom";
 import type { Port } from "draw2d-types";
-import { DEFAULT_MCU_SKETCH } from "librecircuit";
 import type { FigureData, WiringData } from "../persistence/project-format";
 
 export type { FigureData, WiringData } from "../persistence/project-format";
+
+/** Sketch Blink D13 proposé par défaut pour une carte MCU jamais éditée. */
+const DEFAULT_MCU_SKETCH = `void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}
+`;
 
 /** Diamètre des pastilles placées en pixels (custom elements). */
 const PIXEL_PORT_DIAMETER = 6;
