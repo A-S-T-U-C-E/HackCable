@@ -3,11 +3,11 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Dialogue « À propos » (style µcBlockly) : projet, icônes, crédits LibreCircuit / Fritzing.
+ * @file Dialogue « À propos » (style µcBlockly) : projet, icônes, crédits Fritzing.
  *
  * Responsabilités :
  * - Construire le `<dialog>` et les rangées logo + texte
- * - Liens fork / upstream / LibreCircuit / Fritzing / Wokwi
+ * - Liens fork / upstream / Fritzing / Wokwi
  */
 import { hcI18n } from "../src/ui/i18n/instance";
 import pkg from "../package.json";
@@ -15,7 +15,6 @@ import pkg from "../package.json";
 const HACKCABLE_UPSTREAM = "https://github.com/ClementGre/HackCable";
 const HACKCABLE_FORK = "https://github.com/A-S-T-U-C-E/HackCable";
 const HACKCABLE_NOTICE = `${HACKCABLE_FORK}/blob/main/NOTICE`;
-const LIBRECIRCUIT_REPO = "https://github.com/A-S-T-U-C-E/LibreCircuit";
 const FRITZING_SITE = "https://fritzing.org/";
 const FRITZING_GITHUB = "https://github.com/fritzing/fritzing-app";
 const WOKWI_SITE = "https://wokwi.com/";
@@ -123,12 +122,6 @@ export function setupAboutPanel(signal: AbortSignal): () => void {
         body.className = "hackCable-about-body";
         body.append(
             makeIconRow(assetUrl("hackcable_logo.png"), "HackCable", HACKCABLE_FORK, t("about.blurb")),
-            makeIconRow(
-                assetUrl("librecircuit_logo.png"),
-                "LibreCircuit",
-                LIBRECIRCUIT_REPO,
-                t("about.librecircuitCredit"),
-            ),
             makeIconRow(assetUrl("fritzing.png"), "Fritzing", FRITZING_SITE, t("about.fritzingCredit"), true),
         );
 
@@ -150,7 +143,6 @@ export function setupAboutPanel(signal: AbortSignal): () => void {
         addLink("about.linkSource", HACKCABLE_FORK);
         addLink("about.linkNotice", HACKCABLE_NOTICE);
         addLink("about.linkUpstream", HACKCABLE_UPSTREAM);
-        addLink("about.linkLibreCircuit", LIBRECIRCUIT_REPO);
         addLink("about.linkFritzing", FRITZING_SITE);
         addLink("about.linkFritzingGitHub", FRITZING_GITHUB);
         addLink("about.linkWokwi", WOKWI_SITE);

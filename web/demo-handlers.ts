@@ -28,7 +28,6 @@ import {
     writeA11ySettings,
 } from "./a11y-settings";
 import { writeUrlDemoOptions } from "./url-options";
-import { createMcuCodeDialog } from "./mcu-code-dialog";
 import {
     collectEbPushConfig,
     EB_PLUGIN_SET_CODE,
@@ -36,24 +35,9 @@ import {
     postConfigToElectroBlockly,
     requestCodeFromElectroBlockly,
 } from "./eb-host";
-import { setupSimPinPanel } from "./sim-pin-panel";
-import { setupSimProbePanel } from "./sim-probe-panel";
-import { setupSimSerialPanel } from "./sim-serial-panel";
-import {
-    attachWorkerFirmwareMirror,
-    connectOptionalSimWorker,
-} from "./sim-worker-host";
 import { ComponentFigure } from "../src/editor/component-figure";
 import { isMicrocontrollerBoard } from "../src/panels/component";
-import type { FirmwareKind } from "../src/api";
 import type { UserPartDefinition } from "../src/user-parts/types";
-import { parseUrlDemoOptions } from "./url-options";
-
-const FIRMWARE_LABELS: Record<FirmwareKind, string> = {
-    hex: "HEX",
-    "rp2040-hex": "HEX (RP2040)",
-    uf2: "UF2",
-};
 
 /**
  * Synchronise l’URL avec l’état courant de la démo.
@@ -341,7 +325,7 @@ export function setupExportSimCircuits(editor: Editor, signal: AbortSignal): voi
  * Branche le sélecteur de langue et synchronise l’URL.
  * @param hackCable - Instance HackCable pour changer la langue.
  * @param signal - Signal d’annulation pour retirer l’écouteur.
- * @param onAfterChange - Callback après changement de langue (dialogues, statut sim…).
+ * @param onAfterChange - Callback après changement de langue (dialogues, statut eBlockly…).
  */
 export function setupLanguageSelect(
     hackCable: HackCable,
@@ -543,50 +527,27 @@ export function setupUndoRedo(editor: Editor, signal: AbortSignal): void {
 }
 
 /**
- * Branche Compile / Run / Pause / Step / Stop + édition sketch via menu contextuel MCU.
- * Compile et exécute **toutes** les cartes MCU du plan (runners en parallèle).
- * @param hackCable - Instance HackCable (émulateur + bridge).
+ * Branche l’intégration electroBlockly (iframe hôte) : bouton « → eBlockly » et
+ * réception du code généré (`eb-plugin-set-code`) stocké comme sketch de la carte.
+ * @param hackCable - Instance HackCable (figures du plan).
  * @param signal - Signal d’annulation pour retirer les écouteurs.
- * @returns Fonction de refresh i18n de la modale Code / panneau broches.
+ * @returns Fonction de refresh i18n du statut.
  */
-export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () => void {
-    const compileBtn = document.getElementById("sim-compile");
+export function setupElectroBlocklyHost(hackCable: HackCable, signal: AbortSignal): () => void {
+    const group = document.getElementById("eblockly-group");
     const pushEbBtn = document.getElementById("push-to-eblockly");
-    const loadFwBtn = document.getElementById("sim-load-fw");
-    const loadFwInput = document.getElementById("sim-load-fw-input");
-    const runBtn = document.getElementById("sim-run");
-    const pauseBtn = document.getElementById("sim-pause");
-    const stepBtn = document.getElementById("sim-step");
-    const stopBtn = document.getElementById("sim-stop");
-    const pinsBtn = document.getElementById("sim-pins");
-    const probeBtn = document.getElementById("sim-probe");
-    const serialBtn = document.getElementById("sim-serial");
-    const statusEl = document.getElementById("sim-status");
-
-    if (!(compileBtn && runBtn && pauseBtn && stopBtn)) {
-        return () => undefined;
-    }
+    const statusEl = document.getElementById("eb-status");
 
     const ebHost = isElectroBlocklyHostContext();
-    if (pushEbBtn instanceof HTMLButtonElement) {
-        pushEbBtn.hidden = !ebHost;
-    }
+    if (group instanceof HTMLElement) group.hidden = !ebHost;
+    if (pushEbBtn instanceof HTMLButtonElement) pushEbBtn.hidden = !ebHost;
+    if (!ebHost) return () => undefined;
 
-    /** Dernière carte dont le Code a été ouvert (statut UI). */
-    let lastEditedBoardName = "";
-    let lastEditedFigureId = "";
-    let running = false;
-    let pinsVisible = false;
-    let probeVisible = false;
-    let serialVisible = false;
+    let lastFigureId = "";
     let statusKey: string | null = null;
     let statusVars: Record<string, unknown> | undefined;
     let statusIsError = false;
     let statusRaw: string | null = null;
-
-    const pinPanel = setupSimPinPanel(hackCable, signal);
-    const probePanel = setupSimProbePanel(hackCable, signal);
-    const serialPanel = setupSimSerialPanel(hackCable, signal);
 
     const t = (k: string, vars?: Record<string, unknown>) =>
         hcI18n.t(k, { ns: "common", ...vars });
@@ -599,11 +560,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         statusEl.title = text;
     };
 
-    const setStatusKey = (
-        key: string,
-        vars?: Record<string, unknown>,
-        isError = false,
-    ) => {
+    const setStatusKey = (key: string, vars?: Record<string, unknown>, isError = false) => {
         statusKey = key;
         statusVars = vars;
         statusIsError = isError;
@@ -619,124 +576,59 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         paintStatus();
     };
 
-    const sim = hackCable.simulation;
-
-    const refreshButtons = () => {
-        const firmwareReady = sim.hasFirmware();
-        const paused = sim.isPaused();
-        runBtn.toggleAttribute("disabled", !firmwareReady);
-        pauseBtn.toggleAttribute("disabled", !running);
-        stopBtn.toggleAttribute("disabled", !running);
-        if (stepBtn) {
-            // Pas : firmware prêt (peut démarrer en pause) ou simu déjà lancée
-            stepBtn.toggleAttribute("disabled", !firmwareReady);
-        }
-        setButtonLabelText(
-            pauseBtn,
-            paused && running ? t("web.simResume") : t("web.simPause"),
-        );
-        pauseBtn.setAttribute("aria-pressed", running && paused ? "true" : "false");
-        if (pinsBtn) {
-            setButtonLabelText(pinsBtn, t("web.simPins"));
-            pinsBtn.setAttribute("aria-pressed", pinsVisible ? "true" : "false");
-        }
-        if (probeBtn) {
-            setButtonLabelText(probeBtn, t("web.simProbe"));
-            probeBtn.setAttribute("aria-pressed", probeVisible ? "true" : "false");
-        }
-        if (serialBtn) {
-            setButtonLabelText(serialBtn, t("web.simSerial"));
-            serialBtn.setAttribute("aria-pressed", serialVisible ? "true" : "false");
-        }
-        if (stepBtn) setButtonLabelText(stepBtn, t("web.simStep"));
-        pinPanel.paint();
-    };
-
     const listAllComponentFigures = (): ComponentFigure[] => {
         const canvas = hackCable.editor.canvas as unknown as {
             getFigures?: () => { data?: unknown[] };
         };
         const out: ComponentFigure[] = [];
         for (const fig of canvas.getFigures?.()?.data ?? []) {
-            if (fig instanceof ComponentFigure) {
-                out.push(fig);
-            }
+            if (fig instanceof ComponentFigure) out.push(fig);
         }
         return out;
     };
 
     const listMcuFigures = (): ComponentFigure[] =>
-        listAllComponentFigures().filter((fig) =>
-            isMicrocontrollerBoard(fig.getComponentInfo()),
-        );
-
-    const codeDialog = createMcuCodeDialog((figure) => {
-        lastEditedBoardName = figure.getComponentInfo().name;
-        lastEditedFigureId = String(figure.getId());
-        refreshButtons();
-        setStatusKey("web.simCodeSaved", { board: lastEditedBoardName });
-    });
+        listAllComponentFigures().filter((fig) => isMicrocontrollerBoard(fig.getComponentInfo()));
 
     const resolvePrimaryMcu = (): ComponentFigure | null => {
         const boards = listMcuFigures();
-        if (boards.length === 0) return null;
-        if (lastEditedFigureId) {
-            const match = boards.find((b) => String(b.getId()) === lastEditedFigureId);
+        if (lastFigureId) {
+            const match = boards.find((b) => String(b.getId()) === lastFigureId);
             if (match) return match;
         }
         return boards[0] ?? null;
     };
 
-    const openCodeFor = (figure: ComponentFigure) => {
-        if (!isMicrocontrollerBoard(figure.getComponentInfo())) return;
-        lastEditedBoardName = figure.getComponentInfo().name;
-        lastEditedFigureId = String(figure.getId());
-        codeDialog.open(figure);
-        if (ebHost) {
-            requestCodeFromElectroBlockly(lastEditedFigureId);
-        }
-    };
-
-    if (ebHost) {
-        window.addEventListener(
-            "message",
-            (event) => {
-                if (event.origin !== window.location.origin) return;
-                const data = event.data as {
-                    source?: string;
-                    type?: string;
-                    code?: string;
-                    figureId?: string | null;
-                } | null;
-                if (
-                    data?.source !== "electroBlockly" ||
-                    data.type !== EB_PLUGIN_SET_CODE ||
-                    typeof data.code !== "string"
-                ) {
-                    return;
-                }
-                const targetId =
-                    (typeof data.figureId === "string" && data.figureId) ||
-                    lastEditedFigureId ||
-                    resolvePrimaryMcu()?.getId();
-                if (!targetId) return;
-                const figure =
-                    listMcuFigures().find((f) => String(f.getId()) === String(targetId)) ??
-                    null;
-                if (!figure) return;
-                try {
-                    hackCable.setBoardSketch(String(targetId), data.code);
-                } catch {
-                    figure.setSketch(data.code);
-                }
-                codeDialog.applyExternalCode(String(targetId), data.code, figure);
-                lastEditedBoardName = figure.getComponentInfo().name;
-                lastEditedFigureId = String(targetId);
-                setStatusKey("web.ebCodeApplied", { board: lastEditedBoardName });
-            },
-            { signal },
-        );
-    }
+    window.addEventListener(
+        "message",
+        (event) => {
+            if (event.origin !== window.location.origin) return;
+            const data = event.data as {
+                source?: string;
+                type?: string;
+                code?: string;
+                figureId?: string | null;
+            } | null;
+            if (
+                data?.source !== "electroBlockly" ||
+                data.type !== EB_PLUGIN_SET_CODE ||
+                typeof data.code !== "string"
+            ) {
+                return;
+            }
+            const targetId =
+                (typeof data.figureId === "string" && data.figureId) ||
+                lastFigureId ||
+                resolvePrimaryMcu()?.getId();
+            if (!targetId) return;
+            const figure = listMcuFigures().find((f) => String(f.getId()) === String(targetId));
+            if (!figure) return;
+            figure.setSketch(data.code);
+            lastFigureId = String(targetId);
+            setStatusKey("web.ebCodeApplied", { board: figure.getComponentInfo().name });
+        },
+        { signal },
+    );
 
     pushEbBtn?.addEventListener(
         "click",
@@ -754,8 +646,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
             try {
                 postConfigToElectroBlockly(payload);
                 requestCodeFromElectroBlockly(payload.figureId);
-                lastEditedFigureId = payload.figureId;
-                lastEditedBoardName = payload.boardName;
+                lastFigureId = payload.figureId;
                 setStatusKey("web.pushToEblocklyOk", {
                     board: payload.boardName,
                     pins: payload.connectedPins.length,
@@ -767,185 +658,7 @@ export function setupSimulation(hackCable: HackCable, signal: AbortSignal): () =
         { signal },
     );
 
-    const onEditCodeDraw2d = (_emitter: unknown, payload: { figure?: ComponentFigure }) => {
-        const figure = payload?.figure;
-        if (figure instanceof ComponentFigure) openCodeFor(figure);
-    };
-
-    const onEditCodeDom = (ev: Event) => {
-        const figure = (ev as CustomEvent<{ figure?: ComponentFigure }>).detail?.figure;
-        if (figure instanceof ComponentFigure) openCodeFor(figure);
-    };
-
-    hackCable.editor.canvas.on("figure:editCode", onEditCodeDraw2d);
-    document.addEventListener("hackcable:edit-mcu-code", onEditCodeDom);
-
-    loadFwBtn?.addEventListener("click", () => {
-        if (loadFwInput instanceof HTMLInputElement) loadFwInput.click();
-    }, { signal });
-
-    loadFwInput?.addEventListener("change", () => {
-        void (async () => {
-            if (!(loadFwInput instanceof HTMLInputElement)) return;
-            const file = loadFwInput.files?.[0];
-            loadFwInput.value = "";
-            if (!file) return;
-            if (sim.listBoards().length === 0) {
-                setStatusKey("web.simNoMcu", undefined, true);
-                return;
-            }
-            try {
-                const loaded = await sim.loadFirmwareFile(file);
-                setStatusKey("web.simFirmwareOk", { board: loaded.boardName, kind: FIRMWARE_LABELS[loaded.kind] });
-            } catch (e) {
-                setStatusRaw(
-                    e instanceof Error ? e.message : t("web.simFirmwareFailed"),
-                    true,
-                );
-            }
-            refreshButtons();
-        })();
-    }, { signal });
-
-    compileBtn.addEventListener("click", () => {
-        void (async () => {
-            compileBtn.setAttribute("disabled", "true");
-            try {
-                const outcome = await sim.compileAll(({ boardName, index, total }) => {
-                    setStatusKey("web.simCompilingBoard", { board: `${boardName} (${index + 1}/${total})` });
-                });
-                if (outcome.status === "noBoard") {
-                    setStatusKey("web.simNoMcu", undefined, true);
-                } else if (outcome.status === "rp2040Only") {
-                    setStatusKey("web.simCompilePicoHint", undefined, true);
-                } else {
-                    const errors = outcome.reports
-                        .filter((report) => !report.ok || report.message)
-                        .map((report) => `${report.boardName}: ${report.message || t("web.simCompileFailed")}`);
-                    if (outcome.okCount === 0) {
-                        setStatusRaw(errors.join(" · ") || t("web.simCompileFailed"), true);
-                    } else if (outcome.failCount === 0) {
-                        setStatusKey("web.simCompileOkMulti", { count: outcome.okCount });
-                    } else {
-                        const partial = t("web.simCompilePartial", { ok: outcome.okCount, fail: outcome.failCount });
-                        setStatusRaw(errors.length ? `${partial} — ${errors[0]}` : partial, true);
-                    }
-                }
-            } finally {
-                compileBtn.removeAttribute("disabled");
-                refreshButtons();
-            }
-        })();
-    }, { signal });
-
-    runBtn.addEventListener("click", () => {
-        try {
-            sim.run();
-            running = true;
-            setStatusKey("web.simRunningMulti", { count: sim.activeBoardCount });
-        } catch (e) {
-            setStatusRaw(e instanceof Error ? e.message : t("web.simRunFailed"), true);
-            running = false;
-        }
-        refreshButtons();
-    }, { signal });
-
-    pauseBtn.addEventListener("click", () => {
-        if (!running) return;
-        setStatusKey(sim.togglePause() ? "web.simPaused" : "web.simRunning");
-        refreshButtons();
-    }, { signal });
-
-    stepBtn?.addEventListener("click", () => {
-        try {
-            sim.step(1);
-            running = true;
-            setStatusKey("web.simStepped", { ms: 1 });
-        } catch (e) {
-            setStatusRaw(e instanceof Error ? e.message : t("web.simRunFailed"), true);
-        }
-        refreshButtons();
-    }, { signal });
-
-    pinsBtn?.addEventListener("click", () => {
-        pinsVisible = !pinsVisible;
-        pinPanel.setVisible(pinsVisible);
-        refreshButtons();
-    }, { signal });
-
-    probeBtn?.addEventListener("click", () => {
-        probeVisible = !probeVisible;
-        probePanel.setVisible(probeVisible);
-        refreshButtons();
-    }, { signal });
-
-    serialBtn?.addEventListener("click", () => {
-        serialVisible = !serialVisible;
-        serialPanel.setVisible(serialVisible);
-        refreshButtons();
-    }, { signal });
-
-    document.addEventListener("hackcable:sim-pins-closed", () => {
-        pinsVisible = false;
-        refreshButtons();
-    }, { signal });
-
-    document.addEventListener("hackcable:sim-probe-closed", () => {
-        probeVisible = false;
-        refreshButtons();
-    }, { signal });
-
-    document.addEventListener("hackcable:sim-serial-closed", () => {
-        serialVisible = false;
-        refreshButtons();
-    }, { signal });
-
-    // Faute pédagogique (LED sans R, court-circuit…) → barre de statut.
-    const unsubFault = hackCable.emulatorManager.events.on(
-        "fault",
-        (payload: { message?: string; code?: string }) => {
-            const msg = (payload.message ?? payload.code ?? "").trim();
-            if (msg) setStatusRaw(msg, true);
-        },
-    );
-    signal.addEventListener("abort", () => unsubFault(), { once: true });
-
-    stopBtn.addEventListener("click", () => {
-        sim.stop();
-        running = false;
-        setStatusKey("web.simStopped");
-        refreshButtons();
-    }, { signal });
-
-    signal.addEventListener("abort", () => {
-        sim.stop();
-        hackCable.editor.canvas.off("figure:editCode", onEditCodeDraw2d);
-        document.removeEventListener("hackcable:edit-mcu-code", onEditCodeDom);
-        codeDialog.destroy();
-    });
-
-    void (async () => {
-        const mode = parseUrlDemoOptions().worker ?? false;
-        if (!mode) return;
-        const host = await connectOptionalSimWorker(mode, signal);
-        if (!host) {
-            setStatusKey("web.simWorkerFailed", undefined, true);
-            return;
-        }
-        const unmirror = attachWorkerFirmwareMirror(hackCable, host);
-        signal.addEventListener("abort", unmirror, { once: true });
-        setStatusKey(host.exclusive ? "web.simWorkerExclusive" : "web.simWorkerReady");
-    })();
-
-    refreshButtons();
-    return () => {
-        codeDialog.refreshI18n();
-        pinPanel.refreshI18n();
-        probePanel.refreshI18n();
-        serialPanel.refreshI18n();
-        paintStatus();
-        refreshButtons();
-    };
+    return paintStatus;
 }
 
 export type { HackCableLanguage };

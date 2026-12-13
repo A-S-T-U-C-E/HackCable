@@ -55,9 +55,8 @@ Démo en ligne : [a-s-t-u-c-e.github.io/HackCable](https://a-s-t-u-c-e.github.io
 | --- | --- |
 | Monter l’app / API publique | `src/main.ts` → classe `HackCable` |
 | Canvas + zoom + sauvegarde | `src/editor/editor.ts`, `src/editor/canvas.ts` |
-| Faire tourner le MCU en logiciel | dépôt **LibreCircuit** (`npm run sync:librecircuit`) ; pont vers le plan : `src/emulator/simulation-bridge.ts` |
-| Oscillo, série de simu, worker | `web/sim-probe-panel.ts`, `sim-serial-panel.ts`, `sim.worker.ts`, `sim-worker-host.ts` |
-| API pour un IDE (run / stop…) | [simulation-api.md](simulation-api.md) |
+| Simulation MCU (LibreCircuit, compile, run) | branche `feature/simulation` (absente de `main`) |
+| Export Wokwi / Velxio | `src/editor/sim-circuit-export.ts` |
 | Embarquer dans electroBlockly | `web/eb-host.ts` |
 | Raccourcis clavier (utilisateur) | [keyboard-shortcuts.md](keyboard-shortcuts.md) + `src/editor/canvas-context-menu.ts`, `web/demo-handlers.ts` |
 | Composant sur le plan | `src/editor/component-figure.ts` |
@@ -122,7 +121,6 @@ connection-router.ts           ← Manhattan interactif + ponts (défaut)
 - [Architecture](architecture.md)
 - [Copyleft / AGPL](COPYLEFT.md)
 - [API broches MCU](mcu-pin-api.md)
-- [API simulation hôte](simulation-api.md) (`pushSketch`, run/stop)
 - [Référence API générée](api-reference.md) (`npm run docs`)
 - [Routeurs de fils](wire-routers.md)
 - [Démos vidéo](demo/README.md)

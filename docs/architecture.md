@@ -1,15 +1,12 @@
 # Architecture HackCable (aperçu)
 
-HackCable est la **couche application** (éditeur draw2d + UI). Le **noyau de simulation** vit dans le dépôt voisin [LibreCircuit](https://github.com/A-S-T-U-C-E/LibreCircuit) (`librecircuit`).
+HackCable est un **éditeur de câblage** (draw2d + UI). Sur `main`, il n’embarque pas de simulation : le moteur LibreCircuit, le bridge GPIO et l’UI Compiler / Exécuter vivent sur la branche `feature/simulation`.
 
 ```
-LibreCircuit (npm: librecircuit)
-        │
-        ▼
 ┌─────────────────────────────────────────────┐
 │  HackCable (cette appli)                    │
 │  web/  → HackCable.create() + UI toolbar    │
-│  src/main.ts — catalogue + editor + bridge  │
+│  src/main.ts — catalogue + editor + API     │
 └───────┬─────────────────────┬───────────────┘
         │                     │
 ┌───────▼────────┐   ┌────────▼───────────────┐
@@ -33,29 +30,9 @@ Pièces utilisateur (profs) : contrat JSON + 7 profils — voir [user-parts.md](
 3. Sur `connect` / `disconnect`, `McuPinTableStore` invalide son cache.
 4. Un logiciel tiers appelle `hackCable.getMcuPinConnectionTable()`.
 
-## Simulation AVR
+## Simulation
 
-1. **Socle (LibreCircuit)** — `EmulatorManager`, `AVRRunner`, HEX via LibrEduc (`compileToHex`) **ou** injecté (`loadBoardHex`), snapshots GPIO
-2. **Bridge (HackCable)** — `SimulationBridge` : GPIO/ADC → overlays Wokwi sur le canvas draw2d (détail ci-dessous)
-3. **API hôte** — `pushSketch` / `runSimulation` / … (voir [simulation-api.md](simulation-api.md))
-4. **UI démo** — Compiler / Exécuter / Pause / Pas / Stop ; panneau Broches
-
-### Structure du bridge (`src/emulator/bridge/`)
-
-| Fichier | Rôle |
-| --- | --- |
-| `mcu-drive.ts` | `McuDrive` : seule porte vers un runner (AVR ou RP2040) — niveaux, entrées, ADC, bus I²C / SPI |
-| `binding.ts` | Contrat `DeviceBinding` (attach / detach / onPinChange / poll / reset), `BindingStore`, `PersistentDeviceState` |
-| `adapters.ts` | Une entrée par clé Wokwi (+ profils Perso) → crée ou complète la liaison |
-| `collect.ts` | Parcourt la table MCU (résistances traversées) et appelle les adaptateurs |
-| `devices/*.ts` | Familles : sorties, entrées, I²C, SPI, capteurs temporisés, multi-broches |
-| `faults.ts` / `netlist.ts` / `wheel-control.ts` | Défauts pédagogiques, netlist LibreCircuit, réglage molette |
-
-`SimulationBridge` ne fait qu’orchestrer : reconstruire au recâblage, router `onGpio` / `onRpGpio` vers les liaisons de la carte, appeler `poll()` toutes les 50 ms. Ajouter un composant = une classe dans `devices/` + une ligne dans `adapters.ts`.
-
-L’image microSD et l’heure DS1307 vivent dans `PersistentDeviceState` : elles survivent au recâblage et au stop / run.
-
-**Compile offline / flash carte** : pas dans LibreCircuit ni HackCable — rôle de **BDuino** desktop (arduino-cli). L’hôte peut aussi injecter un HEX.
+Pas sur `main`. Pour faire tourner un schéma : exporter vers Wokwi (`diagram.json`) ou Velxio (`.vlx`) depuis la barre d’outils, ou utiliser la branche `feature/simulation`.
 
 ## Catalogue : registre et sources
 
@@ -94,13 +71,12 @@ Fichier utilisateur : extension `.hackcable` (JSON).
 
 | Accès | Rôle |
 | --- | --- |
-| `hc.simulation` | Cartes, sketchs, `compileAll`, `loadFirmwareFile` (cible et format choisis), run / pause / pas, série, sondes, microSD |
-| `hc.pins` | Table des broches MCU, statut, `onChange`, schéma et netlist (type de pièce = clé stable) |
+| `hc.pins` | Table des broches MCU, statut, `onChange` |
 | `hc.project` | `save`, `load(raw, mode)`, `openText(text, chooseMode)` → `invalidJson` / `invalidShape` / `cancelled` / `loaded` |
 | `hc.userParts` | Liste, `save`, `import`, `remove`, `export`, éditeur branché par l’hôte |
-| `hc.events` | `simulation:state`, `firmware:loaded`, `project:loaded`, `userParts:changed`, `language:changed` |
+| `hc.events` | `project:loaded`, `userParts:changed`, `language:changed` |
 
-Les méthodes historiques (`runSimulation`, `pushSketch`, `getMcuPinConnectionTable`…) restent et délèguent. `emulatorManager` / `simulationBridge` restent exposés pour le bas niveau (worker).
+Les méthodes historiques (`saveProject`, `getMcuPinConnectionTable`…) restent et délèguent.
 
 Les recherches DOM passent par la racine de l’instance (`mountDiv`, ou `canvas.root`). Seul l’id `hackCable-canvas` reste global (contrainte draw2d) : une instance par page.
 
@@ -122,5 +98,4 @@ Créateur Perso : modèle `UserPartDraft` (`src/user-parts/draft.ts`, sans DOM, 
 
 ## Licence
 
-AGPL-3.0-or-later — voir `LICENSE`, `NOTICE` et [COPYLEFT.md](COPYLEFT.md).  
-LibreCircuit est sous la même licence (dépôt séparé).
+AGPL-3.0-or-later — voir `LICENSE`, `NOTICE` et [COPYLEFT.md](COPYLEFT.md).
