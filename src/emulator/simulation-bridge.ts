@@ -12,7 +12,7 @@
  * - Relayer l’état poussé par le worker (mode `?worker=exclusive`)
  */
 import type { AvrGpioPortName, EmulatorManager, Netlist, SimBoardPinSnapshot, WorkerDeviceState } from "librecircuit";
-import { isWokwiComponent } from "../components/catalog-types";
+import { isFritzingComponent, isWokwiComponent } from "../components/catalog-types";
 import type { Editor } from "../editor/editor";
 import { ComponentFigure } from "../editor/component-figure";
 import { isMicrocontrollerBoard } from "../panels/component";
@@ -27,6 +27,8 @@ import {
 } from "./bridge/binding";
 import { BindingCollector } from "./bridge/collect";
 import { emitRailBudgetFaults, emitRailShortFaults } from "./bridge/faults";
+import { resolveFritzingSim } from "./bridge/fritzing-sim";
+import { attachFritzingSurface, fritzingNeedsHitTarget } from "./bridge/fritzing-surface";
 import type { PinChange } from "./bridge/mcu-drive";
 import { buildEditorNetlist } from "./bridge/netlist";
 import { SdCardBinding } from "./bridge/devices/spi";
@@ -233,11 +235,23 @@ export class SimulationBridge {
         }
     }
 
-    /** Clics / molette autorisés uniquement sur les overlays d’entrée. */
+    /**
+     * Clics / molette autorisés sur les overlays d’entrée.
+     * Pour Fritzing : pose aussi le cadran ± dès le run, même si le fil ADC n’est pas encore tiré.
+     */
     private markHitTargets(figures: readonly unknown[]): void {
         const hitIds = new Set(this.bindings.all().filter((b) => b.hitTarget).map((b) => b.figureId));
         for (const fig of figures) {
-            if (fig instanceof ComponentFigure) fig.setSimulationHitTarget(hitIds.has(String(fig.getId())));
+            if (!(fig instanceof ComponentFigure)) continue;
+            const info = fig.getComponentInfo();
+            if (isFritzingComponent(info)) {
+                const profile = resolveFritzingSim(info);
+                if (profile) {
+                    attachFritzingSurface(fig.getOverlayElement(), profile);
+                    if (fritzingNeedsHitTarget(profile.kind)) hitIds.add(String(fig.getId()));
+                }
+            }
+            fig.setSimulationHitTarget(hitIds.has(String(fig.getId())));
         }
     }
 

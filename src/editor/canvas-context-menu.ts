@@ -24,6 +24,11 @@ import {
     getConnectionWireLabel,
     removeConnectionWireLabel,
 } from "./connection-label";
+import {
+    getConnectionWireColor,
+    setConnectionWireColor,
+    WIRE_COLOR_PALETTE,
+} from "./connection-color";
 import { downloadWorkspaceSvg } from "./workspace-export";
 import { ResistorElement } from "@wokwi/elements";
 import { tr } from "../ui/i18n/translate";
@@ -45,6 +50,7 @@ export const CTX_SHORTCUTS = {
     removeSegment: "x",
     code: "c",
     resistance: "o",
+    wireColor: "w",
 } as const;
 
 function isResistorFigure(figure: ComponentFigure): boolean {
@@ -128,6 +134,8 @@ type CtxAction = {
     shortcut: string;
     disabled?: boolean;
     run: () => void;
+    /** Palette de couleurs de fil (rendu spécial dans le menu). */
+    wireColors?: boolean;
 };
 
 /**
@@ -163,17 +171,19 @@ function buildContextActions(
                 shortcut: CTX_SHORTCUTS.code,
                 run: () => {
                     canvas.setCurrentSelection?.(onComponent);
-                    // draw2d : API = fireEvent (pas fire)
+                    // Un seul canal : le double envoi (draw2d + DOM) ouvrait deux panneaux.
                     const host = canvas as {
                         fireEvent?: (event: string, args?: unknown) => void;
                     };
-                    host.fireEvent?.("figure:editCode", { figure: onComponent });
-                    // Secours DOM (si l’écouteur draw2d n’est pas encore branché)
-                    document.dispatchEvent(
-                        new CustomEvent("hackcable:edit-mcu-code", {
-                            detail: { figure: onComponent },
-                        }),
-                    );
+                    if (typeof host.fireEvent === "function") {
+                        host.fireEvent("figure:editCode", { figure: onComponent });
+                    } else {
+                        document.dispatchEvent(
+                            new CustomEvent("hackcable:edit-mcu-code", {
+                                detail: { figure: onComponent },
+                            }),
+                        );
+                    }
                 },
             });
         }
@@ -221,6 +231,19 @@ function buildContextActions(
             label: tr("web.ctxDeleteConnection"),
             shortcut: CTX_SHORTCUTS.delete,
             run: () => deleteFigureWithUndo(onConnection),
+        });
+
+        actions.push({
+            id: "wireColor",
+            label: tr("web.ctxWireColor"),
+            shortcut: CTX_SHORTCUTS.wireColor,
+            wireColors: true,
+            run: () => {
+                const current = getConnectionWireColor(onConnection);
+                const index = WIRE_COLOR_PALETTE.findIndex((swatch) => swatch.hex === current);
+                const next = WIRE_COLOR_PALETTE[(index + 1) % WIRE_COLOR_PALETTE.length]!;
+                setConnectionWireColor(onConnection, next.hex);
+            },
         });
 
         const hasLabel = Boolean(getConnectionWireLabel(onConnection));
@@ -407,7 +430,35 @@ export function setupDraw2dContextMenu(canvas: any): () => void {
         openActions = actions;
         menu.innerHTML = "";
 
+        const removable = resolveRemovable(figure);
+        const colorTarget = removable?.kind === "connection" ? removable.target : figure;
+
         for (const action of actions) {
+            if (action.wireColors) {
+                const current = getConnectionWireColor(colorTarget);
+                const row = document.createElement("div");
+                row.className = "hackCable-ctx-menu-colors";
+                row.setAttribute("role", "group");
+                row.setAttribute("aria-label", action.label);
+                for (const swatch of WIRE_COLOR_PALETTE) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "hackCable-ctx-menu-swatch";
+                    btn.style.background = swatch.hex;
+                    btn.title = tr(`web.wireColor.${swatch.id}`);
+                    btn.setAttribute("aria-label", btn.title);
+                    btn.setAttribute("aria-pressed", String(current === swatch.hex));
+                    if (current === swatch.hex) btn.classList.add("is-active");
+                    btn.addEventListener("click", () => {
+                        setConnectionWireColor(colorTarget, swatch.hex);
+                        hide();
+                    });
+                    row.appendChild(btn);
+                }
+                menu.appendChild(row);
+                continue;
+            }
+
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "hackCable-ctx-menu-item";

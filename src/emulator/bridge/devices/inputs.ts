@@ -3,7 +3,7 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Entrées : boutons, interrupteurs, DIP, capteurs cliquables, potentiomètres, capteurs AO.
+ * @file Entrées : boutons, interrupteurs, DIP, capteurs cliquables, encodeurs, potentiomètres, capteurs AO.
  */
 import { luxToSensorVolts, normalizedToAdcVolts, temperatureToSensorVolts } from "librecircuit";
 import { BaseBinding, type BridgeServices, type DeviceBinding, type WorkerInputSink } from "../binding";
@@ -104,7 +104,79 @@ export class DigitalInput extends BaseBinding implements DeviceBinding {
     }
 }
 
-export type AnalogInputMode = "pot" | "joystick-x" | "joystick-y" | "lux" | "sensor" | "ntc";
+/** Niveaux (A, B) d’un cran, sens horaire : A descend avant B (KY-040, pull-up au repos). */
+const QUADRATURE: ReadonlyArray<readonly [boolean, boolean]> = [[true, true], [false, true], [false, false], [true, false]];
+
+/**
+ * Encodeur incrémental : `rotate-cw` / `rotate-ccw` sur l’overlay → séquence de Gray sur A / B,
+ * un quart de cycle par rafraîchissement (~50 ms) pour qu’un sketch en scrutation voie chaque front.
+ */
+export class QuadratureEncoder extends BaseBinding implements DeviceBinding {
+    readonly hitTarget = true;
+    a: McuPinRef | undefined;
+    b: McuPinRef | undefined;
+    private phase = 0;
+    private pendingQuarters = 0;
+    private cleanups: Array<() => void> = [];
+
+    constructor(services: BridgeServices, mcu: McuDrive, figureId: string, private readonly element: HTMLElement) {
+        super(services, mcu, figureId);
+    }
+
+    attach(): void {
+        const listen = (type: string, quarters: number) => {
+            const handler = () => {
+                this.pendingQuarters += quarters;
+            };
+            this.element.addEventListener(type, handler);
+            this.cleanups.push(() => this.element.removeEventListener(type, handler));
+        };
+        listen("rotate-cw", 4);
+        listen("rotate-ccw", -4);
+        this.drive();
+    }
+
+    detach(): void {
+        for (const off of this.cleanups) off();
+        this.cleanups = [];
+    }
+
+    poll(): void {
+        if (this.pendingQuarters !== 0) {
+            const step = Math.sign(this.pendingQuarters);
+            this.phase = (this.phase + step + 4) % 4;
+            this.pendingQuarters -= step;
+        }
+        this.drive();
+    }
+
+    mirrorInput(sink: WorkerInputSink): void {
+        const [levelA, levelB] = QUADRATURE[this.phase]!;
+        for (const [ref, level] of [[this.a, levelA], [this.b, levelB]] as const) {
+            if (!ref) continue;
+            if (isAvrPin(ref)) sink.setGpio(this.mcu.figureId, ref.port, ref.bit, level);
+            else sink.setRpGpio(this.mcu.figureId, ref.gpio, level);
+        }
+    }
+
+    reset(): void {
+        this.phase = 0;
+        this.pendingQuarters = 0;
+    }
+
+    private drive(): void {
+        const [levelA, levelB] = QUADRATURE[this.phase]!;
+        if (this.a) this.mcu.setInput(this.a, levelA);
+        if (this.b) this.mcu.setInput(this.b, levelB);
+    }
+}
+
+export type AnalogInputMode = "pot" | "joystick-x" | "joystick-y" | "lux" | "sensor" | "ntc" | "tmp36";
+
+/** TMP36 / LM35 : 10 mV/°C, 500 mV à 0 °C (fiche Analog Devices). */
+function tmp36Volts(celsius: number): number {
+    return clamp(0.5 + 0.01 * celsius, 0, 5);
+}
 
 type AnalogOverlay = {
     value?: number;
@@ -132,18 +204,20 @@ export class AnalogInput extends BaseBinding implements DeviceBinding {
     }
 
     attach(): void {
-        if (this.mode !== "lux" && this.mode !== "sensor" && this.mode !== "ntc") return;
-        const ntc = this.mode === "ntc";
-        const title = ntc ? "Molette : température NTC (°C)" : "Molette : intensité capteur";
+        if (this.mode !== "lux" && this.mode !== "sensor" && this.mode !== "ntc" && this.mode !== "tmp36") return;
+        const thermal = this.mode === "ntc" || this.mode === "tmp36";
+        const title = thermal
+            ? (this.mode === "tmp36" ? "Molette : température TMP36 (°C)" : "Molette : température NTC (°C)")
+            : "Molette : intensité capteur";
         this.unwheel = wheelControl(this.element, title, (direction) => {
             const el = this.element as AnalogOverlay;
-            const min = Number(el.min ?? (ntc ? -10 : 0));
-            const max = Number(el.max ?? (ntc ? 50 : 100));
+            const min = Number(el.min ?? (this.mode === "tmp36" ? -40 : thermal ? -10 : 0));
+            const max = Number(el.max ?? (this.mode === "tmp36" ? 125 : thermal ? 50 : 100));
             const step = (max - min) / 20 || 1;
-            const current = Number(ntc ? (el.temperature ?? el.value ?? 25) : (el.value ?? (min + max) / 2));
+            const current = Number(thermal ? (el.temperature ?? el.value ?? 25) : (el.value ?? (min + max) / 2));
             const next = clamp(current + direction * step, min, max);
             el.value = next;
-            if (ntc) el.temperature = next;
+            if (thermal) el.temperature = next;
         });
     }
 
@@ -164,6 +238,9 @@ export class AnalogInput extends BaseBinding implements DeviceBinding {
         const el = this.element as AnalogOverlay;
         if (this.mode === "joystick-x") return clamp(Number(el.xValue ?? 0.5) * 5, 0, 5);
         if (this.mode === "joystick-y") return clamp(Number(el.yValue ?? 0.5) * 5, 0, 5);
+        if (this.mode === "tmp36") {
+            return tmp36Volts(Number(el.temperature ?? el.value ?? 25));
+        }
         if (this.mode === "ntc") {
             const t = Number(el.temperature ?? el.value ?? 25);
             return temperatureToSensorVolts(t, Number(el.min ?? -10), Number(el.max ?? 50));

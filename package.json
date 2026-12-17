@@ -27,6 +27,7 @@
     "docs:watch": "node --watch-path=src scripts/generate-docs.mjs",
     "export:composants": "node scripts/export-composants.mjs",
     "export:mapping": "node scripts/export-mapping-table.mjs",
+    "measure:sim": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measure-sim-coverage.mjs",
     "compare:composants-blocs": "node scripts/compare-composants-blocs.mjs"
   },
   "exports": {

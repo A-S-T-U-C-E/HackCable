@@ -34,6 +34,8 @@ export type WiringData = {
     targetPortName: string;
     /** Texte du label sur le fil (optionnel). */
     label?: string;
+    /** Couleur du fil `#rrggbb` (optionnel ; défaut bleu éditeur). */
+    color?: string;
 };
 
 /** Définition de pièce embarquée (format propre à la source, ex. `UserPartDefinition`). */
@@ -84,7 +86,7 @@ function parseFigure(raw: unknown): FigureData | null {
 
 function parseWire(raw: unknown): WiringData | null {
     if (!isRecord(raw)) return null;
-    const { svgPath, fromFigure, fromPortName, targetFigure, targetPortName, label } = raw;
+    const { svgPath, fromFigure, fromPortName, targetFigure, targetPortName, label, color } = raw;
     if (
         typeof fromFigure !== "string"
         || typeof fromPortName !== "string"
@@ -93,6 +95,9 @@ function parseWire(raw: unknown): WiringData | null {
     ) {
         return null;
     }
+    const colorHex = typeof color === "string" && /^#?[0-9a-fA-F]{3,8}$/.test(color.trim())
+        ? (color.trim().startsWith("#") ? color.trim() : `#${color.trim()}`)
+        : undefined;
     return {
         svgPath: svgPath as string,
         fromFigure,
@@ -100,6 +105,7 @@ function parseWire(raw: unknown): WiringData | null {
         targetFigure,
         targetPortName,
         ...(typeof label === "string" && label ? { label } : {}),
+        ...(colorHex ? { color: colorHex } : {}),
     };
 }
 

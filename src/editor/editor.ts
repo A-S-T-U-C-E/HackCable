@@ -29,6 +29,7 @@ import {
 import { Canvas } from "./canvas";
 import { ComponentFigure } from "./component-figure";
 import { addConnectionWireLabel } from "./connection-label";
+import { setConnectionWireColor } from "./connection-color";
 import { createWiringConnection, markConnectionUserRouted } from "./connection-router";
 import {
     asMcuPinWatchCanvas,
@@ -356,6 +357,7 @@ export class Editor {
         con.setTarget(targetPort);
         con.setVertices(data.svgPath);
         markConnectionUserRouted(con);
+        if (data.color) setConnectionWireColor(con, data.color);
         this._canvas.add(con);
         if (data.label) {
             addConnectionWireLabel(con, data.label, { startEdit: false });

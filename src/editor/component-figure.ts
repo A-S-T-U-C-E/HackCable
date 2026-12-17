@@ -27,6 +27,8 @@ import { resolvePortConnectionDirection } from "./port-connection-direction";
 import { getConnectionWireLabelText } from "./connection-label";
 import { rotationAwareAntSelectionPolicy } from "./rotation-aware-selection-policy";
 import { css } from "../utils/dom";
+import { DEFAULT_WIRE_COLOR, getConnectionWireColor } from "./connection-color";
+import { hidePinTooltip, showPinTooltip } from "./pin-tooltip";
 import type { Port } from "draw2d-types";
 import { DEFAULT_MCU_SKETCH } from "librecircuit";
 import type { FigureData, WiringData } from "../persistence/project-format";
@@ -45,7 +47,10 @@ type HybridDraw2dPort = Port & {
     getDiameter?: () => number;
     getWidth?: () => number;
     getConnectionDirection?: (peerPort?: unknown) => number;
-    on(event: "connect" | "disconnect", handler: () => void): void;
+    getParent(): unknown;
+    getAbsoluteX(): number;
+    getAbsoluteY(): number;
+    on(event: "connect" | "disconnect" | "mouseenter" | "mouseleave" | "dragstart", handler: () => void): void;
 };
 
 /**
@@ -65,6 +70,13 @@ function wireHybridPort(port: HybridDraw2dPort, diameter: number, alpha = 0.8): 
     port.setCoronaWidth(coronaForDiameter(diameter));
     port.on("connect", () => port.setVisible(false));
     port.on("disconnect", () => port.setVisible(true));
+    port.on("mouseenter", () => {
+        const figure = port.getParent() as unknown as ComponentFigure;
+        const pinKey = String(port.getLocator().portId ?? "");
+        showPinTooltip(port, componentRegistry.pinLabel(figure.getComponentInfo(), pinKey));
+    });
+    port.on("mouseleave", hidePinTooltip);
+    port.on("dragstart", hidePinTooltip);
     // Bord le plus proche (pas le bug draw2d « intérieur → haut/bas »).
     port.getConnectionDirection = () => resolvePortConnectionDirection(port);
 }
@@ -139,7 +151,10 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
             }
         });
 
-        this.on("removed", () => this.overlay.remove());
+        this.on("removed", () => {
+            this.overlay.remove();
+            hidePinTooltip();
+        });
         this.on("move", (_emitter: unknown, event: { x: number; y: number }) => {
             this.syncOverlayLayout(event.x, event.y);
         });
@@ -394,6 +409,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
             for (const connection of sourcePort.getConnections().data) {
                 if (connection.sourcePort !== sourcePort) continue;
                 const labelText = getConnectionWireLabelText(connection);
+                const color = getConnectionWireColor(connection);
                 wiringData.push({
                     svgPath: connection.getVertices().data,
                     fromFigure: this.getId(),
@@ -401,6 +417,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
                     targetFigure: connection.getTarget().getParent().getId(),
                     targetPortName: connection.getTarget().getLocator().portId,
                     ...(labelText ? { label: labelText } : {}),
+                    ...(color !== DEFAULT_WIRE_COLOR ? { color } : {}),
                 });
             }
         }

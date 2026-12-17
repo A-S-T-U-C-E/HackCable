@@ -84,8 +84,12 @@ export type Endpoint = {
     figureId: string;
     info: CatalogComponentInfo;
     overlay: HTMLElement;
-    /** Pastille côté pièce, en majuscules. */
+    /** Pastille côté pièce, en majuscules (nom attendu par l’adaptateur). */
     pin: string;
+    /** Clé brute de la pastille dans la netlist. */
+    port: string;
+    /** Clé netlist d’une autre broche de la pièce, nommée comme `pin` (pièces à pastilles renommées). */
+    portOf?: (pin: string) => string | undefined;
 };
 
 /** Socle commun : carte, figure et accès à l’overlay courant. */
