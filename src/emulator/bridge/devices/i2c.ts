@@ -3,10 +3,11 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Périphériques I²C : LCD (PCF8574), SSD1306, PCA9685, DS1307, MPU6050.
+ * @file Périphériques I²C : LCD (PCF8574), SSD1306, PCA9685, DS1307, MPU6050, EEPROM 24Cxx.
  */
 import {
     Ds1307Device,
+    type Eeprom24cChip,
     I2cAddressAlias,
     Lcd1602I2cDevice,
     lcdI2cAliasAddress,
@@ -41,6 +42,14 @@ abstract class I2cBinding<D extends I2cDevice> extends BaseBinding implements De
     detach(): void {
         this.mcu.detachI2c(this.device.address);
         for (const alias of this.aliases) this.mcu.detachI2c(alias.address);
+    }
+}
+
+/** EEPROM 24Cxx : un esclave par bloc (0x50…0x57), mémoire conservée entre les reconstructions. */
+export class Eeprom24cBinding extends I2cBinding<I2cDevice> {
+    constructor(services: BridgeServices, mcu: McuDrive, figureId: string, chip: Eeprom24cChip, baseAddress: number) {
+        const [first, ...blocks] = chip.devices(baseAddress);
+        super(services, mcu, figureId, first!, blocks);
     }
 }
 

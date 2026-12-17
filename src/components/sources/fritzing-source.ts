@@ -6,7 +6,9 @@
  * @file Adaptateur de la source Fritzing (SVG breadboard + métadonnées FZP en cache).
  */
 import { fritzingDisplaySizeFromInches } from "../../editor/coordinate-port-locator";
-import { filterFritzingDuplicatesOfWokwi } from "../../panels/catalog-dedupe";
+import { attachFritzingSurface } from "../../emulator/bridge/fritzing-surface";
+import { resolveFritzingSim } from "../../emulator/bridge/fritzing-sim";
+import { filterFritzingCatalog } from "../../panels/catalog-dedupe";
 import { getStoredFritzingComponents } from "../../panels/fritzing-catalog-storage";
 import {
     applySvgDisplaySize,
@@ -64,7 +66,12 @@ class FritzingView implements ComponentView {
         const physical = resolveSvgPhysicalInches(svgText);
         const { width, height } = fritzingDisplaySizeFromInches(physical.widthInches, physical.heightInches);
 
-        this.element.innerHTML = svgText;
+        // Ne pas tout vider : un cadran ± déjà posé par la sim doit survivre au chargement SVG.
+        const keep = [...this.element.childNodes].filter((node) => !(node instanceof SVGElement));
+        this.element.replaceChildren();
+        this.element.insertAdjacentHTML("afterbegin", svgText);
+        for (const node of keep) this.element.append(node);
+
         const svg = this.element.querySelector("svg");
         if (!(svg instanceof SVGSVGElement)) return;
 
@@ -78,6 +85,9 @@ class FritzingView implements ComponentView {
         }
         host.relayout();
         host.notifyPortsReady();
+
+        const profile = resolveFritzingSim(this.info);
+        if (profile) attachFritzingSurface(this.element, profile);
     }
 }
 
@@ -102,7 +112,7 @@ export const fritzingSource: ComponentSourceAdapter<FritzingComponentInfo> = {
     source: "fritzing",
 
     /** Pièces en cache, sans celles déjà couvertes par un composant Wokwi. */
-    list: () => filterFritzingDuplicatesOfWokwi(getStoredFritzingComponents(), wokwiComponents()),
+    list: () => filterFritzingCatalog(getStoredFritzingComponents(), wokwiComponents()),
 
     refOf: (info) => ({ source: "fritzing", key: info.moduleId }),
 

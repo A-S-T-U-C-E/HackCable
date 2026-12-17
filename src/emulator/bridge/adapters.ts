@@ -6,9 +6,11 @@
  * @file Adaptateurs par famille : pièce du catalogue + pastille → liaison simulée.
  *
  * Wokwi : indexés par clé stable (`WokwiComponentInfo.key`). Pièces Perso : par profil.
+ * Fritzing : adaptateur Wokwi du comportement résolu par `fritzing-sim.ts`.
  */
 import {
     Ds1307Device,
+    Eeprom24cChip,
     findSeriesResistanceOhms,
     Ili9341SpiDevice,
     isPoweredNet,
@@ -17,10 +19,18 @@ import {
     SdCardSpiDevice,
     type Netlist,
 } from "librecircuit";
-import { isUserComponent, isWokwiComponent, type CatalogComponentInfo } from "../../components/catalog-types";
+import {
+    isFritzingComponent,
+    isUserComponent,
+    isWokwiComponent,
+    type CatalogComponentInfo,
+    type FritzingComponentInfo,
+} from "../../components/catalog-types";
 import type { Pca9685Element } from "../../panels/pca9685-element";
 import { resolveUserPartPinName } from "../../user-parts/validate";
 import { bindingKey, type BridgeServices, type Endpoint } from "./binding";
+import { resolveFritzingSim } from "./fritzing-sim";
+import { attachFritzingSurface } from "./fritzing-surface";
 import { isAvrPin, pinRefKey } from "./mcu-drive";
 import {
     biaxialCoilFromPin,
@@ -35,8 +45,8 @@ import {
     stepperCoilFromPin,
     unoDigitalPinNumber,
 } from "./pin-mapping";
-import { AnalogInput, DigitalInput, type AnalogInputMode } from "./devices/inputs";
-import { Ds1307Binding, LcdI2cBinding, Mpu6050Binding, OledBinding, Pca9685Binding } from "./devices/i2c";
+import { AnalogInput, DigitalInput, QuadratureEncoder, type AnalogInputMode } from "./devices/inputs";
+import { Ds1307Binding, Eeprom24cBinding, LcdI2cBinding, Mpu6050Binding, OledBinding, Pca9685Binding } from "./devices/i2c";
 import { KeypadBinding, ParallelLcdBinding, RelayBinding, StepperBinding } from "./devices/multi-pin";
 import {
     LedOutput,
@@ -68,12 +78,8 @@ type I2cHost = HTMLElement & { i2cAddress?: number };
 
 const I2C_PINS = ["SDA", "SCL"];
 
-function seriesOhms(services: BridgeServices, ep: Endpoint): number | undefined {
-    return services.netlist ? findSeriesResistanceOhms(services.netlist, ep.figureId, ep.pin) : undefined;
-}
-
 /** Figures reliées à un contact du relais (hors le relais lui-même). */
-function contactPeers(netlist: Netlist | undefined, relayId: string, pin: "NO1" | "NC1"): string[] {
+function contactPeers(netlist: Netlist | undefined, relayId: string, pin: string): string[] {
     if (!netlist) return [];
     return [...new Set(peersOf(netlist, { partId: relayId, pin }).map((ep) => ep.partId))].filter((id) => id !== relayId);
 }
@@ -110,9 +116,21 @@ function initRange(overlay: HTMLElement, min: number, max: number, value: number
 
 // —— Sorties ————————————————————————————————————————————————
 
+/** Résistance série côté anode ou côté cathode (le courant traverse les deux nets). */
+function ledSeriesOhms(s: BridgeServices, ep: Endpoint): number | undefined {
+    const netlist = s.netlist;
+    if (!netlist) return undefined;
+    const ports = new Set([ep.port, ep.portOf?.("A") ?? "A", ep.portOf?.("C") ?? "C"]);
+    for (const port of ports) {
+        const ohms = findSeriesResistanceOhms(netlist, ep.figureId, port);
+        if (ohms !== undefined) return ohms;
+    }
+    return undefined;
+}
+
 const bindLed: DeviceBinder = (ep, s) => {
     s.bindings.addOnce(bindingKey(ep, "led"), () =>
-        new LedOutput(s, ep.mcu, ep.figureId, ep.drive, ep.mcuPinKey, isCathodePin(ep.pin), seriesOhms(s, ep)));
+        new LedOutput(s, ep.mcu, ep.figureId, ep.drive, ep.mcuPinKey, isCathodePin(ep.pin), ledSeriesOhms(s, ep)));
 };
 
 const bindBuzzer: DeviceBinder = (ep, s) => {
@@ -144,7 +162,7 @@ const bindLedBar: DeviceBinder = (ep, s) => {
 const bindServo: DeviceBinder = (ep, s) => {
     if (ep.pin !== "PWM" || ep.mcu.family !== "avr") return;
     const powered = s.netlist
-        ? ["V+", "VCC", "VS"].some((pin) => isPoweredNet(s.netlist!, ep.figureId, pin))
+        ? ["V+", "VCC", "VS"].some((pin) => isPoweredNet(s.netlist!, ep.figureId, ep.portOf?.(pin) ?? pin))
         : true;
     s.bindings.addOnce(bindingKey(ep, "servo"), () =>
         new ServoOutput(s, ep.mcu, ep.figureId, unoDigitalPinNumber(ep.mcuPinKey) ?? 9, powered));
@@ -211,6 +229,15 @@ const bindDs1307: DeviceBinder = (ep, s) => {
     const address = resolveI2cAddress(ep.overlay as I2cHost, 0x68);
     const rtc = s.persistent.getOrCreate(ep.figureId, `ds1307@${address}`, () => new Ds1307Device(address));
     s.bindings.addOnce(bindingKey(ep, "ds1307"), () => new Ds1307Binding(s, ep.mcu, ep.figureId, rtc));
+};
+
+const bindEeprom24c: DeviceBinder = (ep, s) => {
+    if (!I2C_PINS.includes(ep.pin)) return;
+    const digits = Number(/24(?:aa|lc|c)0*(\d+)/i.exec(ep.info.name)?.[1] ?? 256);
+    const kbits = digits === 1025 ? 1024 : digits;
+    const address = resolveI2cAddress(ep.overlay as I2cHost, 0x50);
+    const chip = s.persistent.getOrCreate(ep.figureId, `eeprom24c@${address}`, () => new Eeprom24cChip(kbits));
+    s.bindings.addOnce(bindingKey(ep, "eeprom24c"), () => new Eeprom24cBinding(s, ep.mcu, ep.figureId, chip, address));
 };
 
 const bindMpu6050: DeviceBinder = (ep, s) => {
@@ -297,8 +324,8 @@ const bindRelay: DeviceBinder = (ep, s) => {
         s,
         ep.mcu,
         ep.figureId,
-        contactPeers(s.netlist, ep.figureId, "NO1"),
-        contactPeers(s.netlist, ep.figureId, "NC1"),
+        contactPeers(s.netlist, ep.figureId, ep.portOf?.("NO1") ?? "NO1"),
+        contactPeers(s.netlist, ep.figureId, ep.portOf?.("NC1") ?? "NC1"),
     ));
     if (ep.pin === "COIL1") relay.coil = ep.drive;
     else if (ep.pin === "P1") relay.common = ep.drive;
@@ -316,7 +343,15 @@ const bindDipSwitch: DeviceBinder = (ep, s) => {
 };
 
 const bindKy040: DeviceBinder = (ep, s) => {
-    if (ep.pin === "SW") addDigitalInput(ep, s, "ky040sw", "button");
+    if (ep.pin === "SW") {
+        addDigitalInput(ep, s, "ky040sw", "button");
+        return;
+    }
+    if (ep.pin !== "CLK" && ep.pin !== "DT") return;
+    const encoder = s.bindings.ensure(bindingKey(ep, "encoder"), () =>
+        new QuadratureEncoder(s, ep.mcu, ep.figureId, ep.overlay));
+    if (ep.pin === "CLK") encoder.a = ep.drive;
+    else encoder.b = ep.drive;
 };
 
 const bindJoystick: DeviceBinder = (ep, s) => {
@@ -366,6 +401,24 @@ function sensorBinder(profile: SensorProfile): DeviceBinder {
         }
     };
 }
+
+/** Capteur analogique générique, ou IC température (TMP36…) si la surface a posé `temperature`. */
+const bindAnalogSensor: DeviceBinder = (ep, s) => {
+    if (ep.pin !== "OUT" || ep.adcChannel === undefined) return;
+    const el = ep.overlay as { temperature?: number; value?: number; min?: number; max?: number };
+    if (typeof el.temperature === "number" || (typeof el.min === "number" && el.min < 0)) {
+        el.temperature ??= 25;
+        el.min ??= -40;
+        el.max ??= 125;
+        el.value = el.temperature;
+        // Formule TMP36 (10 mV/°C, 500 mV à 0 °C) si plage large ; sinon mapping NTC.
+        const mode = el.min <= -40 && el.max >= 100 ? "tmp36" : "ntc";
+        addAnalogInput(ep, s, mode, mode);
+        return;
+    }
+    addAnalogInput(ep, s, "sensor-ao", "sensor");
+    initRange(ep.overlay, 0, 100, 50);
+};
 
 const WOKWI_ADAPTERS: Record<string, DeviceAdapter> = {
     led: device(bindLed),
@@ -427,13 +480,45 @@ const userPartAdapter = device((ep, s) => {
         if (ep.pin !== pinOf("A") && ep.pin !== cathode) return;
         const activeLow = def.attrs?.activeLow === "true" || ep.pin === cathode;
         s.bindings.addOnce(bindingKey(ep, "user-led"), () =>
-            new LedOutput(s, ep.mcu, ep.figureId, ep.drive, ep.mcuPinKey, activeLow, seriesOhms(s, ep)));
+            new LedOutput(s, ep.mcu, ep.figureId, ep.drive, ep.mcuPinKey, activeLow,
+                ledSeriesOhms(s, { ...ep, portOf: (role) => resolveUserPartPinName(def, role) })));
         return;
     }
     if (def.kind === "pushbutton" && (ep.pin === pinOf("1") || ep.pin === pinOf("2"))) {
         addDigitalInput(ep, s, "user-btn", "button");
     }
 });
+
+/** Pièce Fritzing : adaptateur Wokwi du comportement résolu, pastilles renommées. */
+/** Comportements sans équivalent Wokwi, propres aux pièces Fritzing. */
+const FRITZING_ONLY_ADAPTERS: Record<string, DeviceAdapter> = {
+    eeprom24c: device(bindEeprom24c),
+    // Sortie sur entrée analogique : molette ; sur broche numérique : clic = bascule.
+    analogSensor: device(bindAnalogSensor),
+};
+
+function fritzingAdapter(info: FritzingComponentInfo): DeviceAdapter | undefined {
+    const profile = resolveFritzingSim(info);
+    const inner = profile && (WOKWI_ADAPTERS[profile.adapterKey] ?? FRITZING_ONLY_ADAPTERS[profile.adapterKey]);
+    if (!profile || !inner || inner.kind === "pass-through") return inner;
+    const portByRole = new Map(Object.entries(profile.pins).map(([id, role]) => [role, id]));
+    const rawPort = (id: string) => info.pins.find((pin) => pin.id.toUpperCase() === id)?.id;
+    return device((ep, s) => {
+        const role = profile.pins[ep.pin];
+        if (!role) return;
+        attachFritzingSurface(ep.overlay, profile);
+        inner.bind({
+            ...ep,
+            pin: role,
+            portOf: (pin) => {
+                const id = portByRole.get(pin);
+                return id === undefined ? undefined : rawPort(id);
+            },
+        }, s);
+    });
+}
+
+const fritzingAdapters = new Map<string, DeviceAdapter | undefined>();
 
 /**
  * Adaptateur de simulation d’une pièce, ou `undefined` si elle n’est pas simulée.
@@ -442,5 +527,9 @@ const userPartAdapter = device((ep, s) => {
 export function deviceAdapterFor(info: CatalogComponentInfo): DeviceAdapter | undefined {
     if (isWokwiComponent(info)) return WOKWI_ADAPTERS[info.key];
     if (isUserComponent(info)) return userPartAdapter;
+    if (isFritzingComponent(info)) {
+        if (!fritzingAdapters.has(info.moduleId)) fritzingAdapters.set(info.moduleId, fritzingAdapter(info));
+        return fritzingAdapters.get(info.moduleId);
+    }
     return undefined;
 }

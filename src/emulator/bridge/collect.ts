@@ -109,6 +109,7 @@ export class BindingCollector {
             info,
             overlay: figure.getOverlayElement(),
             pin: portKey.trim().toUpperCase(),
+            port: portKey,
         }, this.services);
     }
 }

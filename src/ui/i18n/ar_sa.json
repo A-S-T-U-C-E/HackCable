@@ -381,7 +381,20 @@
     "simPaused": "المحاكاة متوقفة مؤقتًا.",
     "simStepped": "خطوة {{ms}} مللي ثانية (المحاكاة متوقفة).",
     "simStopped": "توقفت المحاكاة.",
-    "simRunFailed": "تعذر بدء المحاكاة."
+    "simRunFailed": "تعذر بدء المحاكاة.",
+    "ctxWireColor": "لون السلك",
+    "wireColor": {
+      "black": "أسود",
+      "brown": "بني",
+      "red": "أحمر",
+      "orange": "برتقالي",
+      "yellow": "أصفر",
+      "green": "أخضر",
+      "blue": "أزرق",
+      "violet": "بنفسجي",
+      "gray": "رمادي",
+      "white": "أبيض"
+    }
   },
   "about": {
     "title": "حول HackCable",

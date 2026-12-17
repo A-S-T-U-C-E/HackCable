@@ -381,7 +381,20 @@
     "simPaused": "Simulation paused.",
     "simStepped": "Stepped {{ms}} ms (simulation paused).",
     "simStopped": "Simulation stopped.",
-    "simRunFailed": "Could not start the simulation."
+    "simRunFailed": "Could not start the simulation.",
+    "ctxWireColor": "Wire color",
+    "wireColor": {
+      "black": "Black",
+      "brown": "Brown",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "violet": "Violet",
+      "gray": "Gray",
+      "white": "White"
+    }
   },
   "about": {
     "title": "About HackCable",

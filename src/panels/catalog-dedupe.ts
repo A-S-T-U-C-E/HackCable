@@ -3,11 +3,12 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Dédoublonnage catalogue : masque les pièces Fritzing déjà couvertes par Wokwi.
+ * @file Dédoublonnage catalogue : Wokwi prioritaire, puis une seule entrée Fritzing par pièce.
  *
  * Responsabilités :
  * - Normaliser titres / moduleId pour rapprochement
  * - Préférer Wokwi lorsqu’un équivalent Fritzing existe
+ * - Fusionner les clones Fritzing (même puce ou même titre + mêmes broches)
  */
 import type { FritzingComponentInfo } from "./fritzing-types";
 
@@ -176,4 +177,62 @@ export function filterFritzingDuplicatesOfWokwi(
         const candidates = candidateKeys(part);
         return !wokwiKeys.some((key) => candidates.some((candidate) => matchesKey(candidate, key)));
     });
+}
+
+/** Signature des pastilles (noms triés) : anode commune ≠ cathode commune. */
+function pinSignature(part: FritzingComponentInfo): string {
+    return part.pins
+        .map((pin) => normalizeCatalogKey(pin.name || pin.id))
+        .filter(Boolean)
+        .sort()
+        .join("|");
+}
+
+/**
+ * Identité catalogue d’une pièce Fritzing.
+ * Une référence de puce (`tmp36`, `lm35`, `24lc256`) fusionne tous les boîtiers ;
+ * sinon titre normalisé + broches (anode commune ≠ cathode commune).
+ */
+export function fritzingIdentityKey(part: FritzingComponentInfo): string {
+    const name = normalizeCatalogKey(part.name);
+    const chip = /\b([a-z]{1,8}\d{2,}[a-z0-9]*)\b/.exec(name)?.[1];
+    if (chip) return `chip:${chip}`;
+    return `name:${baseKey(part.name)}#${pinSignature(part)}`;
+}
+
+/** Garde le libellé le plus court, puis le `moduleId` stable le plus petit. */
+function preferFritzingPart(a: FritzingComponentInfo, b: FritzingComponentInfo): FritzingComponentInfo {
+    if (a.name.length !== b.name.length) return a.name.length < b.name.length ? a : b;
+    return a.moduleId <= b.moduleId ? a : b;
+}
+
+/**
+ * Une seule entrée catalogue par identité (ex. trois TMP36 → une).
+ * @param fritzing - Pièces déjà filtrées contre Wokwi, ou brutes.
+ * @returns Ordre de première apparition, clone préféré dans chaque groupe.
+ */
+export function filterFritzingSelfDuplicates(fritzing: FritzingComponentInfo[]): FritzingComponentInfo[] {
+    const best = new Map<string, FritzingComponentInfo>();
+    const order: string[] = [];
+    for (const part of fritzing) {
+        const key = fritzingIdentityKey(part);
+        const previous = best.get(key);
+        if (!previous) {
+            best.set(key, part);
+            order.push(key);
+            continue;
+        }
+        best.set(key, preferFritzingPart(previous, part));
+    }
+    return order.map((key) => best.get(key)!);
+}
+
+/**
+ * Catalogue Fritzing affiché : sans équivalent Wokwi, sans clones internes.
+ */
+export function filterFritzingCatalog(
+    fritzing: FritzingComponentInfo[],
+    wokwi: WokwiDedupeSource[],
+): FritzingComponentInfo[] {
+    return filterFritzingSelfDuplicates(filterFritzingDuplicatesOfWokwi(fritzing, wokwi));
 }

@@ -1,0 +1,1602 @@
+source;id;titre;famille;niveau;comportement;modele;coeur;spice;eblockly
+wokwi;arduinoUno;arduinoUno;Microcontroller;simulé;mcu:atmega328p;oui;atmega328p;;oui
+wokwi;arduinoMega;arduinoMega;Microcontroller;simulé;mcu:atmega2560;oui;atmega2560;;oui
+wokwi;arduinoNano;arduinoNano;Microcontroller;simulé;mcu:atmega328p;oui;atmega328p;;oui
+wokwi;esp32Devkit;esp32Devkit;Microcontroller;mcu-non-supporté;mcu:esp32;non;esp32;;oui
+wokwi;franzininho;franzininho;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;oui
+wokwi;nanoRp2040;nanoRp2040;Microcontroller;simulé;mcu:rp2040;oui;rp2040;;oui
+wokwi;led;led;Output;simulé;led;oui;;;oui
+wokwi;rgbLed;rgbLed;Output;simulé;rgbLed;oui;;;oui
+wokwi;ledBar;ledBar;Output;simulé;ledBar;oui;;;oui
+wokwi;neoPixel;neoPixel;Output;simulé;neoPixel;oui;;;oui
+wokwi;sevenSegment;sevenSegment;Output;simulé;sevenSegment;oui;;;non
+wokwi;ledRing;ledRing;Output;simulé;ledRing;oui;;;non
+wokwi;lcd1602;lcd1602;Output;simulé;lcd1602;oui;;;oui
+wokwi;lcd2004;lcd2004;Output;simulé;lcd2004;oui;;;oui
+wokwi;neopixelMatrix;neopixelMatrix;Output;simulé;neopixelMatrix;oui;;;non
+wokwi;ssd1306;ssd1306;Output;simulé;ssd1306;oui;;;non
+wokwi;ili9341;ili9341;Output;simulé;ili9341;oui;;;non
+wokwi;buzzer;buzzer;Output;simulé;buzzer;oui;;;oui
+wokwi;servo;servo;Output;simulé;servo;oui;;;oui
+wokwi;pca9685;pca9685;Output;simulé;pca9685;oui;;;oui
+wokwi;stepperMotor;stepperMotor;Output;simulé;stepperMotor;oui;;;non
+wokwi;biaxialStepper;biaxialStepper;Output;simulé;biaxialStepper;oui;;;non
+wokwi;ks2eRelay;ks2eRelay;Output;simulé;ks2eRelay;oui;;;oui
+wokwi;irRemote;irRemote;Output;à-modéliser;irRemote;non;;;non
+wokwi;pushbutton;pushbutton;Input;simulé;pushbutton;oui;;;oui
+wokwi;pushbutton6mm;pushbutton6mm;Input;simulé;pushbutton6mm;oui;;;oui
+wokwi;potentiometer;potentiometer;Input;simulé;potentiometer;oui;;;oui
+wokwi;slideSwitch;slideSwitch;Input;simulé;slideSwitch;oui;;;oui
+wokwi;analogJoystick;analogJoystick;Input;simulé;analogJoystick;oui;;;non
+wokwi;slidePotentiometer;slidePotentiometer;Input;simulé;slidePotentiometer;oui;;;oui
+wokwi;dipSwitch8;dipSwitch8;Input;simulé;dipSwitch8;oui;;;non
+wokwi;ky040;ky040;Input;simulé;ky040;oui;;;non
+wokwi;membraneKeypad;membraneKeypad;Input;simulé;membraneKeypad;oui;;;non
+wokwi;rotaryDialer;rotaryDialer;Input;à-modéliser;rotaryDialer;non;;;non
+wokwi;dht22;dht22;Input;simulé;dht22;oui;;;oui
+wokwi;hcsr04;hcsr04;Input;simulé;hcsr04;oui;;;oui
+wokwi;ntcTemperature;ntcTemperature;Input;simulé;ntcTemperature;oui;;;oui
+wokwi;smallSound;smallSound;Input;simulé;smallSound;oui;;;non
+wokwi;bigSound;bigSound;Input;simulé;bigSound;oui;;;non
+wokwi;photoresistor;photoresistor;Input;simulé;photoresistor;oui;;;non
+wokwi;pirMotion;pirMotion;Input;simulé;pirMotion;oui;;;non
+wokwi;flameSensor;flameSensor;Input;simulé;flameSensor;oui;;;non
+wokwi;gasSensor;gasSensor;Input;simulé;gasSensor;oui;;;non
+wokwi;heartBeat;heartBeat;Input;simulé;heartBeat;oui;;;non
+wokwi;tiltSwitch;tiltSwitch;Input;simulé;tiltSwitch;oui;;;non
+wokwi;irReceiver;irReceiver;Input;simulé;irReceiver;oui;;;non
+wokwi;mpu6050;mpu6050;Input;simulé;mpu6050;oui;;;oui
+wokwi;hx711;hx711;Input;simulé;hx711;oui;;;non
+wokwi;resistor;resistor;Basic;simulé;resistor;oui;;;non
+wokwi;ds1307;ds1307;ICs;simulé;ds1307;oui;;;oui
+wokwi;microsdCard;microsdCard;ICs;simulé;microsdCard;oui;;;non
+fritzing;RevEd_11LC010;11LC010;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_11LC020;11LC020;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_11LC040;11LC040;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_11LC080;11LC080;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_11LC160;11LC160;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;c8994c24e2a6d9182a55c653b6bbefed;16-segment display;Character Display;inconnu;;non;;;non
+fritzing;DENSO 174917 ECU socket 48pin_c9a68151309697733439e70b6fbd83fd_1;174917_DENSO-ECU-socket_48pin-040-070;DENSO;netlist;wire;oui;;;non
+fritzing;20mm_8x8_dot_matrix_column_cathode_led_display;20mm 8x8 dot matrix column cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;20mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;20mm 8x8 dot matrix column cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;20mm_8x8_dot_matrix_row_cathode_led_display;20mm 8x8 dot matrix row cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;20mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;20mm 8x8 dot matrix row cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;23LCV1024_24357530b44412a899aa27521bf5766d_1;23LCV1024;Memory;inconnu;;non;;;non
+fritzing;RevEd_24LC01;24LC01;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC02;24LC02;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC04;24LC04;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC08;24LC08;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC1025;24LC1025;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC128;24LC128;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC16;24LC16;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC256;24LC256;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC32;24LC32;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC512;24LC512;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_24LC64;24LC64;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;RevEd_25LC010;25LC010;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC020;25LC020;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC040;25LC040;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC080;25LC080;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC1024;25LC1024;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC128;25LC128;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC160;25LC160;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC256;25LC256;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC320;25LC320;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC512;25LC512;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;RevEd_25LC640;25LC640;EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;32mm_8x8_dot_matrix_column_cathode_led_display;32mm 8x8 dot matrix column cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;32mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;32mm 8x8 dot matrix column cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;32mm_8x8_dot_matrix_row_cathode_led_display;32mm 8x8 dot matrix row cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;32mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;32mm 8x8 dot matrix row cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;38mm_8x8_dot_matrix_column_cathode_led_display;38mm 8x8 dot matrix column cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;38mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;38mm 8x8 dot matrix column cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;38mm_8x8_dot_matrix_row_cathode_led_display;38mm 8x8 dot matrix row cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;38mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;38mm 8x8 dot matrix row cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;3_Axis_Accelerometer_Breakout___MMA8452Q;3-Axis Accelerometer Breakout - MMA8452Q;Accelerometers;à-modéliser;analog-sensor;non;;;non
+fritzing;c7c8e292b3beec531de0c51f2576d329;4 x AAA Battery Mount;Battery;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;4001_4_x_2_input_NOR_gate_multipart;4001 4 x 2 Input NOR Gate;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4001_4_x_2_input_NOR_gate_single;4001 4 x 2 Input NOR Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4011_4_x_2_input_NAND_gate_multipart;4011 4 x 2 Input NAND Gate, multi-part;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;x{instanceTitle}A {net connector0} {net connector1} {net connector2} {net connector13} {net connector6} NAND;non
+fritzing;4011_4_x_2_input_NAND_gate_single;4011 4 x 2 Input NAND Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;x{instanceTitle}A {net connector0} {net connector1} {net connector2} {net connector13} {net connector6} NAND;non
+fritzing;4060_e09d902e037fab8d3ef620cfedcb2d7d_1;4060;counter;à-modéliser;chip:logic-4000;non;;;non
+fritzing;4067 HCF;HCF 4067;4000 series;à-modéliser;chip:logic-4000;non;;;non
+fritzing;4070_4_x_2_input_XOR_gate_multipart;4070 4 x 2 Input XOR Gate, multi-part;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4070_4_x_2_input_XOR_gate_single;4070 4 x 2 Input XOR Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4071_4_x_2_input_OR_gate_multipart;4071 4 x 2 Input OR Gate, multi-part;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4071_4_x_2_input_OR_gate_single;4071 4 x 2 Input OR Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4077_4_x_2_input_XNOR_gate_multipart;4077 4 x 2 Input XNOR Gate, multi-part;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4077_4_x_2_input_XNOR_gate_single;4077 4 x 2 Input XNOR Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4081_4_x_2_input_AND_gate_multipart;4081 4 x 2 Input AND Gate, multi-part;40xx 4x2 input logic gate (multi-part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;4081_4_x_2_input_AND_gate_single;4081 4 x 2 Input AND Gate, single part;40xx 4x2 input logic gate (single part);à-modéliser;chip:logic-4000;non;;;non
+fritzing;1001AAAB555Timer;555 Timer;Timer IC;à-modéliser;chip:ne555;non;;X{instanceTitle} {net connector1} {net connector2} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} {net connector0} UA555;non
+fritzing;60mm_8x8_dot_matrix_column_cathode_led_display;60mm 8x8 dot matrix column cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;60mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad;60mm 8x8 dot matrix column cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;60mm_8x8_dot_matrix_row_cathode_led_display;60mm 8x8 dot matrix row cathode led display with standard pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;60mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad;60mm 8x8 dot matrix row cathode led display with narrow pcb pads;Matrix Display;à-modéliser;led-matrix;non;;;non
+fritzing;f2341c24e2a6d9182a55c653b6bbefed;7-Segment LED Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;74HC139N_fa229dffcda5c58d9e589070e2239d6d_1;74HC139N;74xx;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;1a7828b6466fac9fd042221e931124c4;74HC595;74xx Series;à-modéliser;chip:shift-595;non;;;non
+fritzing;7segment100an;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment100cat;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment13an;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment13cat;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment20an;7 Segment Display;Character Display;modèle-existant;seven-segment;oui;;;non
+fritzing;7segment20cat;7 Segment Display;Character Display;modèle-existant;seven-segment;oui;;;non
+fritzing;7segment56,9an;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment56,9cat;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment10an;7 Segment Display;Character Display;simulé;sevenSegment;oui;;;non
+fritzing;7segment10cat;7 Segment Display;Character Display;modèle-existant;seven-segment;oui;;;non
+fritzing;888H-1CC-F-C E_2c587b2bac849b62c1c8ed5abf5ea53c_11;888H-1CC-F-C E;relay;simulé;relay;oui;;;non
+fritzing;888H-1CC-F-C_E;888H-1CC-F-C E;relay;simulé;relay;oui;;;non
+fritzing;96boards_CE_fixed;96boards Consumer Edition;cpu board (96boards);inconnu;;non;;;non
+fritzing;A4950_f96ca75d4706a24394f9603716d558ed_37;A4950;motor driver;à-modéliser;dc-motor;non;;;non
+fritzing;c7acdd26c5e6355cb2e7e05c0aa975c0PotentiometerModuleID;AD5206 Digital Potentiometer;IC-Poti;modèle-existant;potentiometer;oui;;;non
+fritzing;AnalogDevices_AD22100KTZ;AD22100 - Voltage Output Temperature Sensor with Signal Conditioning;ADI-Temp;simulé;analogSensor;oui;;;non
+fritzing;AnalogDevices_AD22151YRZ;AD22151 - Linear Output Magnetic Field Sensor;ADI-MagField;simulé;analogSensor;oui;;;non
+fritzing;AnalogDevices_AD584JNZ;AD584 - Pin Programmable Precision Voltage Reference;ADI-VREF;à-modéliser;spice-nonlinear;non;;X{instanceTitle} {net connector0} {net connector1} {net connector2} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} AD584;non
+fritzing;AnalogDevices_AD654JNZ;AD654 - Low Cost Monolithic Voltage-to-Frequency Converter;ADI-VtoF;inconnu;;non;;;non
+fritzing;AnalogDevices_AD8210YRZ;AD8210 - High Voltage Birdirectional Current Shunt Monitor;ADI-Imon;simulé;analogSensor;oui;;X{instanceTitle} {net connector1} {net connector2} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} {net connector8} AD8210;non
+fritzing;AnalogDevices_AD8226ARZ;AD8226 - Rail-to-Rail output Instrumentation Amplifier;ADI-InAmp;à-modéliser;analog-ic;non;;X{instanceTitle} {net connector1} {net connector2} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} {net connector8} AD8226;non
+fritzing;AnalogDevices_AD8541ARZ;AD8541 - CMOS Rail-to-Rail Op Amp;ADI-OpAmp;à-modéliser;analog-ic;non;;X{instanceTitle} {net connector3} {net connector2} {net connector7} {net connector4} {net connector6} AD8541;non
+fritzing;AnalogDevices_AD8561ANZ;AD8561 - Ultrafast 7ns Single Supply Comparator;ADI-Comp;à-modéliser;analog-ic;non;;X{instanceTitle} {net connector1} {net connector2} {net connector0} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} AD8561;non
+fritzing;AnalogDevices_ADMP504CEZ;ADMP504 - Ultralow Noise Microphone with Bottom Port and Analog Output;ADI-Mic;modèle-existant;sensor-module;oui;;;non
+fritzing;AnalogDevices_ADP3300ARTZ;ADP3300 - High Accuracy 50mA Low Dropout Linear Regulator;ADI-LDO;à-modéliser;regulator;non;;;non
+fritzing;AnalogDevices_ADTL082ARZ;ADTL082 - Dual JFET Input Op Amps;ADI-OpAmp-Dual;à-modéliser;analog-ic;non;;X{instanceTitle}A {net connector3} {net connector2} {net connector8} {net connector4} {net connector1} ADTL082;non
+fritzing;AnalogDevices_ADXL327CPZ;ADXL327 - Small, Low Power, #-Axis +/-2G Accelerometer;ADI-XL;à-modéliser;analog-sensor;non;;;non
+fritzing;AnalogDevices_OP27GPZ;OP27 - Low Noise, Precision Op Amp;ADI-OpAmp;à-modéliser;analog-ic;non;;X{instanceTitle} {net connector3} {net connector2} {net connector7} {net connector4} {net connector6} OP27G;non
+fritzing;AnalogDevices_OP37GPZ;OP37 - Low Noise, Precision, High Speed Op Amp;ADI-OpAmp;à-modéliser;analog-ic;non;;X{instanceTitle} {net connector3} {net connector2} {net connector7} {net connector4} {net connector6} OP37G;non
+fritzing;AnalogDevices_OP482GPZ;OP482 - Low Power, High Speed JFET Quad Operational Amplifier;ADI-OpAmp-Quad;à-modéliser;analog-ic;non;;X{instanceTitle}A {net connector3} {net connector2} {net connector4} {net connector11} {net connector1} OP482;non
+fritzing;AnalogDevices_SSM2212RZ;SSM2212 - Audio Dual Matched NPN Transistor;ADI-Transistor;à-modéliser;transistor;non;;X{instanceTitle} {net connector1} {net connector2} {net connector3} {net connector6} {net connector7} {net connector8} SSM2212;non
+fritzing;AnalogDevices_SSM2220S;SSM2220 - Audio Dual Matched PNP Transistor;ADI-Transistor;à-modéliser;transistor;non;;;non
+fritzing;AnalogDevices_TMP01FPZ;TMP01 - Low Power, Programmable Temperature Controller;ADI-TempCont;à-modéliser;analog-sensor;non;;;non
+fritzing;AMPHENOL-ACJS-MHDR;AMPHENOL - ACJS-MHDR;JACK;netlist;wire;oui;;;non
+fritzing;AMT103_1;AMT103;rotary encoders;simulé;encoder;oui;;;non
+fritzing;APEM-PT65-303_Rotary_coded_hexadecimal_switch;Hexadecimal Rotary Encoder;APEM-PT65;modèle-existant;rotary-encoder;oui;;;non
+fritzing;ATmega32U4_8ccac0f2d3ec46a8b70512c3cbe9812d_2;ATMEGA32U4;Microcontroller;mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;non
+fritzing;8606aaeac6ae43adf3f4ee2ce89b9d0b;ATmega644;Microcontroller;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;91c6fc103d5e4575e7164fa1230d1621;attiny85;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;oui
+fritzing;Adafruit_Atmega32u4_Breakout;Adafruit Atmega32u4 Breakout Board;Microcontroller Board;mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;non
+fritzing;Amica_NodeMCU_DEVKIT_1.0;Amica NodeMCU DEVKIT 1.0;Microcontroller Board (ESP8266);mcu-non-supporté;mcu:esp8266;non;esp8266;;non
+fritzing;6d07f5eae4523283f5da4171f9c54e25;Antenna;Antenna;inconnu;;non;;;non
+fritzing;Arduino-Sensor-Shield-v5_1;Arduino Sensor Shield v5.0;Arduino Sensor Shield;à-modéliser;analog-sensor;non;;;non
+fritzing;02_Arduino-nano-rp2040-tht_1;Arduino NANO RP2040 CONNECT with headers;microcontroller board (arduino);inconnu;;non;;;non
+fritzing;Arduino_ADK_MEGA_2560-Rev3(fix);Arduino Mega ADK (Rev3);microcontroller board (arduino);mcu-supporté;mcu:atmega2560;oui;atmega2560;;non
+fritzing;Arduino_ADK_MEGA_2560-Rev3(iscp);Arduino Mega ADK (Rev3);microcontroller board (arduino);mcu-supporté;mcu:atmega2560;oui;atmega2560;;non
+fritzing;Arduino DUE V02b;Arduino Due (Rev2b);microcontroller board (arduino);mcu-non-supporté;mcu:sam3x;non;sam3x;;oui
+fritzing;Arduino_Esplora;Arduino Esplora (Rev4);microcontroller board (arduino);mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;oui
+fritzing;Arduino_Ethernet;Arduino Board Ethernet;microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;oui
+fritzing;Arduino Motor Shield rev3;Arduino Motor Shield (Rev3);arduino shield;à-modéliser;chip:l298-l293;non;;;non
+fritzing;Arduino Pro;Arduino Pro;microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;oui
+fritzing;c624c0ff7a2eb1ca7994123ee87f58fb;BASIC Stamp 1;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;760832bc79fe1f34e99f420ad872a0b8;BASIC Stamp 2 sx;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;2d3cbb853835749c51cc0d6e4bfd2c90;BASIC Stamp 2e;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;4d5dcc6408079f54cbda4d35e4d0b8fa;BASIC Stamp 2p24;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;5f7b51547fafb902305f5b3cbb81bb74;BASIC Stamp 2p 40-Pin;Microcontroller Board (Basic Stamp);inconnu;;non;;;non
+fritzing;f0d627984e1614e5c1c797471f529619;BASIC Stamp 2pe;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;5cc9de9cdfa593d8e073514cde1c7c77;BASIC Stamp 2px24;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;145b5412a0ffbe91a876166139419e15;BASIC Stamp 2sx;Microcontroller Board (Basic Stamp);mcu-non-supporté;mcu:basic-stamp;non;basic-stamp;;non
+fritzing;ad901601e6d29266846fc9e4568504b6;Barometric Pressure Sensor;Pressure Sensors;à-modéliser;analog-sensor;non;;;non
+fritzing;77c36646df552e9fe72f360837f556ccleg;Battery block 9V;Battery;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;daf5c6f3ee7e6da72522d1ea59fca803_65;CAR RELAY;relay;simulé;relay;oui;;;non
+fritzing;CAY17;CAY17;resistor network;modèle-existant;resistor;oui;;;non
+fritzing;CD4048B_64153d6304720c78495cf70ab817988e_1;CD4048B;Logic IC;à-modéliser;chip:logic-4000;non;;;non
+fritzing;kHzCrystalModuleID;CRYSTAL - kHz;oscillator;netlist;crystal;non;;;non
+fritzing;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_10;Calliope Mini V 1.0;Calliope;à-modéliser;chip:bt-uart;non;;;non
+fritzing;Calliope_mini_18e1f312913c8c9c43b618584bd40d02_9;Calliope Mini V 1.3;Calliope;à-modéliser;chip:bt-uart;non;;;non
+fritzing;Camdenboss_CTB0158-10_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-10;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-11_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-11;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-12_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-12;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-2_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-2;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-3_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-3;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-4_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-4;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-5_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-5;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-6_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-6;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-7_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-7;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-8_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-8;CTB01x8;inconnu;;non;;;non
+fritzing;Camdenboss_CTB0158-9_5_08mm_pitch_90deg_terminals;Camdenboss CTB0158-9;CTB01x8;inconnu;;non;;;non
+fritzing;Cherry-MX-Keyswitch;Cherry MX Keyswitch;button;modèle-existant;pushbutton;oui;;;non
+fritzing;ChirpSoilMoistureSensor_v2-7-3_5e0f232f847b53721953b7dbd6838518_9;Chirp! Soil Moisture Sensor v2.7.3;Soil Moisture Sensors;à-modéliser;analog-sensor;non;;;non
+fritzing;17e42b0f30876b6ca457314cbd7e5847;Color Sensor Breakout ADJD-S311;Color Breakout;à-modéliser;analog-sensor;non;;;non
+fritzing;DB25F;DB25F;Sub-D;netlist;wire;oui;;;non
+fritzing;DB25Med113b6de2954d12b481954e2ef4e0f7;DB25M;Sub-D;netlist;wire;oui;;;non
+fritzing;DFRobot_DFPlayer_Mini;DFRobot DFPlayer Mini;DFRobot DFPlayer Mini;à-modéliser;analog-ic;non;;;non
+fritzing;prefix0000_642e08dceb3d1de4c31ea2bcfb635c6f_1;PH meter;PH sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;DIPRelay170495d155b24134b5d3f59be2e098ed;DIP-Relay-D31A;Relay;modèle-existant;relay;oui;;;non
+fritzing;DRV8825b0e1e3ce3d3474cd0b68565b7efb3bdaf;DRV 8825 Stepper Motor Carrier, High Current;Stepper Motor Driver;modèle-existant;stepper;oui;;;non
+fritzing;RevEd_DS1302;DS1302;RTC;à-modéliser;chip:ds1302;non;;;non
+fritzing;RevEd_DS1307;DS1307;RTC;simulé;ds1307;oui;;;non
+fritzing;DS18B20_fixed;DS18B20 1-Wire Temperature Sensor;sensor;à-modéliser;chip:ds18b20;non;;;non
+fritzing;DS2Y5DC5V;DS2Y-5-DC5V;Relay;simulé;relay;oui;;;non
+fritzing;DUO_LED_RG;DUO LED RG;LED;modèle-existant;led;oui;;;non
+fritzing;DUO_LED_RW_8mm;DUO LED RW;LED;modèle-existant;led;oui;;;non
+fritzing;Dagu_DGServo_9g_End_view;Dagu DGServo 9g (End View);Dagu DGServo 9g;simulé;servo;oui;;;non
+fritzing;Dagu_DGServo_9g_Pan_and_tilt;Dagu DGServo 9g (Pan and tilt);Dagu DGServo 9g;simulé;servo;oui;;;non
+fritzing;Dagu_DGServo_9g_Top_view;Dagu DGServo 9g (Top view);Dagu DGServo 9g;simulé;servo;oui;;;non
+fritzing;Dagu_DGServo_9g_PCB_mounting_holes;Dagu DGServo 9g PCB mounting holes;Dagu DGServo 9g;modèle-existant;servo;oui;;;non
+fritzing;Dagu_DGServo_9g_header_male;Dagu DGServo 9g header (male);Dagu DGServo 9g header;modèle-existant;servo;oui;;;non
+fritzing;Dagu_DGServo_9g_header_connector_female;Dagu DGServo 9g header connector (female);Dagu DGServo 9g header;modèle-existant;servo;oui;;;non
+fritzing;7e3598758afd7c1363215b7f0c124af8;Digital Panel Meter, Voltage, DMS-20PC;;modèle-existant;led;oui;;;non
+fritzing;DualVNH2311acd0be31c4d7cbd909ecf39e39784;Dual VNH2SP30 Motor Driver;H-bridge motor driver;à-modéliser;dc-motor;non;;;non
+fritzing;8ca227160f651d06d5d89a6e8ed3a35f;EDGY Analog In;;inconnu;;non;;;non
+fritzing;EDGY_motor_control;EDGY;EDGY;à-modéliser;dc-motor;non;;;non
+fritzing;ESP8266_7;ESP8266 WiFi Module;ESP8266;mcu-non-supporté;mcu:esp8266;non;esp8266;;oui
+fritzing;ESP8266_module_antenna;ESP8266 WiFi Module;ESP8266;mcu-non-supporté;mcu:esp8266;non;esp8266;;non
+fritzing;EspruinoPico;Espruino Pico;Espruino;mcu-supporté;mcu:rp2040;oui;rp2040;;non
+fritzing;RevEd_FRM010;FRM010;Serial Interface;inconnu;;non;;;non
+fritzing;RevEd_FRM050;FRM050;Motor Driver;à-modéliser;dc-motor;non;;;non
+fritzing;FT230XQ_df1159ec8af0eb336d7fbe6068d3aed4_2;FT230XQ;USB to serial UART;à-modéliser;chip:usb-uart;non;;;non
+fritzing;Fairchild_MBR745;MBR745 Schottky;Semiconductor;à-modéliser;diode;non;;;non
+fritzing;Frode_3fbd71bd2aded84aad94c91d960efcc1_1;STM32F40x;Microcontroller;mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;fuse_with_handler_cff5;Fuse with Handler;Fuse;inconnu;;non;;;non
+fritzing;GLCD128x64;128 x 64 Graphic LCD;Display;inconnu;;non;;;non
+fritzing;Gizwits_WiFi_Witty_ESP_12F;Gizwits WiFi Witty ESP-12F;Gizwits WiFi Witty ESP-12F;modèle-existant;chip:ws2812;oui;;;non
+fritzing;HC-05-male_fix;Bluetooth HC-05 Macho;wireless;à-modéliser;chip:bt-uart;non;;;non
+fritzing;0b6deb11c8005423ea8d84452203654d;HCMS-29xx;LED Display;modèle-existant;led;oui;;;non
+fritzing;HEF4094;HEF4094;4000 series;à-modéliser;chip:logic-4000;non;;;non
+fritzing;HLK-PM01_f3fff412ac55f21b5b3168355aacbaa9_1;HLK-PM01;Power Converters;inconnu;;non;;;non
+fritzing;gersilex_6029df651d2c995e851e966fd50cdd47_2;HLK-PM12;power converters;inconnu;;non;;;non
+fritzing;0152b316-ca6e-11ee-a6fa-8be78db221f8BreadboardModuleID;Half breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;Heltec_WiFi_LoRa_32_V2;Heltec WiFi LoRa 32 V2;Microcontroller Board (ESP32);mcu-non-supporté;mcu:esp32;non;esp32;;non
+fritzing;HiFive1-v3_9a5f35647dae280cf5accd34fb5f0916_3;HiFive1;microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;bf73a00d2ecd04be25675ebfb2d130c0;Humidity Temperature Sensor SHT15;Humidity Breakout;à-modéliser;analog-sensor;non;;;non
+fritzing;Humidity_and_Temperature_Sensor_RHT03_6;Humidity and Temperature Sensor RHT03;MaxDetect Technology;simulé;dht;oui;;;non
+fritzing;I2C_level_converter_444e27d4b4b231371fe2ccfc428902c1_1;I2C level shifter bidirectional;level shifter;netlist;level-shifter;non;;;non
+fritzing;IRF520_mos_module_7115327c8b8b62b1ba195a98bd66e077_5;IFR520 MOS module;mosfet driver module;à-modéliser;transistor;non;;;non
+fritzing;IchigoJamT;IchigoJam T;CPU board (IchigoJam T);mcu-non-supporté;mcu:mbed;non;mbed;;non
+fritzing;Infineon_BLDC-SHIELD_IFX007T;BLDC-SHIELD_IFX007T;Motor Driver;à-modéliser;dc-motor;non;;;non
+fritzing;Infineon_CY8CKIT-062S2-AI;CY8CKIT-062S2-AI;Microcontroller;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;Infineon_CY8CPROTO-062-4343W;CY8CPROTO-062-4343W;PSOC™ 62x8 Microcontroller,PSOC™ 62xA Microcontroller,PSOC™ 61x8 Microcontroller,PSOC™ 61xA Microcontroller,AIROC™ CYW4343W Wi-Fi+Bluetooth® Combo;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;Infineon_H-BRIDGE_KIT2GO;H-BRIDGE_KIT2GO;Motor Driver;à-modéliser;dc-motor;non;;;non
+fritzing;Infineon_KIT_XMC11_BOOT_001;KIT_XMC11_BOOT_001;Microcontroller;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;KIT_XMC14_2GO;KIT_XMC14_2GO;"Microcontroller ; XMC 1400";mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;INFINEON_KIT_XMC47_RELAX_V1;INFINEON_KIT_XMC47_RELAX_V1;Microcontroller;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;Infineon_MY_IOT_ADAPTER;MY_IOT_ADAPTER;Security;netlist;wire;oui;;;non
+fritzing;Infineon_TLE493D-P2B6_MS2GO;Infineon_Infineon_TLE493D-P2B6_MS2GO;Sensors;à-modéliser;analog-sensor;non;;;non
+fritzing;MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9;InvenSense MPU6050;sensor;simulé;mpu6050;oui;;;non
+fritzing;JST-JQ-BT;JST-03JQ-BT;JST connector;netlist;wire;oui;;;non
+fritzing;JST-B3P-VH;JST-B3P-VH;JST VH Pin Header;netlist;wire;oui;;;non
+fritzing;JST-VHR-3N;JST-VHR-3N;JST VH Pin Header;netlist;wire;oui;;;non
+fritzing;KA78R05L035700a2cdcd47b284953d1e7f90f4bd;KA78R05 Low Dropout Voltage Regulator;Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;RevEd_L293D;L293D;Motor Driver;à-modéliser;chip:l298-l293;non;;;non
+fritzing;LDH-45-350B;LDH-45-350B;LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;2010BBCD20113PhotocellModuleID;Photocell (LDR);Photo-Resistor;simulé;ldr;oui;;R{instanceTitle} {net connector0} {net connector1} {{luminance}>0.01?(({luminance}/0.01)**(log({light resistance @100lx}/{dark resistance @0.01lx})/ln(10)/4))*{dark resistance @0.01lx}:{dark resistance @0.01lx}};non
+fritzing;Button-LED-Breakout-v10;LED Tactile Button Breakout v10;LED Tactile Button Breakout;simulé;pushbutton;oui;;;non
+fritzing;3mmColorLEDModuleID;Red LED - 3mm;LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;LED-genedb611bf8177f41ac9c325217070f0c62ColorLEDModuleID;Red LED - 5mm;LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;LED_Matrix_Kingbright_TA07-11;LED Dot Matrix 18mm (0.7 INCH);LED Display;à-modéliser;led-matrix;non;;;non
+fritzing;LED_Matrix_Kingbright_TC07-11;LED Dot Matrix 18mm (0.7 INCH);LED Display;à-modéliser;led-matrix;non;;;non
+fritzing;Prolight RGB 3 Watt Star;Prolight RGB 3 Watt Star;LED module;modèle-existant;led;oui;;;non
+fritzing;849f978c8022bc21e03c01a989238882;LM124-324 Quad Opamp;Quad Opamp;à-modéliser;analog-ic;non;;;non
+fritzing;LM239_383e0df5e7311423c672919352eb812d_8;Quad Comparator;LM2xx 4x4 input Quad Comparator;à-modéliser;analog-ic;non;;;non
+fritzing;LTC3105;LTC3105;DC/DC converter;inconnu;;non;;;non
+fritzing;lhi958;LHi958;sensors;à-modéliser;analog-sensor;non;;;non
+fritzing;LilyPad Vibe Motor;Lilypad Vibe Motor;microcontroller board (lilypad);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;M5450_LED_Driver;M5450 LED Driver;IC;à-modéliser;chip:led-driver;non;;;non
+fritzing;MPL3115A2;Altitude/Pressure Sensor - MPL3115A2 Breakout;Weather;à-modéliser;analog-sensor;non;;;non
+fritzing;d63bf67236bb974ced6c30c1d9f152a9_18;MPX2010 pressure sensor;Motorola;à-modéliser;dc-motor;non;;;non
+fritzing;MPX4250AP_60bfc397c54bae166e67461339be2ca8_4;MPX4250AP pressure sensor;Motorola;à-modéliser;dc-motor;non;;;non
+fritzing;Meadow_F7_1;Meadow F7 Micro;Meadow F7;inconnu;;non;;;non
+fritzing;Micro-Python-pyboard-PYBv10b_fix;Micro Python pyboard;Microcontroller;mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;MicroCrossDVI_connector_molex;MicroCrossDVI connector molex;Display Connector;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0219_smd-2p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0319_smd-3p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0419_smd-4p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0519_smd-5p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0619_smd-6p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0719_smd-7p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53261-0819_smd-8p-h;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0271_smd-2p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0371_smd-3p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0471_smd-4p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0571_smd-5p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0671_smd-6p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0771_smd-7p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;Molex-Picoblade-53398-0871_smd-8p-v;Molex Picoblade Series Header;Molex Picoblade;netlist;wire;oui;;;non
+fritzing;NRF24L01+_breakout;NRF24L01+ Breakout Board;2.4ghz transceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;NRF24L01_fix;NRF24L01;radio;à-modéliser;chip:nrf24;non;;;non
+fritzing;42D46DE18C0F4AD2B55547E24C93125A;Netduino;Microcontroller Board (Netduino);mcu-non-supporté;mcu:netduino;non;netduino;;non
+fritzing;37E5C8D507334A9E94A6DE1EBB3D272F;Netduino Mini;Microcontroller Board (Netduino);mcu-non-supporté;mcu:netduino;non;netduino;;non
+fritzing;710CCDDF9B0340C2977584EE6F1F98F7;Netduino Plus;Microcontroller Board (Netduino);mcu-non-supporté;mcu:netduino;non;netduino;;non
+fritzing;Netduino_plus_2;Netduino Plus2;Microcontroller Board (Netduino);mcu-non-supporté;mcu:netduino;non;netduino;;non
+fritzing;f8477da496e76ed482ce093edb0a6933;Aries 28-6574-10 28W ZIF Socket;Socket;netlist;wire;oui;;;non
+fritzing;144096d13637627703324c683e3211ec_40;OMRON PCB Power Relay – G5LE;relay;simulé;relay;oui;;;non
+fritzing;OmronG5V68f766ba7b39403faf52f76998823b5d;RELAY;Relay;modèle-existant;relay;oui;;;non
+fritzing;Opt-TLP621;TLP621;Optocoupler;à-modéliser;analog-ic;non;;;non
+fritzing;PCF8574A_f92705dc5bbcb278fb8f55ff08c7872a_1;PCF8574;pcf8574;à-modéliser;chip:pcf8574;non;;;non
+fritzing;PCM_1;PCM;FRC PCM;inconnu;;non;;;non
+fritzing;PDP_1;PDP;FRC PDP;inconnu;;non;;;non
+fritzing;PHOTON_fix;Photon;microcontroller board (arduino compatible);mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;RevEd_PICAXE_08;PICAXE-08;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_08M;PICAXE-08M;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_14M;PICAXE-14M;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_18;PICAXE-18;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_18A;PICAXE-18A;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_18M;PICAXE-18M;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_18X;PICAXE-18X;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_20M;PICAXE-20M;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_20X2;PICAXE-20X2;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28;PICAXE-28;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28A;PICAXE-28A;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28X;PICAXE-28X;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28X1;PICAXE-28X1;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28X2;PICAXE-28X2;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_28X2_3V;PICAXE-28X2-3V;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_40X;PICAXE-40X;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_40X1;PICAXE-40X1;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_40X2;PICAXE-40X2;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;RevEd_PICAXE_40X2_3V;PICAXE-40X2-3V;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;83fdcaa81d3a1b40d252954136f96f24;PIC 16F877A;Microcontroller Board (PICAXE);mcu-non-supporté;mcu:picaxe;non;picaxe;;non
+fritzing;cb9c6041c0b15c9c1a63560527d7693a;Peppermill Power Board;;à-modéliser;battery;non;;;non
+fritzing;PocketBeagle;PocketBeagle;Computer;inconnu;;non;;;non
+fritzing;d8f570d723ea4d14f9b61b34575a9699;Power plug;Power Plug;inconnu;;non;;;non
+fritzing;PowerBoost 500C - Adafruit;PowerBoost 500 Charger;PowerBoost;inconnu;;non;;;non
+fritzing;33b94ebdb1ef4e7cf0f8425956cfca60;Round Pushbutton;Switch - 2 pin;simulé;pushbutton;oui;;;non
+fritzing;2bbfed89356b4ec4a94ac6cee00e301f;RFM12B Transceiver DIP Package;RFM12;à-modéliser;chip:radio-module;non;;;non
+fritzing;RFM12b_hope_fix;RFM12b HopeRF Transceiver;RFM12B Transreceiver;à-modéliser;chip:radio-module;non;;;non
+fritzing;RFM23BP;RFM23BP;lehoop;à-modéliser;chip:radio-module;non;;;non
+fritzing;RFduinoSMD_fix;RFduino SMD;rfduino;inconnu;;non;;;non
+fritzing;RJ45_TRXCOM;RJ45-TRXCOM;RJ;netlist;wire;oui;;;non
+fritzing;RS_Pro_32_1-row_ab_male;RS Pro 1-row ab male 32 pins;RS Pro;netlist;wire;oui;;;non
+fritzing;RS_Pro_32_1-row_straight_female;RS Pro 1-row straight female 32 pins;RS Pro;netlist;wire;oui;;;non
+fritzing;raspberry_pi_3_rev-1.2;Raspberry Pi 3;cpu board (raspberry pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry_Pi_2_v1.1;Raspberry Pi 2;CPU Board (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry Pi A;Raspberry Pi A;CPU Board (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry Pi B(rev1);Raspberry Pi B rev1;CPU Board (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry Pi B(rev2);Raspberry Pi B rev2;CPU Board (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry Pi B+;Raspberry Pi B+;CPU Board (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Raspberry_Pi_Zero_rev1.1;Raspberry Pi Zero;cpu board (raspberry pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;Real_Time_Clock_Module___DS1307_RTC_Breakout_Board;Real Time Clock Module - DS1307 RTC Breakout Board;Real Time Clock Breakout;simulé;ds1307;oui;;;non
+fritzing;P1000K_laydown;Rectifier Diode 10A;diode;à-modéliser;diode;non;;;non
+fritzing;P1000K_standup;P1000K;diode;à-modéliser;diode;non;;;non
+fritzing;RioRand_LM2596_94ce9810d0922bc731e2f315085d46ab_1;RioRand LM2596;converter;inconnu;;non;;;non
+fritzing;alps_stec12e07_fix;Rotary Encoder;rotary encoder;simulé;encoder;oui;;;non
+fritzing;Rotary_Switch_12x1_6ea97bf52c0dd3f7e91820cbb831579b_2;Rotary_Switch_12x1;switch;modèle-existant;switch;oui;;;non
+fritzing;f75fce820d6290130b78084babcfe946;Square Pushbutton;Switch - 2 pin;simulé;pushbutton;oui;;;non
+fritzing;S1133;S1133 Si Photodiode;Photodiode;à-modéliser;diode;non;;;non
+fritzing;SCW05B05;SCW05B-05;DC-DC Converter;inconnu;;non;;;non
+fritzing;SIM800L_ffc8b43381ee538161803713ee68337c_5;SIM800L;GSM;à-modéliser;chip:radio-module;non;;;non
+fritzing;SL-SHT-25-DIP_0764396493207601fe5d973e55dd9b62_13;StrawberryLinux SHT25 Sensor module;SHT;à-modéliser;analog-sensor;non;;;non
+fritzing;SL-SHT-25-RealSize_4be6181ca26c416ea6944fbbfc5094eb_2;StrawberryLinux SHT25 Sensor module;SHT;à-modéliser;analog-sensor;non;;;non
+fritzing;SM130_fix;SM130;Tranceiver;inconnu;;non;;;non
+fritzing;afdgarRevEd_24LC01;24LC01;EEPROM;simulé;eeprom24c;oui;;;non
+fritzing;a7b011d4-01c1-4879-bb6a-93483b7c211c4;74HC595 SMD;Logic IC;à-modéliser;chip:shift-595;non;;;non
+fritzing;c7acdd26ccb2e7e05c0ayxcva975c0afdsaPotentiometerModuleID;AD5206 Digital Potentiometer;IC-Poti;modèle-existant;potentiometer;oui;;;non
+fritzing;d91235e0-47e7-407c-ae93-15b2e2c482c8;NPN-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;;non
+fritzing;d3c0d44a-0983-4dc2-8ac1-95b91148f82a;PNP-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;;non
+fritzing;asdfRevEd_DS1302;DS1302;RTC;à-modéliser;chip:ds1302;non;;;non
+fritzing;4a300fed-afa9-4e78-a643-ec209be7e3b8;Rectifier Diode;Diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N4001;non
+fritzing;rectifier do-213aa;Rectifier Diode;Diode;à-modéliser;diode;non;;;non
+fritzing;e92ccfe0-3e83-4646-89d9-916162578685;Schottky Diode;Diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N5817;non
+fritzing;439632e4-b865-415e-9bda-daf63cb97dbcZenerDiodeModuleID;Zener Diode;Diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N4732A;non
+fritzing;603ColorLEDModuleID;Blue smd LED;LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;805ColorLEDModuleID;Blue smd LED;LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;1206ColorLEDModuleID;Blue smd LED;LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;034578dd-8cbd-41f9-a9c1-5aee236347ce;Basic FET N-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} N_MOSFET_GENERIC;non
+fritzing;034578dd-8cbd-41f9-a9c1-5aee236347ce-DPak;Basic FET N-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} N_MOSFET_GENERIC;non
+fritzing;1001AAfdgfgcAB555Timer;555 Timer;Timer IC;à-modéliser;chip:ne555;non;;;non
+fritzing;2c9e5d66-f353-4a21-8f61-adcea17c88ca;Basic FET P-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} P_MOSFET_GENERIC;non
+fritzing;2c9e5d66-f353-4a21-8f61-adcea17c88ca-DPak;Basic FET P-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} P_MOSFET_GENERIC;non
+fritzing;SO-28W;SO-28W;Generic IC;inconnu;;non;;;non
+fritzing;SO-32W;SO-32W;Generic IC;inconnu;;non;;;non
+fritzing;SO-36w;SO-36w;Generic IC;inconnu;;non;;;non
+fritzing;SO-36x;SO-36x;Generic IC;inconnu;;non;;;non
+fritzing;SO08w;SO08w;Generic IC;inconnu;;non;;;non
+fritzing;SO14;SO14;Generic IC;inconnu;;non;;;non
+fritzing;SO16w;SO16w;Generic IC;inconnu;;non;;;non
+fritzing;adsfRevEd_ULN2003A;ULN2003A;Darlington Transistor Driver;à-modéliser;chip:uln2003;non;;;non
+fritzing;1238DBdfgDC00-vofdghfhjaer;Voltage Regulator - 5V;Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;C74DAFDC-B12B-4759-AC52-27344fdgsfA2C2209;atmega168 smd;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;SMDCrystalModuleID;Crystal;oscillator;netlist;crystal;non;;;non
+fritzing;9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;;non
+fritzing;f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;;non
+fritzing;e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;;non
+fritzing;fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;;non
+fritzing;603InductorModuleID;Inductor;air-core inductor;netlist;inductor;non;;L{instanceTitle} {net connector0} {net connector1} {inductance} IC=0;non
+fritzing;805InductorModuleID;Inductor;air-core inductor;netlist;inductor;non;;L{instanceTitle} {net connector0} {net connector1} {inductance} IC=0;non
+fritzing;1206InductorModuleID;Inductor;air-core inductor;netlist;inductor;non;;L{instanceTitle} {net connector0} {net connector1} {inductance} IC=0;non
+fritzing;c27f4ada-fa5c-46ad-9946-a7defxyg687faba7;LM 358 Dual Op-Amp;Op-Amp IC;à-modéliser;analog-ic;non;;;non
+fritzing;a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID;Ceramic Capacitor;Capacitor [bidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;75f728f5-a5d6-435d-8790-d57fd4f5cafeCapacitorModuleID;Ceramic Capacitor;Capacitor [bidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;1e1cbd15-a784-4e41-a3e7-fd0ce4380a2cCapacitorModuleID;Ceramic Capacitor;Capacitor [bidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;20A9BBasdfEEasdf34_ST;Pushbutton;Switch;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Passives-RESISTOR-0402-ResistorModuleID;220 Ω Resistor;Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;lijaenargnn-ResistorModuleID;220 Ω Resistor;Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;lijae56546nar346gnn-ResistorModuleID;220 Ω Resistor;Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;lijaeag5654yx6narfd346gnn-ResistorModuleID;220 Ω Resistor;Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;fd80c64b-5cb0-4ae6-8254-6db49f6504ebCapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;6c575724-27cc-446c-a1f0-febb6321a5c9CapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;89068509-60af-45bf-a80d-a6a3b79f787fCapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;788a4e21-da42-4423-b1af-fcd61c29b057CapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;27369186df1356095c40b1ee42161406;Hex Inverter Schmitt Trigger SN74HC14;Inverter Schmitt Trigger;inconnu;;non;;;non
+fritzing;6c827eae3a7dcd0ffcc417254b4159b0;SN74LS14N;74xx Series;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;961807c738804558a7a2-403120c513dc;SN74LS20N;74xx Series;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;f5a254ffda17133e1a1e658278e5abce;SN74LS21N;74xx Series;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;37cd03ff9ef946e7aa6617af82fc08fa;SN74LS32N;74xx Series;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;SN74LVC2G14DBVR_fdd88c7268b73ebcc4ab7e9b12fb8353_2;SN74LVC2G14DBVR;inverting schmitt trigger;inconnu;;non;;;non
+fritzing;SPARKCORE_v1_fix;Spark Core (v1.0);microcontroller board (arduino compatible);mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;22b3bd892734fe28cfbcd54edd4c2a6a;STM32F103;IC;inconnu;;non;;;non
+fritzing;STM32F103C8T6_blue_mini_db4c63b0e434949d3cc651e6f45c9298_3;STM32F103C8T6 blue mini board;microcontroller board (blue pill);mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;STM32_Nucleo_board;STM32 Nucleo boards;NucleoBoard;mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;Linit_One_Board_94e356fb7a34b9386a6476cf67d34c6a_12;LinkIt ONE board;microcontroller board (seed studio);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;PC817_a466caa54dc5d95f2da2ae11f1fcef1b_3;Sharp PC817;Optocoupler;à-modéliser;analog-ic;non;;;non
+fritzing;PC847X_7eb43b60a64029b53561d2a746e15e5e_1;Sharp PC847X;Optocoupler;à-modéliser;analog-ic;non;;;non
+fritzing;Sony_Spresense_Extension_CXD5602PWBEXT1_002;Sony's Spresense Extension Board;Spresense;mcu-non-supporté;mcu:spresense;non;spresense;;non
+fritzing;Sony_Spresense_CXD5602PWDCAM1_002;Sony's Spresense Camera Board;Spresense;mcu-non-supporté;mcu:spresense;non;spresense;;non
+fritzing;SonySpresense_CXD5602PWBLM1_003;Sony's Spresense LTE Extension Board;Spresense;mcu-non-supporté;mcu:spresense;non;spresense;;non
+fritzing;Sony_Spresense_CXD5602PWDMAIN1_003;Sony's Spresense Main Board;Spresense;mcu-non-supporté;mcu:spresense;non;spresense;;non
+fritzing;SparkfunIMUBreakoutMPU-9250;SparkFun IMU Breakout - MPU-9250;IMU Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;Sparkfun_TiltaWhirl;SparkFun RPI-1031 Tilt-a-Whirl Breakout;SparkFun Breakout Boards;modèle-existant;switch;oui;;;non
+fritzing;Subminiature_Rotary_Switch_RM-series;RM-series Subminiature Rotary Switch;rotary switch;modèle-existant;switch;oui;;;non
+fritzing;TE_RELAY;RELAY;TE General Purpose Relays;simulé;relay;oui;;;non
+fritzing;ti_launchpad-rev1.5;TI Launchpad MSP430G2;microcontroller board (texas instruments);mcu-non-supporté;mcu:msp430;non;msp430;;non
+fritzing;1de0685180965d3848aca197945d624e;TPA2000D1 Audio Amplifier;Amplifier IC;à-modéliser;analog-ic;non;;;non
+fritzing;5613072d61faed3e547f73435c9afc67;TPA2000D1 Audio Amplifier;Amplifier IC;à-modéliser;analog-ic;non;;;non
+fritzing;0c318f344d393b9643efec3bcc0a8fc1;TPA2000D1 Audio Amplifier;Amplifier IC;à-modéliser;analog-ic;non;;;non
+fritzing;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;Taiway 100 series Switch;simulé;switch;oui;;;non
+fritzing;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_actuator;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;Taiway 100 series Switch;modèle-existant;switch;oui;;;non
+fritzing;Taiway-100-SP-X-T1-X-X-B1-M1_SPDT_miniature_toggle_switch_body;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;Taiway 100 series Switch;simulé;switch;oui;;;non
+fritzing;Taiway-100-SP-X-T1-X-X-B1-M2_SPDT_miniature_toggle_switch;Taiway 100-SP-X-T1 SPDT Miniature Toggle Switch;Taiway 100 series Switch;simulé;switch;oui;;;non
+fritzing;TalonSRX_1;Talon SRX;FRC;inconnu;;non;;;non
+fritzing;288ea56ea458fbe4774256402d9b0e34;Teensy++ 2.0;Microcontroller Board (Teensy);mcu-non-supporté;mcu:teensy;non;teensy;;oui
+fritzing;a0bc75e3536cc51ac28b344cead00745;Teensy 2.0;Microcontroller Board (Teensy);mcu-non-supporté;mcu:teensy;non;teensy;;oui
+fritzing;Teensy3.0+pads;Teensy 3.0;microcontroller board (teensy);mcu-non-supporté;mcu:teensy;non;teensy;;non
+fritzing;Teensy3.0;Teensy 3.0;microcontroller board (teensy);mcu-non-supporté;mcu:teensy;non;teensy;;non
+fritzing;4d1eb8f243c1aba7afe676122ea516cc_2;Textile Pushbutton;Textile Sensor;simulé;pushbutton;oui;;;non
+fritzing;d206ca0d70364191f0b3fd30d5e53c5d;Tilt Switch;Tilt Switch;simulé;switch;oui;;;non
+fritzing;RevEd_ULN2003A;ULN2003A;Darlington Transistor Driver;à-modéliser;chip:uln2003;non;;;non
+fritzing;RevEd_ULN2803A;ULN2803A;Darlington Transistor Driver;à-modéliser;transistor;non;;;non
+fritzing;US-100;US-100 Ultrasonic Distance Sensor;distance sensor;simulé;hcsr04;oui;;;non
+fritzing;5e3b9f7a14a1627168e700bfc9a03b3c;USB connector;USB Connector;netlist;wire;oui;;;non
+fritzing;VRM_1;VRM;frc;inconnu;;non;;;non
+fritzing;WIZ820io_fix;WIZ820io;networkmodule;inconnu;;non;;;non
+fritzing;FINALWEIO_ff7656622014dbb325626f2fefde52eb_1;WeIO;microcontroller board;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;WeMos_D1_Mini_1_Button_Shield_no_headers;WeMos D1 Mini 1 Button Shield;WeMos D1 Mini Shield;modèle-existant;pushbutton;oui;;;non
+fritzing;WeMos_D1_Mini_Battery_Shield_no_headers;WeMos D1 Mini Battery Shield;WeMos D1 Mini Shield;à-modéliser;battery;non;;;non
+fritzing;WeMos_D1_Mini_Dual_Base_Shield_no_headers;WeMos D1 Mini Dual Base Shield;WeMos D1 Mini Shield;netlist;wire;oui;;;non
+fritzing;WeMos_D1_Mini_Micro_SD_Shield_no_headers;WeMos D1 Mini Micro SD Shield;WeMos D1 Mini Shield;modèle-existant;chip:sdcard;oui;;;non
+fritzing;WeMos_D1_Mini_Motor_Shield_no_headers;WeMos D1 Mini Motor Shield;WeMos D1 Mini Shield;à-modéliser;dc-motor;non;;;non
+fritzing;WeMos_D1_Mini_OLED_Shield_no_headers;WeMos D1 Mini OLED Shield;WeMos D1 Mini Shield;modèle-existant;chip:ssd1306;oui;;;non
+fritzing;WeMos_D1_Mini_Protoboard_Shield_no_headers;WeMos D1 Mini Protoboard Shield;WeMos D1 Mini Shield;netlist;wire;oui;;;non
+fritzing;WeMos_D1_Mini_Relay_Shield_V2_no_headers;WeMos D1 Mini Relay Shield V2;WeMos D1 Mini Shield;modèle-existant;relay;oui;;;non
+fritzing;WeMos_D1_Mini_Relay_Shield_no_headers;WeMos D1 Mini Relay Shield;WeMos D1 Mini Shield;modèle-existant;relay;oui;;;non
+fritzing;WeMos_D1_Mini_WS2812B_RGB_Shield_no_headers;WeMos D1 Mini WS2812B RGB Shield;WeMos D1 Mini Shield;modèle-existant;chip:ws2812;oui;;;non
+fritzing;WeMos_D1_mini_fixed;WeMos D1 Mini;WeMos D1 Mini;inconnu;;non;;;non
+fritzing;WeMos_D1_mini_male_headers_above_fix;WeMos D1 Mini;WeMos D1 Mini;inconnu;;non;;;non
+fritzing;b7c86ac27f1d86eafa64253206dff603;Wiring S;Microcontroller Board (Wiring);mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;xl4016_34b86ee4d060887cc6ea26a024730a87_1;DC_DC_XL4016;dc-dc convertor;inconnu;;non;;;non
+fritzing;YumoE6B2_1;YumoE6B2;rotary encoder;simulé;encoder;oui;;;non
+fritzing;aisler_cloud_donuts;Aisler Cloud;Donut;inconnu;;non;;;non
+fritzing;amplifiec282e335760549a2a23809e026cc5450;Breakout Board for Electret Microphone;Microphone Breakout;modèle-existant;sensor-module;oui;;;non
+fritzing;aoz3013pi_0671c5779d4831e9bb583672ac1d7afe_1;APZ3013PI;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;aoz3018pi_4b4d7335497bbf379c232d88829b4eaf_1;APZ3018PI;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;pcb-arduino-intel-galileo-half-pcb;Arduino Intel Galileo Shield/2 PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;pcb-arduino-intel-galileo-pcb;Arduino Intel Galileo Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;one_layer_Arduino_Mega_R3_PCB;Arduino Mega Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;Arduino_Mega_Rev3_PCB;Arduino Mega Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;423120090505;Arduino Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;pcb-arduino-r3-shield;Arduino Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;pcb-arduino-r4wifi-shield;Arduino R4 Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;arduino_Uno_Rev3(fix);Arduino Uno (Rev3);microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;arduino_Yun(rev1)_v1;Arduino Yun;microcontroller board (arduino);mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;oui
+fritzing;arduino_mega_sensor_shield_v20_bd1049fc611e766457ee7b1378778293_10;Arduino Mega Sensor Shield v2.0;arduino shield;à-modéliser;analog-sensor;non;;;non
+fritzing;arduino_uno(rev3)-icsp_only;Arduino Uno (Rev3) - ICSP;microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;arduino_uno(rev3)-icsp;Arduino Uno (Rev3) - ICSP;microcontroller board (arduino);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;atlas-sientific_Conductivity Circuit;Conductivity Circuit;Conductivity;inconnu;;non;;;non
+fritzing;atlas-sientific_D.O. Circuit;D.O. Circuit;"Dissolved
+Oxygen";inconnu;;non;;;non
+fritzing;atlas-sientific_Debugger;Debugger;Connector;netlist;wire;oui;;;non
+fritzing;atlas-sientific_ENV-32X;ENV-32X Flash Memory Data Logger;Memory;inconnu;;non;;;non
+fritzing;atlas-sientific_FLO-30 Circuit;FLO-30 Circuit;Flow;inconnu;;non;;;non
+fritzing;atlas-sientific_ORP Circuit;ORP Circuit;ORP;inconnu;;non;;;non
+fritzing;atlas-sientific_PWR-SNS;PWR-SNS;Power;inconnu;;non;;;non
+fritzing;atlas-sientific_Pre-AssembledFemaleBNC;Pre-Assembled Female BNC;Atlas;inconnu;;non;;;non
+fritzing;atlas-sientific_RJ-11;RJ-11 Connector with Breakout Board;Flow;netlist;wire;oui;;;non
+fritzing;atlas-sientific_Serial Port Connector;Serial Port Connector;Connector;netlist;wire;oui;;;non
+fritzing;atlas-sientific_pH Circuit;pH Circuit;pH;inconnu;;non;;;non
+fritzing;8e4b4f3e54f56b3f712afc6a8e6a8a71;atmega168;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;atmega328-tqfp;ATmega328;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;8e4b4f3e54f56b3f712afc6a8e6a8a71328;atmega328;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;f43b34feed8ba4cccf5782691a06147f;Audio Jack (TRRS) 3.5mm;Audio Connector;modèle-existant;sensor-module;oui;;;non
+fritzing;AVR_SPI_PROG-PTH;AVR 10-pin ICSP Header;sparkfun ICSP Header;netlist;wire;oui;;;non
+fritzing;bareconductive_touchboard;Bare Conductive Touch Board;microcontroller board;mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;non
+fritzing;basic-re0750cfe91b854b78be2154ffc8101a37;Relay;Relay;modèle-existant;relay;oui;;;non
+fritzing;1238DBDC00-toggle-switch;Toggle Switch;Switch - 3 pin;simulé;switch;oui;;R{instanceTitle} {net connector0} {net connector1} {contact resistance};non
+fritzing;1238DBDC00-toggle-switch_pressed;Toggle Switch;Switch - 3 pin;simulé;switch;oui;;R{instanceTitle} {net connector2} {net connector1} {contact resistance};non
+fritzing;1001ABDC04;Basic FET N-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} N_MOSFET_GENERIC;non
+fritzing;1001ABDC27;Basic FET P-Channel;FET-Transistor;à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} P_MOSFET_GENERIC;non
+fritzing;1238DBDC00;npn-Powertransistor;Bipolar Transistor;à-modéliser;transistor;non;;;non
+fritzing;1237DBDC00;pnp-Powertransistor;Bipolar Transistor;à-modéliser;transistor;non;;;non
+fritzing;1000AFDF10011leg;Battery;Battery;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;Blend_Micro_1.0;Blend Micro v1.0;Blend Micro;à-modéliser;chip:bt-uart;non;;;non
+fritzing;bmp180_breakout;Barometric Pressure Sensor - BMP180 Breakout (GY-68);pressure sensor breakout;à-modéliser;chip:bmp180-280;non;;;non
+fritzing;BreadboardModuleID;Generic Bajillion Hole Breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;Breadboard-RSR03MB102-ModuleID;RSR 03MB102 Breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;calliope-mini-3_2;Calliope mini 3;Calliope mini 3;à-modéliser;chip:bt-uart;non;;;non
+fritzing;100milCeramicCapacitorModuleID;Ceramic Capacitor;Capacitor [bidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;200milCeramicCapacitorModuleID;Ceramic Capacitor;Capacitor [bidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;LargeElectrolyticCapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;MediumElectrolyticCapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;SmallElectrolyticCapacitorModuleID;Electrolytic Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;capacitor_elko_goldcap_4.0F_92eef0d1d2f548b9db9918a1769107d3_2;Electrolytic Capacitor;capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;10mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;15mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;22.5mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;27.5mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;37.5mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;5mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;7.5mmPPCapacitor_CapacitorModuleID;Film/Foil Capacitor;Capacitor [pp];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;100milTantalumCapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;200milTantalumCapacitorModuleID;Tantalum Capacitor;Capacitor [unidirectional];netlist;capacitor;non;;C{instanceTitle} {net connector0} {net connector1} {capacitance} IC=0;non
+fritzing;chipkit_BasicIOShield;chipKIT Basic I/O Shield;chipKIT;netlist;wire;oui;;;non
+fritzing;chipkit_MX4;chipKIT™Pro MX4;chipKIT;inconnu;;non;;;non
+fritzing;chipkit_MotorShield;chipKIT Motor Shield;chipKIT;à-modéliser;dc-motor;non;;;non
+fritzing;chipkit_WF32;chipKIT WF32;chipKIT;inconnu;;non;;;non
+fritzing;346b613c666d64fc5ac622407ace7130;mbed;Microcontroller Board (MBED);mcu-non-supporté;mcu:mbed;non;mbed;;non
+fritzing;0d68adbdf34156383180850897173015;Modified Pico;Microcontroller Board (Arduino);mcu-supporté;mcu:rp2040;oui;rp2040;;non
+fritzing;d30f97b6fbe1asdad59ea7f0d636a7a;Parallax Propeller D40;Microcontroller (Propeller);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;2c9d427b475ef8d07dc752a4362af0ae;Wiring;Microcontroller Board (Wiring);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;9801da71ed31be24b64d311bc9a1b0b0;Wiring Mini;Microcontroller Board (Wiring);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;FreqCtrl-OSCILLATOR-3225;OSCILLATOR;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;CrystalModuleID;Crystal;oscillator;netlist;crystal;non;;;non
+fritzing;1000FADF10011leg;DC Motor;DC Motor;à-modéliser;dc-motor;non;;R{instanceTitle} {net connector0} {net connector0}_{instanceTitle}_aux {resistace};non
+fritzing;DCPulseSourceModuleID;DC Pulse;voltage source;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} PULSE({initial voltage} {pulsed voltage} {delay time} {rise time} {fall time} {pulse width} {period} 0);non
+fritzing;diac_db3_d93f6c1a94ffd52562268be2e62b9775_9;DIAC Diode;diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N4001;non
+fritzing;c04a5dd707ca537800655cb3aa4b2048;DIN-5 jack (MIDI);DIN connector;netlist;wire;oui;;;non
+fritzing;3254CBFC44diode;Rectifier Diode;Diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N4001;non
+fritzing;145554CBFC44diode;Schottky Diode;Diode;à-modéliser;diode;non;;D{instanceTitle} {net connector1} {net connector0} DI_1N5817;non
+fritzing;xc307sadf951b6bdd0d67c0d2ad67eabZenerDiodeModuleID;Zener Diode;Diode;à-modéliser;diode;non;;X{instanceTitle} {net connector1} {net connector0} DI_1N4732A;non
+fritzing;dquidio;dquidio board;Microcontrollerboard (DquidIO);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;dquidio_GPRS;dquidio_GPRS board;Microcontrollerboard (DquidIO);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;ds1809_ic_dip;DS1809;DS1806;inconnu;;non;;;non
+fritzing;Electromechanical-BATTERY-2-AA;BATTERY-2;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;Electromechanical-BATTERY-2-AAA;BATTERY-2;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;Electromechanical-BATTERY-AA-KIT;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;Electromechanical-BATTERY-AA;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;Electromechanical-BATTERY-AAA;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;electron_board;Electron;microcontroller board (arduino compatible);mcu-non-supporté;mcu:stm32;non;stm32;;non
+fritzing;fc-51_85d98481ce3be6f2e9b641181c0f798b_1;fc-51;Line sensor;à-modéliser;analog-sensor;non;;R{instanceTitle}a {net connector1} {net connector2} 130;non
+fritzing;fc-51_85d98481ce3be6f2e9b641181c0f798b_2;fc-51;Line sensor;à-modéliser;analog-sensor;non;;R{instanceTitle}a {net connector1} {net connector2} 130;non
+fritzing;force_sensor_resistor_025in_6in_5_FsrModuleID;Basic Flex Resistor;FSR;simulé;analogSensor;oui;;;non
+fritzing;force_sensor_resistor_circular_05in_5_FsrModuleID;Basic Force Sensing Resistor (FSR);FSR;simulé;analogSensor;oui;;;non
+fritzing;fritzing_donuts-white.fzp;Fritzing Logo;Donut;décoratif;decor;non;;;non
+fritzing;fritzing_donuts;Fritzing Logo;Donut;décoratif;decor;non;;;non
+fritzing;gear-motor_2;gear-motor;DC Motor;à-modéliser;dc-motor;non;;;non
+fritzing;generic_sip_2_300mil;SIP - 2 pins;Generic IC;inconnu;;non;;;non
+fritzing;generic_small_6V_solar_panel_2;Small 6V Solar Panel;Solar Panel;inconnu;;non;;;non
+fritzing;c4256c251d53ee723058f86aa6d016a2;GogoBoard 4.0;Microcontroller Board (GogoBoard);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;grove_beginner_kit_complete_ae200;Grove Beginner Kit;Assembly;inconnu;;non;;;non
+fritzing;a4f38a10-dd92-11dd-a3e2-001f5b3a17a4;H-Bridge;IC;à-modéliser;dc-motor;non;;;non
+fritzing;HalfBreadboardModuleID;Half-Breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;HalfMinusBreadboardModuleID;BB-301;Breadboard;netlist;wire;oui;;;non
+fritzing;hc-sr0489a24442a28f4051a3a8757dd4825d87;HC-SR04 Ultrasonic Distance Sensor;distance sensor;simulé;hcsr04;oui;;;non
+fritzing;hirose-df13-2p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-2p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-3p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-3p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-4p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-4p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-5p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-5p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-6p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-6p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-7p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-7p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-8p-125h;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;hirose-df13-8p-125v;Hirose DF13 Series Header;Hirose DF13 Series;netlist;wire;oui;;;non
+fritzing;huzzah_esp8266;Adafruit HUZZAH ESP8266 Breakout;Breakout  Boards;mcu-non-supporté;mcu:esp8266;non;esp8266;X{instanceTitle} {net connector1} {net connector2} {net connector3} {net connector4} {net connector5} {net connector6} {net connector7} {net connector8} AD8210;non
+fritzing;hx711_weightsensor;HX711 Weighing Sensor Module;weighing sensor breakout;modèle-existant;chip:hx711;oui;;;non
+fritzing;icl7660_44fc8a045bba7b5d59c3f73c1e79ff67_1;ICL7660;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;icl7660_dip_a69567b07fdd8c38176b0c6f9ef2093f_1;ICL7660 (DIP);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;icl7662 (dip)_b0b26f8cea2efc2a43aad86f232f436b_1;ICL7662 (DIP);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;icl7662 (soic)_ceb3f31b17d1c702d898c345cb9aa959_1;ICL7662 (SOIC);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;IlluminatedTactileSwitch12_7mm_with_support_631e09;Illuminated Tact LED Switch 12.7mm with supports;Tactile button;modèle-existant;led;oui;;;non
+fritzing;56bed03878064b8286b71d5240035138InductorModuleID;Inductor;air-core inductor;netlist;inductor;non;;L{instanceTitle} {net connector0} {net connector1} {inductance} IC=0;non
+fritzing;beab33bd7feee277622ef76dd6e79e4d;Infrared Proximity Sensor;Distance Sensor;simulé;analogSensor;oui;;R{instanceTitle}a {net connector1}_{instanceTitle}_aux {net connector0} 50;non
+fritzing;intel-arduino_galileo-(simple);Intel Galileo;microcontroller board (intel);mcu-non-supporté;mcu:intel;non;intel;;non
+fritzing;intel-arduino_galileo;Intel Galileo;microcontroller board (intel);mcu-non-supporté;mcu:intel;non;intel;;non
+fritzing;intel-arduino_galileo_gen2-(simple);Intel Galileo Gen2;microcontroller board (intel);mcu-non-supporté;mcu:intel;non;intel;;non
+fritzing;intel-arduino_galileo_gen2;Intel Galileo Gen2;microcontroller board (intel);mcu-non-supporté;mcu:intel;non;intel;;non
+fritzing;intel_edison_arduinobreakout;Intel Edison Arduinobreakout;microcontroller board (intel);mcu-non-supporté;mcu:intel;non;intel;;non
+fritzing;ky_006_1;Passive Buzzer;passive buzzer;simulé;buzzer;oui;;;non
+fritzing;LCD-GDM1602K;LCD screen;LCD Display;simulé;lcd;oui;;;non
+fritzing;0d35715c371dab9d8b52b3c09444f755ColorLEDModuleID;RGB LED (com. anode, rbg);LED;simulé;rgbLed;oui;;D{instanceTitle}R {net connector1} {net connector0} LED_GENERIC;non
+fritzing;f5sadfcefde5f807268983b38d37da5dColorLEDModuleID;RGB LED - (4 legs);LED;simulé;rgbLed;oui;;D{instanceTitle}R {net connector1} {net connector0} LED_GENERIC;non
+fritzing;74f3591ccbd4ba20730577a93d0aeda9ColorLEDModuleID;RGB LED (com. cathode, rbg);LED;simulé;rgbLed;oui;;D{instanceTitle}R {net connector0} {net connector1} LED_GENERIC;non
+fritzing;d4d5af9700923b8a114f57961f29a8a0ColorLEDModuleID;RGB LED (com. cathode, rgb);LED;simulé;rgbLed;oui;;D{instanceTitle}R {net connector0} {net connector1} LED_GENERIC;non
+fritzing;e89358121bacffbe9b6372e42e4799f4LEDModuleID;RGB LED (6 legs);LED;simulé;rgbLed;oui;;;non
+fritzing;AnodeLEDSuperfluxModuleID;Super Flux LED blue;SuperFlux LED;simulé;led;oui;;D{instanceTitle} {net connector0} {net connector1} LED_GENERIC;non
+fritzing;CathodeLEDSuperfluxModuleID;Super Flux LED blue;SuperFlux LED;simulé;led;oui;;D{instanceTitle} {net connector1} {net connector0} LED_GENERIC;non
+fritzing;AnodeLEDRGBSuperfluxModuleID;Super Flux RGB LED (com. anode);SuperFlux LED;simulé;rgbLed;oui;;;non
+fritzing;CathodeLEDRGBSuperfluxModuleID;Super Flux RGB LED (com. cathode);SuperFlux LED;simulé;rgbLed;oui;;;non
+fritzing;pcb-lightblue-bean-shield;LightBlue Bean Shield PCB;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;linino_dogUSB;linino dogUSB;Microcontroller Board (linino);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;linino_dogrj45;linino dogRJ45;Microcontroller Board (linino);inconnu;;non;;;non
+fritzing;linino_one_rev1;linino one;Microcontroller Board (linino);mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;lm2574_dip_66badd838e8393d3c0dbcb8723600919_5;LM2574 (DIP);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2574_soic_139fde836b26224f66fa149e18beb2eb_2;LM2574 (SOIC);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2575_f4990627fb40e38fcd573bd74d3d7e4c_2;LM2575 (TO220);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2575_to263_5b86049dfb531778c02a1ede4e31e375_1;LM2575 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2576_af865fdbce219b6e1655050c6b30f5cb_10;LM2576;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2576_to220_1dca9729a1f57f4b234b0ac8bb7693a7_3;LM2576;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2577_to220_15854342;LM2577 (TO220);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2577_to263_8fc1255a99f187de1e702ceedefc2a0b_1;LM2577 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2596_to220_f44cb37d8d6021cdacac7094cee01f17_1;LM2596 (TO220);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;lm2596_to263_2cc7b20badfc99329be65b67ba7adc35_1;LM2596 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;LM34_THT;LM34 Temperature Sensor;temperature sensor;simulé;analogSensor;oui;;;non
+fritzing;LM35_THT;LM35 Temperature Sensor;temperature sensor;simulé;analogSensor;oui;;;non
+fritzing;a59353bd0db0225dc22770e292c622f3;LM 358 Dual Op-Amp;Op-Amp IC;à-modéliser;analog-ic;non;;;non
+fritzing;5c5090e231dbe30e6bd4b9e2e7949902;Loudspeaker;Loudspeaker;à-modéliser;speaker;non;;;non
+fritzing;lumberg_rca_jeita_rc-5231;RCA;lumberg;inconnu;;non;;;non
+fritzing;UltrasonicMiniModule_a146ec24;Connector M40-1100300;pin header;netlist;wire;oui;;;non
+fritzing;maluska_dil_miniaturrelais_ry;maluska dil miniaturrelais;relay;modèle-existant;relay;oui;;;non
+fritzing;mcp3008;MCP3008;Generic A2D;à-modéliser;chip:mcp3008;non;;;non
+fritzing;mic2171_to263_428b5a4f1a2a4e9650fa890d6eadc123_1;MIC2171 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;mic4574_5ee57349869fd1a1da296bd15e8e1743_1;MIC4574;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;mic4575_to220_606f336f4be80536825ec230d0d79b65_1;MIC4575 (TO220);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;mic4575_to263_e9f75c5adeaad0de490ebb2c6da6e995_1;MIC4575 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;mic4576_to220_7ca7aead36ea07c96091208b0122f0cc_1;MIC4576 (TO220);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;mic4576_to263_98ea17460fdaa28f8d6fb0856792dbff_1;MIC4576 (TO263);voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;micro-USB_b_horizontal;Mini-USB _B_ connector with 5th pin broken out.;USB Connector;netlist;wire;oui;;;non
+fritzing;15719464aa8d63048081b2444ea6d39c;microSD Socket;Storage Connector;simulé;sdCard;oui;;;non
+fritzing;415c9d899a1e7de6c023ea0731bab117;Microphone;Microphone;modèle-existant;sensor-module;oui;;;non
+fritzing;microsdmodule;MicroSD Card Module;microsd;simulé;sdCard;oui;;;non
+fritzing;MiniBreadboardModuleID;Mini Breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;monacor_ltr_110_linetransformer;Monacor line transformer;Transformator;inconnu;;non;;;non
+fritzing;multimeter_c_ac_1;Multimeter (AC Current);Multimeter;à-modéliser;instrument;non;;;non
+fritzing;multimeter_c_dc_1;Multimeter (DC Current);Multimeter;à-modéliser;instrument;non;;V{instanceTitle} {net connector2} {net connector0} DC 0;non
+fritzing;multimeter_r_1;Multimeter (Ohmmeter);Multimeter;à-modéliser;instrument;non;;V{instanceTitle} {net connector1}A {net connector0} DC 1.5;non
+fritzing;multimeter_straight-black-probe_1;Multimeter straight black probe;Multimeter;à-modéliser;instrument;non;;;non
+fritzing;multimeter_straight-red-probe_1;Multimeter straight red probe;Multimeter;à-modéliser;instrument;non;;;non
+fritzing;multimeter_v_ac_1;Multimeter (AC Voltage);Multimeter;à-modéliser;instrument;non;;;non
+fritzing;multimeter_v_dc_1;Multimeter (DC Voltage);Multimeter;à-modéliser;instrument;non;;* Multimeter, com probe connected to {net connector0} and voltage probe connected to {net connector1};non
+fritzing;onoffshim_85f2f08e565750030faf26f30b4ef33c_1;Pimoroni OnOffShim;Pimoroni SHIM;inconnu;;non;;;non
+fritzing;optical_jack_orj-8;optical jack orj-8;Optical Jack;netlist;wire;oui;;;non
+fritzing;optical_jack_otj-8;optical jack otj-8;Optical Jack;netlist;wire;oui;;;non
+fritzing;1001AAACOptocoupler_fix;Optocoupler;Optocoupler;à-modéliser;analog-ic;non;;;non
+fritzing;4ChannelV1OscilloscopeModuleID;Oscilloscope;Oscilloscope;à-modéliser;instrument;non;;* Oscilloscope, com probe connected to {net connector0} and voltage probes connected to {net connector1}, {net connector2}, {net connector3} and {net connector4};non
+fritzing;93d4585be720f3982141f4d032f44c8e;Peltier Element;Peltier Element;à-modéliser;analog-sensor;non;;;non
+fritzing;8abf6496b5d466c7a1893c17a296a676;Piezo Speaker;Piezo;simulé;buzzer;oui;;;non
+fritzing;polarizedheader4pin_0.156in;polarizedheader 4pin 0.156in;polarized header;netlist;wire;oui;;;non
+fritzing;pololu0002_a988;Pololu A4988;stepper motor driver;à-modéliser;chip:stepper-driver;non;;;non
+fritzing;potentiometer_dial_switch_5_PotentiometerModuleID;25mm Dial Potentiometer with switch;Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;potentiometer_rotary_16mm_5_PotentiometerModuleID;Rotary Potentiometer (Large);Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;potentiometer_rotary_9mm_6_PotentiometerModuleID;Rotary Potentiometer (Small);Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;potentiometer_slider_5_PotentiometerModuleID;Slide Potentiometer;Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;potentiometer_trimmer_12mm_5_PotentiometerModuleID;12mm Trimmer Potentiometer (Large);Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;potentiometer_trimmer_6mm_5_PotentiometerModuleID;6mm Trimmer Potentiometer;Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;5_DCPowerSupplyModuleID;DC Power;voltage source;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;1_LabDCPowerSupplyModuleID;DC Power Supply;voltage source;à-modéliser;battery;non;;.model labPowerSuppyModel ilimit(r_out_source={internal resistance} r_out_sink={internal resistance} i_limit_source={max current} i_limit_sink={max current});non
+fritzing;1_GenericPulsePowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({initial voltage} {pulsed voltage} {delay time} {rise time} {fall time} {pulse width} {period} {number of pulses});non
+fritzing;1_PulsePowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({initial voltage} {pulsed voltage} {delay time} 1n 1n {pulse width} {period} {number of pulses});non
+fritzing;1_PWMPulsePowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({initial voltage} {pulsed voltage} {delay time} 1n 1n {{period}*{duty cycle}/100} {period} {number of pulses});non
+fritzing;1_SawtoothPowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({-1*{amplitude}+{offset voltage}} {{amplitude}+{offset voltage}} {delay time} {period} 1n 1n {period} {number of pulses});non
+fritzing;1_SinePowerSupplyModuleID;AC Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} SIN({offset voltage} {amplitude} {frequency} {delay time} {damping factor} {phase});non
+fritzing;1_SquarePulsePowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({initial voltage} {pulsed voltage} {delay time} 1n 1n {{period}/2} {period} {number of pulses});non
+fritzing;1_TriangularPowerSupplyModuleID;Pulse Power;voltage source;à-modéliser;spice-source;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} PULSE({-1*{amplitude}+{offset voltage}} {{amplitude}+{offset voltage}} {delay time} {{period}/2} {{period}/2} 1n {period} {number of pulses});non
+fritzing;powerpushbutton_adafruit;Adafruit Push-button Power Switch Breakout;Button;modèle-existant;pushbutton;oui;;;non
+fritzing;20A9BBEE34_ST-2leadbutton-horizon;Pushbutton;Switch - 2 pin;simulé;pushbutton;oui;;* Open switch {instanceTitle} between nets {net connector0} and {net connector1};non
+fritzing;20A9BBEE34_ST-2leadbutton-horizon_pressed;Pushbutton;Switch - 2 pin;simulé;pushbutton;oui;;R{instanceTitle} {net connector0} {net connector1} {contact resistance};non
+fritzing;20A9BBEE34_ST;Pushbutton;Switch;simulé;pushbutton;oui;;* Open switch {instanceTitle} between nets {net connector0} and {net connector2};non
+fritzing;20A9BBEE34_ST_pressed;Pushbutton;Switch;simulé;pushbutton;oui;;R{instanceTitle} {net connector0} {net connector2} {contact resistance};non
+fritzing;raspberry-pi-4B_1;Raspberry Pi 4B;cpu board (raspberry pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;raspberrypi-b+-pcb-shape;Raspberry Pi Shield;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;raspberrypi-pcb-shape;Raspberry Pi Shield;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;RaspIO_Duino;RaspIO Duino;Shield (Raspberry Pi);mcu-non-supporté;mcu:sbc;non;sbc;;non
+fritzing;c0e65b2d0c9003507cf4a3222e995a45;Reed switch;Reed Switch;simulé;switch;oui;;;non
+fritzing;ResistorModuleID;"220 &#8486; Resistor";Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;5BandResistorModuleID;Resistor;Resistor;simulé;resistor;oui;;R{instanceTitle} {net connector0} {net connector1} {resistance};non
+fritzing;37asdf3c843a342134a0e499f8a0b3ef6aCrystalModuleID;Resonator;oscillator;netlist;crystal;non;;;non
+fritzing;37asdf3c843a2127a0e499f8a0b3ef6aCrystalModuleID;Resonator;oscillator;netlist;crystal;non;;;non
+fritzing;a975d1270bd55d6fc3916947793f1a57;RFID Reader;RFID reader;à-modéliser;chip:rfid;non;;;non
+fritzing;roborio_1;roboRIO;robot controller;inconnu;;non;;;non
+fritzing;router_1;Rounter OpenMesh;FRC;inconnu;;non;;;non
+fritzing;rtc_ds3231_breakout;ZS-042 RTC Module;rtc;à-modéliser;chip:ds3231;non;;;non
+fritzing;scart_houseing_angle;Scart Houseing;scart;inconnu;;non;;;non
+fritzing;screw_terminal_2_100mil;Screw terminal - 2 pins;Screw Terminal;netlist;wire;oui;;;non
+fritzing;screw_terminal_2_200mil;Screw terminal - 2 pins;Screw Terminal;netlist;wire;oui;;;non
+fritzing;screw_terminal_2_3.5mm;Screw terminal - 2 pins;Screw Terminal;netlist;wire;oui;;;non
+fritzing;screw_terminal_2_300mil;Screw terminal - 2 pins;Screw Terminal;netlist;wire;oui;;;non
+fritzing;arch_pro_v1;Arch Pro V1.0;microcontroller board (mbed);mcu-non-supporté;mcu:mbed;non;mbed;;non
+fritzing;arch_v1.1;Arch V1.1;microcontroller board (mbed);mcu-non-supporté;mcu:mbed;non;mbed;;non
+fritzing;grove_3axis_digital_accelerometer_16g;Grove 3 Axis Digital Accelerometer 16g;Grove;à-modéliser;analog-sensor;non;;;non
+fritzing;grove_4digit_display;Grove 4 Digit Display;Grove;modèle-existant;pushbutton;oui;;;non
+fritzing;grove_button;Grove Button;Grove;modèle-existant;pushbutton;oui;;;non
+fritzing;grove_buzz;Grove Buzz;Grove;simulé;buzzer;oui;;;non
+fritzing;grove_infrared_emitter;Grove Infrared Emitter;Grove;modèle-existant;pushbutton;oui;;;non
+fritzing;grove_infrared_receiver;Grove Infrared Receiver;Grove;simulé;irReceiver;oui;;;non
+fritzing;grove_light_sensor;Grove Light Sensor;Grove;simulé;analogSensor;oui;;;non
+fritzing;grove_oled_128x96;Grove OLED 128x96;Grove;modèle-existant;chip:ssd1306;oui;;;non
+fritzing;grove_temperature_sensor;Grove Temperature Sensor;Grove;simulé;analogSensor;oui;;;non
+fritzing;seeeduino_v3;Seeeduino V3.0;microcontroller board (seeed);mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;3234DBDC80leg;Basic Servo;Servo;simulé;servo;oui;;;non
+fritzing;shaft-encoder_1;shaft encoder;shaft encoder;modèle-existant;rotary-encoder;oui;;;non
+fritzing;9f2b90fcf9c65c9bc09d570e3442069e;Solenoid;Solenoid;inconnu;;non;;;non
+fritzing;sparkcore-pcb-shape;Sparkcore Shield;Plain Vanilla PCB;netlist;wire;oui;;;non
+fritzing;SparkFun-AnalogIC-556-;556;sparkfun Timer;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-74HC4051_MUX-;74HC4051;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-74HC4052-DIP;74HC4052;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-74HC4052-SO;74HC4052;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-74VHC4052_ANALOG_MUX-;74VHC4052;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-ACS712-;ACS712;sparkfun Current Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-AnalogIC-AD5330-;AD5330;sparkfun DAC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-AD725-;AD725;sparkfun Video IC;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-AD7302-SMD;AD7302;sparkfun DAC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-AD7745-;AD7745;sparkfun CDC;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-AD7781-CRUZ;AD7781;sparkfun ADC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-AD7781-CRZ;AD7781;sparkfun ADC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-AD8397-EPAD-EPAD;AD8397;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-AD9835-;AD9835;sparkfun Waveform Generator;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-AS3400-;AS3400;sparkfun AS3400;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-DAC_MCP4725-SOT;MCP4725;sparkfun DAC;à-modéliser;chip:mcp4725;non;;;non
+fritzing;SparkFun-AnalogIC-HT8950-;HT8950;sparkfun Voice Modulator;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-LM358-;LM358;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LM386-;LM386;sparkfun Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LM393-;LM393;sparkfun Comparator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LMV324-;LMV324;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LMV358-;LMV358;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LT1014-;LT1014;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-LTC6244-;LTC6244;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-MAX323-;MAX323;sparkfun max323;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-MAX6675-;MAX6675;sparkfun Temperature Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-AnalogIC-MCP41XXX-;MCP41xxx;sparkfun Digital Potentiometer;modèle-existant;potentiometer;oui;;;non
+fritzing;SparkFun-AnalogIC-MCP42XXX-;MCP42xxx;sparkfun Digital Potentiometer;modèle-existant;potentiometer;oui;;;non
+fritzing;SparkFun-AnalogIC-MSGEQ7-SOIC;MSGEQ7;sparkfun MSGEQ7;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-MUX-74HC4067-SMD;74HC4067;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-MUX-TS3A5017-;TS3A5017;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-NE555-D;General purpose bipolar Timer;sparkfun Timer;à-modéliser;chip:ne555;non;;;non
+fritzing;SparkFun-AnalogIC-NE555-P;General purpose bipolar Timer;sparkfun Timer;à-modéliser;chip:ne555;non;;;non
+fritzing;SparkFun-AnalogIC-OPA344-;OPA344;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-OPAMP-DUAL-;Dual Op-Amp;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-OPAMP-DUAL-U;Dual Op-Amp;sparkfun Op-Amp;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-PCM1803-SMD;PCM1803;sparkfun ADC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-SV74LV4052APWR-;SV74LV4052APWR;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-SV74LV4052APWR-2;SV74LV4052APWR;sparkfun Analog MUX;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-AnalogIC-TVP5150-NTSC_DECODER-;TVP5150;sparkfun Video IC;inconnu;;non;;;non
+fritzing;SparkFun-AnalogIC-X9015_DIGI_POT-S;X9015;sparkfun Digital Potentiometer;modèle-existant;potentiometer;oui;;;non
+fritzing;SparkFun-Boards-WIZ811MJ-;WIZ811MJ;sparkfun wiz811mj;inconnu;;non;;;non
+fritzing;SparkFun-Boards-XPORT-;XPORT;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Boards-XPORT-DIRECT-;XPORT-DIRECT;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Boards-XPORT-DIRECT-SMD;XPORT-DIRECT;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-ATX24-RH;ATX24 Pin Power Supply Connector;sparkfun ATX24 Connector;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK-2.5MM;2.5mm Audio Jack;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK-PTH;3.5mm Audio Jack;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK-SMD;2.5mm Audio Jack;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK-SMD2;3.5mm Audio Jack;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK-SPECIAL_POGO_PINS;2.5mm Audio Jack;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK2-PTH;AUDIO-JACK2;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AUDIO-JACK2-SMD;AUDIO-JACK2;sparkfun Audio Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PRG_6-2X3_LOCK;AVR ISP 6 Pin;sparkfun ISP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PRG_6-NS;AVR ISP 6 Pin;sparkfun ISP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PRG_6-OFFSET_PADS;AVR ISP 6 Pin;sparkfun ISP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PRG_6-PTH;AVR ISP 6 Pin;sparkfun ISP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PROG-;AVR 10-pin ICSP Header;sparkfun ICSP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PROG2-PTH;AVR 10-pin ICSP Header;sparkfun ICSP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-AVR_SPI_PROG2-SMD;AVR 10-pin ICSP Header;sparkfun ICSP Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-BANANA_CONN-;BANANA_CONN;sparkfun Banana Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-BC9VPC-;BC9VPC;sparkfun 9V Battery Cradle;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Connectors-BNC-PTH;BNC;sparkfun BNC Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-RA;COMPUTER-PERIPHERAL-POWER;sparkfun Molex;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-COMPUTER-PERIPHERAL-POWER-VERTICAL;COMPUTER-PERIPHERAL-POWER;sparkfun Molex;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-D;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-H;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-HP;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-V;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-VB;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB25-VP;DB25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB9-FEMALE;DB9 Connector;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DB9-MALE;DB9 Connector;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-DIN7-;DIN7;sparkfun Mini-DIN7;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-DS_TOUCH_CONNECTOR-;DS_TOUCH_CONNECTOR;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-EB-85A-SMD;EB-85A Connector;sparkfun GPS Receiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-Connectors-EM406-;EM406 GPS Connector;sparkfun GPS Receiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-Connectors-EM408_CON-;EM408_CON;sparkfun GPS Receiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-Connectors-F25-D;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-F25-H;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-F25-HP;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-F25-V;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-F25-VB;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-F25-VP;F25;sparkfun DB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-FTDI_BASIC-PTH;FTDI_BASIC;sparkfun FTDI;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-IPOD_CONNECTOR_FEMALE-;iPod Female Connector;sparkfun iPod;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-IPOD_CONNECTOR_MALE-;iPod Male Connector;sparkfun iPod;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-KENT_LCD_CONN-;KENT_LCD_CONN;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-LITTLE_BITS_CONN-;LITTLE_BITS_CONN;sparkfun LittleBits;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-LITTLEBITS_FEMALE-;LITTLEBITS_FEMALE;sparkfun LittleBits;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-LITTLEBITS_MALE-;LITTLEBITS_MALE;sparkfun LittleBits;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-M02--JST-2-PTH-NO_SILK;Header 2;sparkfun Pin Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-M02-JST-PTH-2-KIT;Header 2;sparkfun Pin Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-M03-;Header 3;sparkfun Pin Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-M03-JST-PTH;Header 3;sparkfun Pin Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-M03-SMD;Header 3;sparkfun Pin Header;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MAGJACK-;MAGJACK;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MAGJACK-2-;MAGJACK-2;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MAGJACK-POE-;MAGJACK-POE;sparkfun RJxx Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MIDI_CONN_FEMALE-;MIDI_CONN_FEMALE;sparkfun DIN Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MIDI_CONN_FEMALE_SUPPORT-;MIDI_CONN_FEMALE_SUPPORT;sparkfun DIN Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MINI-DIN6-PTH;mini DIN 6 Connector;sparkfun Mini-DIN Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-MMA_ACCEL_CONNECTOR-;MMA_ACCEL_CONNECTOR;sparkfun mma_accel_connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-OBDII-;OBDII;sparkfun obdii;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-PIC-ICSP-MINI-;PIC-ICSP-Mini;sparkfun PIC ISCP;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-PIC-ICSP-POLAR_LOCK;PIC-ICSP;sparkfun PIC ISCP;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-PIC-ICSP-PTH;PIC-ICSP;sparkfun PIC ISCP;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-POWER_JACK-COMBO;Power Jack;sparkfun Power Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-POWER_JACK-PTH;Power Jack;sparkfun Power Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-POWER_JACK-PTH_LOCK;Power Jack;sparkfun Power Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-POWER_JACK-SLT;Power Jack;sparkfun Power Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-POWER_JACK-SMD;Power Jack;sparkfun Power Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-PSP_CONNECTOR-;PSP_CONNECTOR;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-PSP_TOUCH_CONNECTOR-;PSP_TOUCH_CONNECTOR;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-RCA--LOCK;RCA;sparkfun RCA Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-RCA-;RCA;sparkfun RCA Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-RJ11-6-PTH_fix;RJ11 Jack;sparkfun RJ-XX Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-RJ45-8-PTH_fix;RJ45 Jack;sparkfun RJ-XX Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-RJ45-8-PTH_fix_bottom;RJ45 Jack;sparkfun RJ-XX Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-RJ9-PTH;RJ9;sparkfun RJ-XX Jack;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-SCREENKEYMATINGCONNECTOR-;SCREENKEYMATINGCONNECTOR;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-SD_CARD_SOCKET-4UCON;SD_CARD_SOCKET;sparkfun SD Card;simulé;sdCard;oui;;;non
+fritzing;SparkFun-Connectors-SIMHOLDER-;SIM Socket;sparkfun micro SIM Socket;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Connectors-SIMHOLDER2-;SIMHOLDER2;sparkfun SIM Socket;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Connectors-SIMHOLDER3-;SIMHOLDER3;sparkfun SIM Socket;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Connectors-SMA_EDGE-;SMA Antenna Connector;sparkfun Antenna Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-SMARTCARD-SMD;SMARTCARD;sparkfun smartcard;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_GND--SMALL;STARBOARD_GND;sparkfun starboard_gnd;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_GND--SMALL2;STARBOARD_GND;sparkfun starboard_gnd;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_GND--WIDE;STARBOARD_GND;sparkfun starboard_gnd;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_GND-;STARBOARD_GND;sparkfun starboard_gnd;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_PWR--TALL;STARBOARD_PWR;sparkfun starboard_pwr;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-STARBOARD_PWR--WIDE;STARBOARD_PWR;sparkfun starboard_pwr;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-TOUCH-SCREEN-;TOUCH-SCREEN;sparkfun Screen Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-U.FL-;U.FL;sparkfun Antenna Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--A-H;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--A-S;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--A-SMD;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--B-S;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--JST-2MM-SMT;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--MB-H;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--MICROB;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB--SMD-NS;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-_;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-MINIB--5PIN;Mini-USB _B_ connector with 5th pin broken out.;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-OLD;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-PCB;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-PTH-VERTICAL;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-PTH;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-SMD;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB-USB-A-S-NOSILK;USB Connectors;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB_AB-;USB_AB;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USB_MICROB_PLUG--PTH;USB_MICROB_PLUG;sparkfun USB Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-USB_MICROB_PLUG--PTH2;USB_MICROB_PLUG;sparkfun USB Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-USB_MICROB_PLUG--SMT;USB_MICROB_PLUG;sparkfun USB Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-USB_MICROB_PLUG-;USB_MICROB_PLUG;sparkfun USB Plug;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-USB+SHIELD-;USB+SHIELD;sparkfun USB Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-USD-SOCKET-NEW;microSD Socket;sparkfun microSD Socket;simulé;sdCard;oui;;;non
+fritzing;SparkFun-Connectors-USD-SOCKET-USD;microSD Socket;sparkfun microSD Socket;simulé;sdCard;oui;;;non
+fritzing;SparkFun-Connectors-XLR3_NCFAH2-;XLR3_NCFAH2;sparkfun XLR Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Connectors-ZIFSOCKET-28-3-ZIFFSOCKET-28-3;ZIFSOCKET-28-3;sparkfun IC Socket;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-ZIFSOCKET-40-6-DIL40-6-ZIF_SOCKET;ZIFSOCKET-40-6;sparkfun IC Socket;inconnu;;non;;;non
+fritzing;SparkFun-Connectors-ZUNE_CONNECTOR_MALE-;ZUNE_CONNECTOR_MALE;sparkfun Zune Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-DigitalIC-74*08-SE;74*08;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74*157-FK;SELECTOR_MULTIPLEXER;sparkfun Logic IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-74*157-N;SELECTOR_MULTIPLEXER;sparkfun Logic IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-74*157-SO;SELECTOR_MULTIPLEXER;sparkfun Logic IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-74*32-SE;74*32;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74*595-;SHIFT REGISTER;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74*595-D;SHIFT REGISTER;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74*595-FK;SHIFT REGISTER;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74*595-N;SHIFT REGISTER;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74ACT125D-;74ACT125D;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74AHC1G08-;74AHC1G08;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-74HC04_HEX_INVERTER-;74HC04_HEX_INVERTER;sparkfun HEX IC;à-modéliser;chip:logic-74xx;non;;;non
+fritzing;SparkFun-DigitalIC-74LVC138AD-;74LVC138AD;sparkfun Decoder / Encoder;modèle-existant;rotary-encoder;oui;;;non
+fritzing;SparkFun-DigitalIC-A6282--ES;A6282;sparkfun Led Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-A6282--LP;A6282;sparkfun Led Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-AT25FS010-;AT25FS010;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-AT45DB041B-;AT45DB041B;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-AT45DB041B-WIDE;AT45DB041B;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-AT45DB161D-;AT45DB161D;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-ATMEGA128--SMD;ATMEGA128;Microcontroller;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-ATMEGA128-_SMD;ATMEGA128;Microcontroller;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-ATMEGA168-;ATMEGA168;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;SparkFun-DigitalIC-ATMEGA168-MLF;ATMEGA168;Microcontroller;mcu-supporté;mcu:atmega328p;oui;atmega328p;;non
+fritzing;SparkFun-DigitalIC-ATMEGA2560-AU;ATMEGA2560;Microcontroller;mcu-supporté;mcu:atmega2560;oui;atmega2560;;non
+fritzing;SparkFun-DigitalIC-ATMEGA32U4-QFN;ATMEGA32U4;Microcontroller;mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;non
+fritzing;SparkFun-DigitalIC-ATMEGA32U4-QFN2;ATMEGA32U4;Microcontroller;mcu-non-supporté;mcu:atmega32u4;non;atmega32u4;;non
+fritzing;SparkFun-DigitalIC-ATMEGA8U2-AU;ATMEGA8U2;Microcontroller;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-ATTINY13-DIP;ATTINY13;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;non
+fritzing;SparkFun-DigitalIC-ATTINY13-SOIC;ATTINY13;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;non
+fritzing;SparkFun-DigitalIC-ATTINY24-QFN;ATTINY24;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;non
+fritzing;SparkFun-DigitalIC-ATTINY45-;ATTINY45;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;non
+fritzing;SparkFun-DigitalIC-ATTINY45-DIP8;ATTINY45;Microcontroller;mcu-non-supporté;mcu:attiny;non;attiny;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8--AI;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8--MI;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8-P-KIT;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8-P-PTH;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8-P-SIM;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-AVR-MEGA8-P-ZIF_SOCKET;MICROCONTROLLER;sparkfun ATmega;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-DigitalIC-CP2103_USB_UART-;Single-Chip USB to UART Bridge;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-CP210X_USB_UART-;Single-Chip USB to UART Bridge;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-CY7C64215-;CY7C64215;sparkfun USB IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DOSONCHIP-IC-LQFP;DOSonCHIP IC;sparkfun Data Storage IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DOSONCHIP-IC-QFN;DOSonCHIP IC;sparkfun Data Storage IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DOSONCHIP-IC-QFN_ALT1;DOSonCHIP IC;sparkfun Data Storage IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DSPIC30F4011-;DSPIC30F4011;sparkfun DSP;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DSPIC30F4011-DIL;DSPIC30F4011;sparkfun DSP;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DSPIC30F6015-SMD;DSPIC30F6015;sparkfun DSP;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-DSPIC33FJ256GP710-_;DSPIC33FJ256GP710;sparkfun DSP;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-EEPROM-I2C-SMD;EEPROM-I2C;sparkfun EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;SparkFun-DigitalIC-ENC28J60-;ENC28J60;sparkfun Ethernet IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-EP2C8_PQ208-;EP2C8_PQ208;sparkfun FPGA;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-FT2232D-;FT2232D;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-FT232RL-BASIC-SSOP;USB UART;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-FT232RL-SSOP;USB UART;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-FT232RQ-;FT232RQ;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-FT245RL-;USB FIFO Controller;sparkfun USB IC;à-modéliser;chip:usb-uart;non;;;non
+fritzing;SparkFun-DigitalIC-HEF4543-PTH;HEF4543;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-HEX_CONVERTER-;HEX_CONVERTER;sparkfun HEX Buffer/Converter;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-ICL3232-;ICL3232;sparkfun Serial IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-INVERTER-;INVERTER;sparkfun Inverter;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-INVERTER-__;INVERTER;sparkfun Inverter;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-INVERTING_SCHMITT_TRIGGER-;INVERTING_SCHMITT_TRIGGER;sparkfun Intering Schmitt Trigger;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-ISD1900-ISD1932;ISD1900;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-LPC2103-;LPC2103;sparkfun ARM;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-LPC213X-;LPC213X;sparkfun ARM;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-M74HC238-;M74HC238;sparkfun DECODER;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-M93C46-;M93C46;sparkfun EEPROM;à-modéliser;chip:eeprom-spi;non;;;non
+fritzing;SparkFun-DigitalIC-MAX232-PTH;RS232 Transceiver;sparkfun Serial IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MAX232-SOIC16;RS232 Transceiver;sparkfun Serial IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MAX3421E-SMD;MAX3421E;sparkfun USB Controller;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MAX485-DIL;MAX485;sparkfun Serial IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MAX7219-DIP;MAX7219;sparkfun LED Driver;à-modéliser;chip:max7219;non;;;non
+fritzing;SparkFun-DigitalIC-MAX7456-;MAX7456;sparkfun Video;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MAX7456-GROUNDPAD;MAX7456;sparkfun Video;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MBED_NXP_LPC1768-;MBED_NXP_LPC1768;sparkfun ARM uC;mcu-non-supporté;mcu:mbed;non;mbed;;non
+fritzing;SparkFun-DigitalIC-MC9S12XS64-;MC9S12XS64;sparkfun Misc Mikrocontroller;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MCP130-SOT;MCP130;sparkfun Misc Mikrocontroller;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-MCP2551-;MCP2551;sparkfun CAN Bus IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-NAND256-;NAND256;sparkfun nand256;modèle-existant;chip:ir-receiver;oui;;;non
+fritzing;SparkFun-DigitalIC-NC7WZ07-;NC7WZ07;sparkfun nc7wz07;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-NCP303LSN09-;NCP303LSN09;sparkfun ncp303lsn09;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-P8X32A-Q44-;P8X32A-Q44;sparkfun p8x32a-q44;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-PCA9306-;PCA9306;sparkfun pca9306;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-PCF8575C-;PCF8575C;sparkfun pcf8575c;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-PIC16F688-SMD;PIC 16F688;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC16F88-DIP-;PIC16F88-DIP;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC16F88-SSOP-;PIC 16F8x;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC16F883-;PIC16F883;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC16F913-SOIC28;PIC16F913;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC18F2455-SMD;PIC18F2455;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC18F2550-;PIC18F2550;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC24FXXXDAX06-;PIC24FXXXDAX06;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC24HJ32GP202-DIP;PIC24HJ32GP202;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC24HJ32GP202-SMD;PIC24HJ32GP202;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PIC32MX440F512H-;PIC32MX440F512H;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-PL-2303XA-;PL-2303XA;sparkfun USB IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-RS485-SOIC;RS485;sparkfun COM IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-RS485_SP491-;RS485_SP491;sparkfun COM IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SC16IS750-;SC16IS750;sparkfun UART IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SCANTOOL-;SCANTOOL;sparkfun UART IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SN74HC251-_SMD;SN74HC251;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SN74LVC1G08-;SN74LVC1G08;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SPEAKJET-DIP;SPEAKJET;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-SPEAKJET-SMD;SPEAKJET;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD;SPI_FLASH-X25XX;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-SPI_FLASH-X25XX-SMD1;SPI_FLASH-X25XX;sparkfun Flash Memory;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-STM811-;STM811;sparkfun Reset IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-STP16CP05-;STP16CP05;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-STW5093-;STW5093;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-TC7SU04F-;TC7SU04F;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-TJA1040-;TJA1040;sparkfun CAN Bus IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-TLC5940--NT;Packages:;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-TLC5940--RHB;Packages:;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-TLC5940-PWP;Packages:;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-UBW32_PIC32MX4XXL-TQFP100;UBW32_PIC32MX4XXL;sparkfun PIC UC;mcu-non-supporté;mcu:pic;non;pic;;non
+fritzing;SparkFun-DigitalIC-UM-FPU_V3_1-DIL;UM-FPU_V3_1;sparkfun uM-FPU V3.1;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-UM-FPU_V3_1-SO;UM-FPU_V3_1;sparkfun uM-FPU V3.1;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-UNBUFFERED_INVERTER-;UNBUFFERED_INVERTER;sparkfun Logic IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-USB3318-;USB3318;sparkfun USB IC;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-VS1000-;VS1000;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-VS1002-;VS1002;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-VS1033-;VS1033;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-VS1103-;VS1103;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-W5100-;LQFP-80;sparkfun Ethernet controller;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-WS2801-;WS2801;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-DigitalIC-WTV020SD-;WTV020SD;sparkfun Audio IC;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DigitalIC-XC3S250_500E-PQ208-;XC3S250_500E-PQ208;sparkfun FPGA;inconnu;;non;;;non
+fritzing;SparkFun-DigitalIC-XMEGA-100-SMD;XMEGA-100;sparkfun AVR UC;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;SparkFun-DigitalIC-XMEGA-A3--AU;XMEGA-A3;sparkfun AVR UC;mcu-non-supporté;mcu:autre;non;autre;;non
+fritzing;SparkFun-DigitalIC-XR2206-;XR2206;sparkfun Function Generator;à-modéliser;instrument;non;;;non
+fritzing;SparkFun-DigitalIC-XS1_L1_64LQFP-;XS1_L1_64LQFP;sparkfun XMos;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-BAV99-;BAV99;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-BC847PN-;BC847PN;sparkfun Transistor IC;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-CNZ1120-PTH;CNZ1120;sparkfun Optoisolator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-1N4148_v2;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-HV_v2;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-PTH_v2;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SCHOTTKY-_;DIODE-SCHOTTKY;sparkfun Schottky Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SMA-ALT;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SMA-KIT;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SMA;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SMB;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SOD;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SOD523;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-SOT23;Diode;sparkfun Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-ZENER--BZT52;DIODE-ZENER;sparkfun Zener Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-ZENER-PTH;DIODE-ZENER;sparkfun Zener Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-DIODE-ZENER-SMB;DIODE-ZENER;sparkfun Zener Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-GP1A57HR-;GP1A57HR;sparkfun Optoisolator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DiscreteSemi-ILD213T-;ILD213T;sparkfun Optoisolator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DiscreteSemi-IRF7507-;IRF7507;sparkfun Transistor IC;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-MMBZ27VCLT1-;MMBZ27VCLT1;sparkfun Zener Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-MMDT3904-;MMDT3904;sparkfun Transistor IC;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-MOC3031-M-;MOC3031-M;sparkfun TRIAC;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-FDD8580;MOSFET-NCHANNEL;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector2} {net connector0} {net connector1} {net connector1} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH;MOSFET-NCHANNEL;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector0} {net connector2} {net connector1} {net connector1} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH2;MOSFET-NCHANNEL;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector1} {net connector0} {net connector2} {net connector2} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SMD;MOSFET-NCHANNEL;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector2} {net connector0} {net connector1} {net connector1} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOIC8-;MOSFET-NCHANNEL-SOIC8;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector4} {net connector3} {net connector0} {net connector0} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOT323;MOSFET-NCHANNEL;sparkfun Transistor (Mosfet);à-modéliser;transistor;non;;M{instanceTitle} {net connector2} {net connector0} {net connector1} {net connector1} N_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD;MOSFET-PCHANNEL;sparkfun Mosfet (P Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector2} {net connector0} {net connector1} {net connector1} P_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SOIC8-SOIC8;MOSFET-PCHANNEL-SOIC8;sparkfun Mosfet (P Channel);à-modéliser;transistor;non;;M{instanceTitle} {net connector4} {net connector3} {net connector0} {net connector0} P_MOSFET_GENERIC;non
+fritzing;SparkFun-DiscreteSemi-NDS8434-;NDS8434;sparkfun Mosfet (N Channel);à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-OPTO_DARL_6N138S-;OPTO_DARL_6N138S;sparkfun Optoisolator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DiscreteSemi-TCMT1103-OPTO-;TCMT1103-OPTO;sparkfun Optoisolator;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-_;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23-3;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT89;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO-92-AMMO;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO92;TRANSISTOR_NPN;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_NPN_2-PTH;TRANSISTOR_NPN_2;sparkfun Transistor NPN;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_PNP-;TRANSISTOR_PNP;sparkfun Transistor PNP;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_PNP-SMD;TRANSISTOR_PNP;sparkfun Transistor PNP;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRANSISTOR_PNP-TO92;TRANSISTOR_PNP;sparkfun Transistor PNP;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRIAC-PTH;TRIAC;sparkfun TRIAC;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-TRIAC-SMD;TRIAC;sparkfun TRIAC;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-TVS-;TVS;sparkfun Diode (TVS);à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-V-REFERENCE-SMD;V-REFERENCE;sparkfun Zener Diode;à-modéliser;diode;non;;;non
+fritzing;SparkFun-DiscreteSemi-V18ZA2P-;V18ZA2P;sparkfun Varistor;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-VARISTOR--0402;VARISTOR;sparkfun Varistor;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-VARISTOR--0603;VARISTOR;sparkfun Varistor;inconnu;;non;;;non
+fritzing;SparkFun-DiscreteSemi-XN04312-SOT;NPN_PNP Transistor Array;sparkfun NPN/PNP Transistor Array;à-modéliser;transistor;non;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-4DIGIT-;7-SEGMENT-4DIGIT;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-4DIGIT-FOR_POGOBED_ONLY;7-SEGMENT-4DIGIT;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-4DIGIT-PTH;7-SEGMENT-4DIGIT;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-;7-SEGMENT-4DIGIT-YOUNGSUN;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-LONGPADS;7-SEGMENT-4DIGIT-YOUNGSUN;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-DISPLAY-1_-RED-;7-SEGMENT-DISPLAY-1_-RED;sparkfun Charakter Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-7-SEGMENT-DISPLAY-PTH;7-SEGMENT-DISPLAY;sparkfun LED Segment Display;modèle-existant;seven-segment;oui;;;non
+fritzing;SparkFun-Displays-ALPHANUMERIC-PTH;Alphanumeric LED Display;sparkfun LED Display;modèle-existant;led;oui;;;non
+fritzing;SparkFun-Displays-LCD-16X2-8X2-KIT;LCD-16X2;sparkfun LCD (Text-only);simulé;lcd;oui;;;non
+fritzing;SparkFun-Displays-LCD-16X2-8X2;LCD-16X2;sparkfun LCD (Text-only);simulé;lcd;oui;;;non
+fritzing;SparkFun-Displays-LCD-16X2-NOHOLES;LCD-16X2;sparkfun LCD (Text-only);simulé;lcd;oui;;;non
+fritzing;SparkFun-Displays-LCD-16X2-NOSILK;LCD-16X2;sparkfun LCD (Text-only);simulé;lcd;oui;;;non
+fritzing;SparkFun-Displays-LCD-16X2-SILK;LCD-16X2;sparkfun LCD (Text-only);simulé;lcd;oui;;;non
+fritzing;SparkFun-Displays-LCD-G12864-BARE;Graphical LCD 128x64;sparkfun LCD (Graphical);inconnu;;non;;;non
+fritzing;SparkFun-Displays-LCD-G12864-FULL;Graphical LCD 128x64;sparkfun LCD (Graphical);inconnu;;non;;;non
+fritzing;SparkFun-Displays-LCD_BACKLIGHT_PADS-;LCD_BACKLIGHT_PADS;sparkfun LCD (Graphical);inconnu;;non;;;non
+fritzing;SparkFun-Displays-LCD_CFAX-;LCD_CFAX;sparkfun LCD (Graphical);inconnu;;non;;;non
+fritzing;SparkFun-Displays-NOKIA6100_LCD-;Nokia 6100 Color LCD;sparkfun LCD (Graphical);inconnu;;non;;;non
+fritzing;SparkFun-Electromechanical-6400BG_HEATSINK-;6400BG_HEATSINK;sparkfun Heatsink;décoratif;decor;non;;;non
+fritzing;SparkFun-Electromechanical-AYZ0202-;SPDT Slide Switch;sparkfun Slide switch;simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-BATTERY-1100;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-12MM;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector2} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-12PTH;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector2} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-20MM_4LEGS;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector3} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-20PTH;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-20PTH2;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector2} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-20SMD;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-245MM;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-245PTH;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector2} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-AA-PANEL;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-AA;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BATTERY-FOB;Battery Holders;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector2} DC {voltage};non
+fritzing;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-;BUTTON-CONDUCTIVE;sparkfun Button (Conductive);simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD-0.1_;BUTTON-CONDUCTIVE;sparkfun Button (Conductive);simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-CONDUCTIVE-SMD;BUTTON-CONDUCTIVE;sparkfun Button (Conductive);simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-female;BUTTON-MAGNETIC;Button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-MAGNETIC-10MM-male;BUTTON-MAGNETIC;Button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-female;BUTTON-MAGNETIC;Button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTON-MAGNETIC-18MM-male;BUTTON-MAGNETIC;Button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-2X2--SPECIAL;BUTTONPAD-2X2;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-2X2-;BUTTONPAD-2X2;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-;BUTTONPAD-2X2SINGLE;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-2X2SINGLE-KIT;BUTTONPAD-2X2SINGLE;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-4X4-;BUTTONPAD-4X4;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUTTONPAD-4X4-SPECIAL;BUTTONPAD-4X4;sparkfun Button pad;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-NS;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-PTH-NS-KIT;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-PTH;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-SMD;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-SMD2-KIT;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-SMD2;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-BUZZER-SMD3;Buzzer 12mm;sparkfun Buzzer;simulé;buzzer;oui;;;non
+fritzing;SparkFun-Electromechanical-CAPSENSE_PAD-;CAPSENSE_PAD;sparkfun Touchsensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Electromechanical-ENCODER-QUADRATURE-;ENCODER-QUADRATURE;sparkfun Rotary Encoder;simulé;encoder;oui;;;non
+fritzing;SparkFun-Electromechanical-ENCODER_2LED-;ENCODER_2LED;sparkfun Rotary Encoder;simulé;encoder;oui;;;non
+fritzing;SparkFun-Electromechanical-ENCODER_RGB_CA-;ENCODER_RGB_CA;sparkfun Rotary Encoder;simulé;encoder;oui;;;non
+fritzing;SparkFun-Electromechanical-FKIT-COIN_CELL-LIR2450-H;FKIT-COIN_CELL;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector1}_{instanceTitle}_aux {net connector0} DC {voltage};non
+fritzing;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_L_REV2;FKIT-RIBBON_CONNECTOR;sparkfun E-Textiles Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Electromechanical-FKIT-RIBBON_CONNECTOR--2MM_R_REV2;FKIT-RIBBON_CONNECTOR;sparkfun E-Textiles Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--FEMALE;FKIT-SNAP_CONNECTOR;sparkfun E-Textiles Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Electromechanical-FKIT-SNAP_CONNECTOR--MALE;FKIT-SNAP_CONNECTOR;sparkfun E-Textiles Connector;netlist;wire;oui;;;non
+fritzing;SparkFun-Electromechanical-G3VM-61E1-;G3VM-61E1;sparkfun Solid state relay;modèle-existant;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-JOYSTICK-PSP1000-;JOYSTICK-PSP1000;sparkfun Joystick;simulé;joystick;oui;;;non
+fritzing;SparkFun-Electromechanical-JOYSTICK-PTH;Thumb Joystick;sparkfun Joystick;simulé;joystick;oui;;;non
+fritzing;SparkFun-Electromechanical-JOYSTICK_MINI-;JOYSTICK_MINI;sparkfun Joystick;modèle-existant;joystick;oui;;;non
+fritzing;SparkFun-Electromechanical-LIPO-OUTLINE-100;LIPO-110mAh;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-LIPO-OUTLINE-1100;LIPO-1000mAh;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-LIPO-OUTLINE-2000;LIPO-2000mAh;sparkfun Battery Holder;à-modéliser;battery;non;;V{instanceTitle} {net connector0}_{instanceTitle}_aux {net connector1} DC {voltage};non
+fritzing;SparkFun-Electromechanical-MAGNET-18MM;MAGNET;sparkfun Magnet;inconnu;;non;;;non
+fritzing;SparkFun-Electromechanical-MOTOR-10MM;Vibration Motor- ROB-08449;sparkfun Motor (Vibration);à-modéliser;dc-motor;non;;;non
+fritzing;SparkFun-Electromechanical-N35P112-;N35P112;sparkfun Joystick;modèle-existant;joystick;oui;;;non
+fritzing;SparkFun-Electromechanical-NAV_SWITCH-SMD;Navigation Switch;sparkfun Navigation switch;modèle-existant;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-POT--RV16AF-20;POT;sparkfun Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT-;POT;sparkfun Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT-100K_3362U;POT;sparkfun Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT-MAM;POT;sparkfun Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector1} {net connector0} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT-TRIM;POT;sparkfun Potentiometer;simulé;potentiometer;oui;;R{instanceTitle}A {net connector1} {net connector0} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT_SWITCH-POT_PTH;POT_SWITCH;sparkfun Potentiometer;modèle-existant;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector4} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-POT_SWITCH-POT_PTH_SWITCH;POT_SWITCH;sparkfun Potentiometer;modèle-existant;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector3} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-RELAY-PTH;RELAY;sparkfun Relay (SPDT);simulé;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-RELAY-PTH2;RELAY;sparkfun Relay (SPDT);simulé;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-RELAY-PTH3;RELAY;sparkfun Relay (SPDT);simulé;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-RELAY-PTH4;RELAY;sparkfun Relay (SPDT);simulé;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-RELAY-SOLIDSTATE-PTH;RELAY-SOLIDSTATE;sparkfun Solid state relay (SPDT);modèle-existant;relay;oui;;;non
+fritzing;SparkFun-Electromechanical-SLIDER-;SLIDER;sparkfun Potentiometer (Fader);simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-SPEAKER-;SPEAKER;sparkfun Speaker;à-modéliser;speaker;non;;;non
+fritzing;SparkFun-Electromechanical-STAND-OFF-;#4 Stand Off;sparkfun Stand off;inconnu;;non;;;non
+fritzing;SparkFun-Electromechanical-STAND-OFF-TIGHT;#4 Stand Off;sparkfun Stand off;inconnu;;non;;;non
+fritzing;SparkFun-Electromechanical-SW_DIP-2-;DIP SWITCH;sparkfun DIP Switch;simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SW_DIP-8-;DIP Switch 8 Position;sparkfun DIP Switch;modèle-existant;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-4PDT-CNK_LOCK;SWITCH-4PDT;sparkfun Push button;modèle-existant;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-EG2211;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-ES;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-GPI;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-OS;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-PTH;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-PTH1;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-DPDT-SMD;SWITCH-DPDT;sparkfun Switch (DPDT);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2--SMD-1101NE;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-12MM;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED;SWITCH-MOMENTARY-2;sparkfun Reed switch;simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED2;SWITCH-MOMENTARY-2;sparkfun Reed switch;simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD-2;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD;SWITCH-MOMENTARY-2;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SP3T-;SWITCH-SP3T;sparkfun Switch;simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT--SMD-A;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-KIT;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-PTH;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-PTH2;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-PTH3;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-PTH_LOCK;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-SMD;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPDT-SMD2;SPST Switch;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPST-2-RA;SWITCH-SPST-2;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH-SPST-2-TV;SWITCH-SPST-2;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-SWITCH_SPDT-;SWITCH_SPDT;sparkfun Switch (SPST);simulé;switch;oui;;;non
+fritzing;SparkFun-Electromechanical-TAC_SWITCH-KSA_SEALED;Momentary Switch;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-TAC_SWITCH-PTH;Momentary Switch;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-TAC_SWITCH-SMD;Momentary Switch;sparkfun Push button;simulé;pushbutton;oui;;;non
+fritzing;SparkFun-Electromechanical-TRACKBALL-MECH;TRACKBALL;sparkfun Trackball;inconnu;;non;;;non
+fritzing;SparkFun-Electromechanical-TRIMPOT--2;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT--PTH-KNOB;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-3362U-2;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-3MM-2;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-PTH;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-SMD;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-TRIMPOT-5MM;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-Electromechanical-TRIMPOT-TRIMPOT_PTH_S3_LOCK;TRIMPOT;sparkfun Trimpot;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-10.5X4.8;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-32-SMD;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-5X3;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-EPSONMC146;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-HC49US;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-HC49UV;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-SMD;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-TC26H;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-CRYSTAL-TC38H;CRYSTAL;sparkfun Crystal;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-DS1077-;DS1077;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-DS1307-SO8;DS1307;sparkfun Real Time Clock (RTC);simulé;ds1307;oui;;;non
+fritzing;SparkFun-FreqCtrl-DS3234-;DS3234;sparkfun Real Time Clock (RTC);inconnu;;non;;;non
+fritzing;SparkFun-FreqCtrl-OSCILLATOR-5X3-PIN1-INDICATED;OSCILLATOR;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-OSCILLATOR-5X3;OSCILLATOR;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-OSCILLATOR-SMD;OSCILLATOR;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-OSCILLATOR-SMD6;OSCILLATOR;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-RESONATOR-PTH;Resonator;sparkfun Resonator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-RESONATOR-SMD;Resonator;sparkfun Resonator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-RESONATOR-WIDE-;RESONATOR-WIDE;sparkfun Resonator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-RESONATOR_NOCAP-;RESONATOR_NOCAP;sparkfun Resonator;netlist;crystal;non;;;non
+fritzing;SparkFun-FreqCtrl-SIT8002-;SIT8002;sparkfun Oscillator;netlist;crystal;non;;;non
+fritzing;LED-SMD_RGB(WS2812);SMD RGB LED (WS2812);sparkfun led;simulé;neoPixel;oui;;;non
+fritzing;SparkFun-LED-APA3010SF4C-;APA3010SF4C;sparkfun LED (IR);modèle-existant;led;oui;;;non
+fritzing;SparkFun-LED-LED--FKIT-1206;LEDs;sparkfun LED;simulé;led;oui;;;non
+fritzing;SparkFun-LED-LED-0603;LEDs;sparkfun LED;simulé;led;oui;;;non
+fritzing;SparkFun-LED-LED-10MMfix;LEDs;sparkfun LED;simulé;led;oui;;;non
+fritzing;SparkFun-LED-LED-1206;LEDs;sparkfun LED;simulé;led;oui;;;non
+fritzing;SparkFun-LED-LED-TRICOLOR-;Tri-Color LED SMD;sparkfun LED (RGB);simulé;rgbLed;oui;;;non
+fritzing;SparkFun-LED-LED_BARGRAPH_10-;LED_BARGRAPH_10;sparkfun LED (Bar graph);modèle-existant;led-bar;oui;;;non
+fritzing;SparkFun-LED-LED_RING-;LED_RING;sparkfun LED (Ring);modèle-existant;led;oui;;;non
+fritzing;SparkFun-LED-LIGHTPIPE-7511-;LIGHTPIPE-7511;sparkfun LED (Accessoires);modèle-existant;led;oui;;;non
+fritzing;SparkFun-LED-LTE-302-;LTE-302;sparkfun LED (IR);simulé;led;oui;;;non
+fritzing;SparkFun-LED-LUXEON-REBEL-;LUXEON-REBEL;sparkfun LED (High Power);simulé;led;oui;;;non
+fritzing;SparkFun-LED-LUXEON-SMD;Luxeon LED;sparkfun LED (High Power);simulé;led;oui;;;non
+fritzing;SparkFun-Passives-CAP-0402-CAP;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-0603-CAP;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-0805;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-1206;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-1210;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-_;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-ASMD;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-KIT;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-PTH;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-PTH1;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-PTH2;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-PTH3;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP-SMD;Capacitor;sparkfun Cap;netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_ADJ-SMD;CAP_ADJ;sparkfun Cap (Variable);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-1206-KIT;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-1206;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-3528-KIT;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-3528;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-6032;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-7343;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-C;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-D;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-E;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-EN_J2;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-F80;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-G;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-H13;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-PTH1;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-PTH2;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-PTH3;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-PTH4;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-CAP_POL-SMD;Capacitor Polarized;sparkfun Cap (Polarized);netlist;capacitor;non;;;non
+fritzing;SparkFun-Passives-FB-;FB;sparkfun fb;inconnu;;non;;;non
+fritzing;SparkFun-Passives-FUSE-X20MM;FUSE;sparkfun Fuse;inconnu;;non;;;non
+fritzing;SparkFun-Passives-GND_CONNECT-;GND_CONNECT;sparkfun PCB Ground connect;décoratif;decor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR--;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR--B82462G;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-.;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-0402;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-0603;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-0805;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-1007;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-1210;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-_;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-CR54-KIT;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-CR54;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-CR75;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-CR75_V2;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-H*;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-NPI75;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-PWR;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-SRU1038;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-INDUCTOR-SRU5028;Inductors;sparkfun Inductor;netlist;inductor;non;;;non
+fritzing;SparkFun-Passives-JUMPER-2-OLD-SMD-NC;Jumper;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-2-OLD-SMD-NO;Jumper;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-2-SMD-NC;Jumper;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-2-SMD-NO-NS;Jumper;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-2-SMD-NO;Jumper;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-1-2;JUMPER-3;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-2-3;JUMPER-3;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-OLD-1-2;JUMPER-3-OLD;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-OLD-2-3;JUMPER-3-OLD;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-OLD-SMD;JUMPER-3-OLD;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-JUMPER-3-SMD;JUMPER-3;sparkfun Jumper;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-RESISTOR-2010-ResistorModuleID;Resistor;Resistor;simulé;resistor;oui;;;non
+fritzing;SparkFun-Passives-RESISTOR-2512-ResistorModuleID;Resistor;Resistor;simulé;resistor;oui;;;non
+fritzing;SparkFun-Passives-RESISTOR-ARRAY-0603-ARV;Array Chip Resistor;sparkfun Resistor (Array);modèle-existant;resistor;oui;;;non
+fritzing;SparkFun-Passives-RPACK*--BUSSED-SIP-PTH-5;RPACK*;sparkfun Resistor (Bussed);modèle-existant;resistor;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-NC;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-NC2;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-NO;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-OLD-NC;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-OLD-NC2;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-OLD-NO;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-OLD-TRACE;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER-TRACE;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE1_2;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE2_3;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-S;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-T;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-W;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE1_2;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE2_3;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-S;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-T;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-SOLDERJUMPER_2WAY-W;Solder Jumper;sparkfun PCB Jumper (Solder);netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-TEST-POINT-2;TEST-POINT;sparkfun PCB Test point;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-TEST-POINT-3;TEST-POINT;sparkfun PCB Test point;netlist;wire;oui;;;non
+fritzing;SparkFun-Passives-TEST-POINT-3X5;TEST-POINT;sparkfun PCB Test point;netlist;wire;oui;;;non
+fritzing;SparkFun-PowerIC-A4983-;A4983;sparkfun Stepper Driver;modèle-existant;stepper;oui;;;non
+fritzing;SparkFun-PowerIC-ADM1087-SC-70;ADM1087;sparkfun Voltage Sequencer;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-BD10KA5WF-E2-;BD10KA5WF-E2;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-BQ24022-;Unproven;sparkfun Charger IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-DC-DC_CONVERTER-;DC-DC_CONVERTER;sparkfun Step-down IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-HV826MG_BACKLIGHT-;HV826MG_BACKLIGHT;sparkfun EL Driver;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-L298-;L298;sparkfun Bridge Driver;à-modéliser;chip:l298-l293;non;;;non
+fritzing;SparkFun-PowerIC-L298-HEATSINK;L298;sparkfun Bridge Driver;à-modéliser;chip:l298-l293;non;;;non
+fritzing;SparkFun-PowerIC-L298_BRIDGE_DRIVER-;L298_BRIDGE_DRIVER;sparkfun Bridge Driver;à-modéliser;chip:l298-l293;non;;;non
+fritzing;SparkFun-PowerIC-L6470-;L6470;sparkfun Stepper Driver;modèle-existant;stepper;oui;;;non
+fritzing;SparkFun-PowerIC-LM2621-SMD;LM2621;sparkfun Step-up;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LM2931-;LM2931;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-LM2931_FIXED-;LM2931_FIXED;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-LM3480IM4-;LM3480IM4;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-LM4128-2.5VREF-;LM4128-2.5VREF;sparkfun Voltage Reference;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LM4871-;LM4871;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-LM5007-;LM5007;sparkfun Step-down IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LM5574-;LM5574;sparkfun Step-down IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LMD1820X-;LMD1820X;sparkfun H-Bridge;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LMZ14203-;LMZ14203;sparkfun Step-down IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-LT1528-;Lt 1528;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-LTC3588-_;LTC3588;sparkfun Energy Harveting IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-MAX1555-;MAX1555 Lithium Charger IC;sparkfun Battery Charger IC;à-modéliser;battery;non;;;non
+fritzing;SparkFun-PowerIC-MAX1704X-;MAX1704X;sparkfun Battery Gauge;à-modéliser;battery;non;;;non
+fritzing;SparkFun-PowerIC-MAX98300-ETA+;Mono 2.6W Class D Amplifier;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-MAX98306-ETD+;Stereo 3.7W Class D Amplifier;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-MC34063-SMD;MC34063;sparkfun Switching supply controller;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-MCP73831-;MCP73831;sparkfun Battery Charger IC;à-modéliser;battery;non;;;non
+fritzing;SparkFun-PowerIC-MCP73833-;Unproven!;sparkfun Battery Charger IC;à-modéliser;battery;non;;;non
+fritzing;SparkFun-PowerIC-MCP7384XX-;MCP7384XX;sparkfun Battery Charger IC;à-modéliser;battery;non;;;non
+fritzing;SparkFun-PowerIC-MIC2571-SMD;MIC2571;sparkfun Switching supply controller;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-NJM2670-SMD;NJM2670;sparkfun H-Bridge (Dual);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-PQ1CY1032Z-;PQ1CY1032Z;sparkfun Switching supply controller;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-PTC-0603;Resettable Fuse PTC;sparkfun Fuse (Resettable);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-PTC-PTH;Resettable Fuse PTC;sparkfun Fuse (Resettable);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-PTC-SMD;Resettable Fuse PTC;sparkfun Fuse (Resettable);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-SPX29302-;SPX29302;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-STA540-;STA540;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-STA540-W_6400BG_HEATSINK;STA540;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-STA540-W_YB324G_HEATSINK;STA540;sparkfun Audio Amplifier;à-modéliser;analog-ic;non;;;non
+fritzing;SparkFun-PowerIC-TB6621FNG-;TB6621FNG;sparkfun Motor Driver (Dual);à-modéliser;dc-motor;non;;;non
+fritzing;SparkFun-PowerIC-TPS61200-;TPS61200;sparkfun Step-up;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-TPS6211*-;TPS6211*;sparkfun Step-down IC;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-TPS6214X-;TPS6214X;sparkfun Step-Down;inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-TRANSFORMER-PTH;Transformer;sparkfun Transformer;à-modéliser;spice-nonlinear;non;;x{instanceTitle} {net connector0} {net connector1} {net connector3} {net connector2} basic_transformer Lin={input inductance} Lout={output inductance} Rin={input resistance} Rout={output resistance};non
+fritzing;SparkFun-PowerIC-TRANSFORMER-SMD;Transformer;sparkfun Transformer;à-modéliser;spice-nonlinear;non;;x{instanceTitle} {net connector0} {net connector1} {net connector3} {net connector2} basic_transformer Lin={input inductance} Lout={output inductance} Rin={input resistance} Rout={output resistance};non
+fritzing;SparkFun-PowerIC-ULN2803-DIP;Darlington Driver;sparkfun Darlington Driver (Array);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-ULN2803-SOIC;Darlington Driver;sparkfun Darlington Driver (Array);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-ULN2803-SOICW;Darlington Driver;sparkfun Darlington Driver (Array);inconnu;;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_317-DPACK;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_317-SINK;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_317-SINK_1;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_317-SMD;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_78XX--TO-220;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_78XX-SIDE;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_78XX-SINK;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_78XX-TO-92;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_LD1085-D2;V_REG_LD1085;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_LD1117VXX-;V_REG_LD1117VXX;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_LDO-SMD;Voltage Regulator LDO;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_LDO-SMD2;Voltage Regulator LDO;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_LM1117-SOT223;Voltage Regulator LM1117;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_MC33269-DT;V_REG_MC33269;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_MIC2920-;V_REG_MIC2920;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_MIC5216-;V_REG_MIC5216;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_MIC5219-SMD;V_REG MIC5219;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_MIC5235-;V_REG_MIC5235;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_NCP1400-SOT23-5;Switching step-up voltage regulator;sparkfun Step-Up;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_NCP50X-;V_REG_NCP50X;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_TPS61040-SMD;V_REG_TPS61040;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-V_REG_TPS76433-SOT23-5;Voltage Regulator;sparkfun Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;SparkFun-PowerIC-VNH2SP30-;VNH2SP30;sparkfun Motor Driver;à-modéliser;dc-motor;non;;;non
+fritzing;SparkFun-PowerIC-ZXLD1360-;ZXLD1360;sparkfun LED Driver;à-modéliser;chip:led-driver;non;;;non
+fritzing;SparkFun-RF-ALM-1412-SMD;GPS Antenna Amp;sparkfun GPS Amp;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-ANTENNA-SMD1;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ANTENNA2-SMD;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ANTENNA2-SMD2;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ANTENNA2-SMD3;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ANTENNA2-SMD5;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ANTENNA2-SMD6;Chip antenna;sparkfun Antenna (Chip);inconnu;;non;;;non
+fritzing;SparkFun-RF-ATMEGA128RFA1-;ATMEGA128RFA1;sparkfun ATmega UC;mcu-non-supporté;mcu:avr-autre;non;avr-autre;;non
+fritzing;SparkFun-RF-BALUN-0805;BALUN;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BGB203_BLUETOOTH-OLD;BGB203_BLUETOOTH;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BGB203_BLUETOOTH-SMD;BGB203_BLUETOOTH;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUERADIO_BR-C40A-BAS;Bluetooth SMD Module;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUERADIO_BR-C40N-BAS;Bluetooth SMD Module;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUERADIO_BR-C40N-INT2;Bluetooth SMD Module;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUERADIO_BR-C40N-INTERNAL;Bluetooth SMD Module;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUERADIO_BR-C40N-SFE;Bluetooth SMD Module;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BLUETOOTH-RN41-_;BLUETOOTH-RN41;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-BTM182-_;BTM182;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-COPERNICUS-DIP-PTH;COPERNICUS-DIP;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-COPERNICUS-SMD;COPERNICUS;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-D2523T-_;D2523T;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-EBM001-;EBM001;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-EM406_OUTLINE-;EM406_OUTLINE;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-EM408_OUTLINE-;EM408_OUTLINE;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-ET312-SMD;ET312 GPS Receiver;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-GE863_GPS-;GE863 Cellular Module with GPS;sparkfun GPS;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-GE864-;GE864;sparkfun Cell module;à-modéliser;battery;non;;;non
+fritzing;SparkFun-RF-GE865-;GE865;sparkfun Cell module;à-modéliser;battery;non;;;non
+fritzing;SparkFun-RF-GE865_2-;GE865_2;sparkfun Cell module;à-modéliser;battery;non;;;non
+fritzing;SparkFun-RF-GM862-GM862_CONNECTOR;GM862 Cellular Module with GPS;sparkfun Cell module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-GM862-GND;GM862 Cellular Module with GPS;sparkfun Cell module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-GP-2106-;GP-2106;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-GR-10-SMD;GR-10 GPS Receiver Module;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-GS1011-GS1011MXX;GS1011;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-GS406SMD-MATING_SMD_***SPECIAL;GS406SMD;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-GS406SMD-SOCKET;GS406SMD;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-ID-12_20-;ID-12_20;sparkfun RFID reader;à-modéliser;chip:rfid;non;;;non
+fritzing;SparkFun-RF-ID-12_20-ID-12_LOCK;ID-12_20;sparkfun RFID reader;à-modéliser;chip:rfid;non;;;non
+fritzing;SparkFun-RF-ID-12_20-SMD;ID-12_20;sparkfun RFID reader;à-modéliser;chip:rfid;non;;;non
+fritzing;SparkFun-RF-LASSEN_IQ_GPS-LASSEN;LASSEN_IQ_GPS;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-LS20126-;GPS-09838;sparkfun GPS module;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-MIRF-;MIRF;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-MLX90121-_;MLX90121;sparkfun RFID Tranceiver;à-modéliser;chip:rfid;non;;;non
+fritzing;SparkFun-RF-MN5010HS-;MN5010HS;sparkfun GPS Reveiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-MN5010HS-SMD;MN5010HS;sparkfun GPS Reveiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-NRF2401A-SMD;2.4GHz Transceiver;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NRF24AP1-SMD;2.4GHz ANT IC;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NRF24L01-SMD;2.4GHz Low Power Transceiver;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NRF24LE1-;NRF24LE1;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NRF24LU1-;NRF24LU1;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NRF24Z1-;NRF24Z1;sparkfun 2.4GHz Tranceiver;à-modéliser;chip:nrf24;non;;;non
+fritzing;SparkFun-RF-NS73M-SMD;FM Transmitter;sparkfun FM Transmitter;inconnu;;non;;;non
+fritzing;SparkFun-RF-RF-LINK_RX-;RF-LINK_RX;sparkfun RF Link Receiver;inconnu;;non;;;non
+fritzing;SparkFun-RF-RF-LINK_TX-;RF-LINK_TX;sparkfun RF Link Transmitter;inconnu;;non;;;non
+fritzing;SparkFun-RF-RF24G-;RF24G Header;sparkfun 2.4GHz Tranceiver;netlist;wire;oui;;;non
+fritzing;SparkFun-RF-RFM22-SMD;RFM22;sparkfun RF Radio;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-RMCM01-SMD;RMCM01;sparkfun Heart Rate Monitor;inconnu;;non;;;non
+fritzing;SparkFun-RF-RN-131G-;RN-131G;sparkfun GSX Module;inconnu;;non;;;non
+fritzing;SparkFun-RF-RN171-RN171;RN171;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-RS9110-;RS9110;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-SI4700-SMD;Silicon Labs FM Receiver;sparkfun FM Receiver;inconnu;;non;;;non
+fritzing;SparkFun-RF-SI470X-;SI470X;sparkfun FM Receiver;inconnu;;non;;;non
+fritzing;SparkFun-RF-SM130-;SM130;sparkfun RFID Tranceiver;à-modéliser;chip:rfid;non;;;non
+fritzing;SparkFun-RF-SM5100B-;SM5100B;sparkfun GSM modem;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-SMA661AS-;SMA661AS;sparkfun GPS amplifier;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-SUP500F-;SUP500F;sparkfun GPS;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-TFM-511P-;TFM-511P;sparkfun tfm-511p;inconnu;;non;;;non
+fritzing;SparkFun-RF-TRF-24G-;TRF-24G;sparkfun 2.4GHz;inconnu;;non;;;non
+fritzing;SparkFun-RF-VENUS634-SMD;VENUS634;sparkfun venus634;inconnu;;non;;;non
+fritzing;SparkFun-RF-VENUS638FLPX-L-;Venus638FLPX-L GPS Receiver;sparkfun GPS Receiver;à-modéliser;chip:gps;non;;;non
+fritzing;SparkFun-RF-WIFLY_GSX-;WIFLY_GSX;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-WLANMODULE-;DPAC WiFi Module;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-WT32-;WT32;sparkfun Bluetooth IC;à-modéliser;chip:bt-uart;non;;;non
+fritzing;SparkFun-RF-XBEE-1-B1;XBEE-1;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-XBEE-1-B2;XBEE-1;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-XBEE-1-B3;XBEE-1;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-XBEE-1-XBEE-1_LOCK;XBEE-1;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-XTEND-DIGI-MODEM-;XTEND-DIGI-MODEM;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-RF-ZG2100M-;ZG2100M;sparkfun Wi-Fi module;à-modéliser;chip:radio-module;non;;;non
+fritzing;SparkFun-Sensors-ADMP401-;ADMP401;sparkfun MEMS microphone;modèle-existant;sensor-module;oui;;;non
+fritzing;SparkFun-Sensors-ADMP421-;ADMP421;sparkfun MEMS microphone;modèle-existant;sensor-module;oui;;;non
+fritzing;SparkFun-Sensors-ADNS2610-PTH;ADNS2610;sparkfun Optical Mouse sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-ADXL180-;ADXL180;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-ADXL193-;ADXL193;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-ADXL330-SMD;Triple Axis Accelerometer;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-ADXL335-;ADXL335;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-ADXL345-;ADXL345;sparkfun Accelerometer;à-modéliser;chip:adxl345;non;;;non
+fritzing;SparkFun-Sensors-ADXRSXXX-SMD;ADXRSXXX;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-AT42QT1012-;AT42QT1012;sparkfun Touch Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-BMA180-;BMA180;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-BMP085-;BMP085 Pressure Sensor;sparkfun Pressure sensor;à-modéliser;chip:bmp180-280;non;;;non
+fritzing;SparkFun-Sensors-CAMERA_CMOS_CON-PLUG;640x480 CMOS Color Camera;sparkfun Camera;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-CAMERA_CMOS_CON-SMD;640x480 CMOS Color Camera;sparkfun Camera;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-CMA3000-A01-;CMA3000-A01;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-CMA3000-D01-;CMA3000-D01;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-DCM01-;DCM01 Reflective Blood Sensor;sparkfun Reflective Blood Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-FC30-SMD;FC30;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-GAS_SENSOR-;GAS_SENSOR;sparkfun Alcohol Gas Sensor;modèle-existant;sensor-module;oui;;;non
+fritzing;SparkFun-Sensors-GEIGER_TUBE-LND712;GEIGER_TUBE;sparkfun Geiger Tube;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-HALL-EFFECT-SMD;HALL-EFFECT;sparkfun Hall Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-HDJD-S822-QR999-;HDJD-S822-QR999;sparkfun Color Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HDJD-S822-QR999-WITHPIC;HDJD-S822-QR999;sparkfun Color Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HIH-4030-SMD;HIH-4030;sparkfun Humidity Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-HMC1041Z-;HMC1041Z;sparkfun Magnetic Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HMC1051Z-;HMC1051Z;sparkfun Magnetic Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-HMC1051Z-2;HMC1051Z;sparkfun Magnetic Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-HMC1052L-;HMC1052L;sparkfun Magnetic Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HMC5843-SMD;HMC5843;sparkfun Compass IC;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HMC5883L-SMD;HMC5883L;sparkfun Compass IC;à-modéliser;chip:hmc5883;non;;;non
+fritzing;SparkFun-Sensors-HMC6042-;HMC6042;sparkfun Magnetic Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HMC6343-A;HMC6343;sparkfun Compass IC;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-HMC6352-;HMC6352;sparkfun Compass IC;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IDG1215--1215;IDG1215;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IDG300-SMD;IDG300;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IDG500-;IDG500;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IMU3000-;IMU3000;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IRRECEIVER-SMD;IRRECEIVER;sparkfun TSOP;simulé;irReceiver;oui;;;non
+fritzing;SparkFun-Sensors-ISL29102-;ISL29102;sparkfun Light Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-ISZ500-SMD;ISZ500;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-ITG-3200-;ITG-3200;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-IXZ500-SMD;IXZ500;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-L3G4200D-;Package:;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LIS302DL-;LIS302DL;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LIS331-;LIS331;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LIS3LV02DQ-SMD;LIS3LV02DQ;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LISY300AL-SMD;LISY300AL;sparkfun Gyroscope;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-LM34-;LM34;sparkfun Temperature Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-LOAD_CELL-1X03-PTH;LOAD_CELL;sparkfun Load Cell;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Sensors-LSM303DLH-SMD;LSM303DLH;sparkfun Compass IC;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LTR-301-;LTR-301;sparkfun Phototransistor (IR);à-modéliser;transistor;non;;;non
+fritzing;SparkFun-Sensors-LY530AL-SMD;LY530AL;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-LYPR540AH-;LYPR540AH;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MAG3110-;MAG3110;sparkfun Magnetic Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MCP9700-SMD;MCP9700;sparkfun Temperature Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-MIC-9.7MM;MIC;sparkfun Electret Mic;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-MIC-ELECTRET_SMD;MIC;sparkfun Electret Mic;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-MLX90609-SMD;MLX90609;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MLX90614-_;MLX90614;sparkfun Temperature Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MMA7260-;MMA7260;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-MMA7361-;MMA7361;sparkfun Accelerometer;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-MMA8452Q-;MMA8452Q;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MPL115A-;_h3_MPL115A1 (SPI) and MPL115A2 (I2C) Miniature Digital Barometer__h3_;sparkfun Barometric Pressure Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MPL3115A2-LGA8;MPL3115A2;sparkfun Barometric Pressure Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-MPR121-QFN20;MPR121;sparkfun Touch Sensor;à-modéliser;chip:mpr121;non;;;non
+fritzing;SparkFun-Sensors-OS4000-T-;OS4000-T;sparkfun Compass IC;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-PHOTOCELL-PTH-KIT;PHOTOCELL;sparkfun Photoresistor;simulé;ldr;oui;;;non
+fritzing;SparkFun-Sensors-PHOTOCELL-PTH;PHOTOCELL;sparkfun Photoresistor;simulé;ldr;oui;;;non
+fritzing;SparkFun-Sensors-QRB1114-2;PHOTOTRANSISTOR REFLECTIVE OBJECT SENSOR;sparkfun Reflective Object Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-QRD1114-;QRD1114;sparkfun Reflective Object Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-QRE1113-;QRE1113;sparkfun Reflective Object Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SCA1000-;SCA1000;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SCA3000-;SCA3000;sparkfun Accelerometer;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SCP1000_D01-SMD;SCP1000_D01;sparkfun Barometric pressure sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SCP1000_D01-SMD2;SCP1000_D01;sparkfun Barometric pressure sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SHT1X-SMD;SHT1x Humdity Sensor;sparkfun Humidity Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SI1120-;SI1120;sparkfun Ambient Light Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-SOLAR-IXYS--;SOLAR-IXYS;sparkfun Solar cell;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Sensors-SOLAR-IXYS-_;SOLAR-IXYS;sparkfun Solar cell;à-modéliser;battery;non;;;non
+fritzing;SparkFun-Sensors-SPM0204UD5-SMD;SPM0204UD5;sparkfun Ultrasonic Range Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-ST-GYRO-PR-LGA;ST-GYRO-PR;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-ST-GYRO-PR-LGA28;ST-GYRO-PR;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-ST-GYRO-PY-SMD;ST-GYRO-PY;sparkfun Gyroscope;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TCM8240MD-;TCM8240MD;sparkfun Camera;inconnu;;non;;;non
+fritzing;SparkFun-Sensors-TEMPERATURE-SENSOR-;TEMPERATURE-SENSOR;sparkfun Temperature Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TEMT6000-;Ambient Light Sensor;sparkfun Ambient Light Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TMP102-;TMP102;sparkfun Temperature Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TMP36-GT9;TMP36;sparkfun Temperature Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-TMP36-TO-92-KIT;TMP36;sparkfun Temperature Sensor;simulé;analogSensor;oui;;;non
+fritzing;SparkFun-Sensors-TOUCH-;TOUCH;sparkfun Touch Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TOUCH-2;TOUCH;sparkfun Touch Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-TRANSCHIPTC5747-;TRANSCHIPTC5747;sparkfun Image Sensor (Camera);à-modéliser;analog-sensor;non;;;non
+fritzing;SparkFun-Sensors-VCNL4000-;VCNL4000;sparkfun Proximity Sensor;à-modéliser;analog-sensor;non;;;non
+fritzing;sparkfun_storage_microsd;SparkFun - microSD Transflash;Storage;simulé;sdCard;oui;;;non
+fritzing;st662_d8b963bc77dd4b623cd15dc5ffd12c1a_6;ST662;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;7d0bc366bcac9395c747f3a92e2ff843leg;Stepper Motor - Bipolar;Stepper Motor;simulé;stepper;oui;;;non
+fritzing;a22e371d3e8c77a58fdfe4dd2799c449leg;Stepper Motor - Unipolar;Stepper Motor;simulé;stepper;oui;;;non
+fritzing;stereo-jack-3_5mm;Audio Jack (TRS) 3.5mm;Audio Connector;netlist;wire;oui;;;non
+fritzing;stereojad8804d501af14826bbae1fce971b9321;Audio Jack (TRS) 3.5mm;Audio Connector;netlist;wire;oui;;;non
+fritzing;UltrasonicSensorModuleWithCable_a146ecc6;Ultrasonic Sensor Module with cable;distance sensor;modèle-existant;chip:hcsr04;oui;;;non
+fritzing;teensy_3.1;Teensy 3.1;microcontroller board (teensy);mcu-non-supporté;mcu:teensy;non;teensy;;non
+fritzing;telegaertner_bnc_socket_50r;BNC socket;telegaertner;netlist;wire;oui;;;non
+fritzing;textile_analog_pressure_sensor_005_pn07t5u_FsrModuleID;Textile Analog Pressure Sensor;Textile Sensor;simulé;analogSensor;oui;;;non
+fritzing;textile_potentiometer_005_068y7dc_PotentiometerModuleID;Textile Potentiometer;Textile Sensor;simulé;potentiometer;oui;;R{instanceTitle}A {net connector0} {net connector1} {{knob status}/100*{maximum resistance}};non
+fritzing;textile_strech_sensor_005_qcootz4_FsrModuleID;Textile Stretch Sensor;Textile Sensor;simulé;analogSensor;oui;;;non
+fritzing;ThermalPrinter;Thermal Printer;Printer;inconnu;;non;;;non
+fritzing;2012BCEC1FBThermistorModuleID;Temperature Sensor (Thermistor);temperature sensor;simulé;ntc;oui;;;non
+fritzing;tilt-switch-sw200d_1b7c85bbf48b8a3270358749bb53b4c6_1;TILT-SWITCH-SW-200D;tilt switch;simulé;switch;oui;;;non
+fritzing;TinyBreadboardModuleID;Tiny Breadboard;Breadboard;netlist;wire;oui;;;non
+fritzing;TMP36_THT;TMP36 Temperature Sensor;temperature sensor;simulé;analogSensor;oui;;;non
+fritzing;2244EBEC10e;NPN-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} NPN_GENERIC;non
+fritzing;NPN-to92-ebc;NPN-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} NPN_GENERIC;non
+fritzing;NPN_92_ECB;NPN-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} NPN_GENERIC;non
+fritzing;PNP-CBE;PNP-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} PNP_GENERIC;non
+fritzing;2244EBEC21e;PNP-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} PNP_GENERIC;non
+fritzing;PNP_92_ECB;PNP-Transistor;Bipolar Transistor;à-modéliser;transistor;non;;Q{instanceTitle} {net connector2} {net connector1} {net connector0} PNP_GENERIC;non
+fritzing;2d505f861194750183f944ba86c13b44_28;TSOP312.., 314..;infrared;simulé;irReceiver;oui;;;non
+fritzing;RevEd_uM_FPUv2;uM-FPUv2;FPU;inconnu;;non;;;non
+fritzing;RevEd_uM_FPUv3;uM-FPUv3;FPU;inconnu;;non;;;non
+fritzing;usb_3.0_female_fix;USB Connectors;sparkfun usb connector;netlist;wire;oui;;;non
+fritzing;81591c6c31ccf12f0f3ccec5f150df2d;Wiring USB Adapter;USB-to-Serial Adapter;à-modéliser;chip:usb-uart;non;;;non
+fritzing;1238DBDC00-voltage-reg_7805;Voltage Regulator - 5V;Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;1238DBDC00-voltage-reg_7833;Voltage Regulator - 3.3V;Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;1238DBDC00-voltage-reg_lm317;Voltage Regulator - Variable;Voltage Regulator;à-modéliser;regulator;non;;;non
+fritzing;ws2812b;ws2812b;rgb Led;simulé;neoPixel;oui;;;non
+fritzing;WS2815_RGB_LED_strip_17b5c981895fad978faf4675cba95063_37;WS2815 RGB LED strip;WS2815;modèle-existant;rgb-led;oui;;;non
+fritzing;1a4bfb87a0f0fd2c59be43f3497d72e6;XBee;XBee;à-modéliser;chip:radio-module;non;;;non
+fritzing;xbee_pro_rf_module_47f5ea101911229f01cccb5b78c24973_20;XBee Pro RF module;Digi xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;XBEE_realsize;XBEE-1;sparkfun Xbee;à-modéliser;chip:radio-module;non;;;non
+fritzing;xbee_usb_mini_adapter_85ee5879a90d0ab9113e0656c4e15a9c_6;XBee USB Mini Adapter;xbee adapter;à-modéliser;chip:radio-module;non;;;non
+fritzing;xl4005_dd04c65a74197e075712ad6517003651_1;XL4005;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;xl4015_6b5078816154b8728cafe03e7fce04a5_1;XL4015;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;xl4016_d347983e432b7485814462ea48d5bf18_1;XL4016;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;xl6009_8044d35aa5770759ef09c66c0795aa37_5;XL6009;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;xl6019_536dee8208b446ab0afc0b18a22594dc_2;XL6019;voltage regulator;à-modéliser;regulator;non;;;non
+fritzing;XLR3_NEUTRIK_NC3MAAH;XLR NC3MAAH;Neutrik;inconnu;;non;;;non
+fritzing;yl99_1;YL-99 Limit switch and LED;limit switch;modèle-existant;led;oui;;;non

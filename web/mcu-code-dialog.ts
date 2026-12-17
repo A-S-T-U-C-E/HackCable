@@ -94,16 +94,37 @@ export function createMcuCodeDialog(
         state.root.style.zIndex = String(zTop);
     };
 
+    const figureKey = (figure: ComponentFigure) => String(figure.getId());
+
+    /** Retire du DOM les panneaux orphelins (HMR, double ouverture, id non suivi). */
+    const sweepOrphans = (keepId?: string) => {
+        for (const node of document.querySelectorAll(`.${PANEL_CLASS}`)) {
+            if (!(node instanceof HTMLElement)) continue;
+            const id = node.dataset.figureId ?? "";
+            const tracked = id ? panels.get(id) : undefined;
+            if (tracked?.root === node) continue;
+            if (keepId && id === keepId && !tracked) {
+                node.remove();
+                continue;
+            }
+            if (!tracked || tracked.root !== node) node.remove();
+        }
+    };
+
     const closePanel = (figureId: string) => {
-        const state = panels.get(figureId);
-        if (!state) return;
+        const id = String(figureId);
+        const state = panels.get(id);
+        if (!state) {
+            document.querySelectorAll(`.${PANEL_CLASS}[data-figure-id="${CSS.escape(id)}"]`).forEach((el) => el.remove());
+            return;
+        }
         state.abort.abort();
         state.root.remove();
-        panels.delete(figureId);
+        panels.delete(id);
     };
 
     const createPanel = (figure: ComponentFigure): PanelState => {
-        const figureId = figure.getId();
+        const figureId = figureKey(figure);
         const abort = new AbortController();
         const { signal } = abort;
 
@@ -269,7 +290,8 @@ export function createMcuCodeDialog(
 
     return {
         open(figure: ComponentFigure) {
-            const id = figure.getId();
+            const id = figureKey(figure);
+            sweepOrphans(id);
             const existing = panels.get(id);
             if (existing) {
                 existing.figure = figure;
@@ -284,7 +306,9 @@ export function createMcuCodeDialog(
             state.textarea.focus();
         },
         applyExternalCode(figureId: string, code: string, figure?: ComponentFigure) {
-            const existing = panels.get(figureId);
+            const id = String(figureId);
+            sweepOrphans(id);
+            const existing = panels.get(id);
             if (existing) {
                 if (figure) existing.figure = figure;
                 existing.figure.setSketch(code);
@@ -302,6 +326,7 @@ export function createMcuCodeDialog(
         },
         destroy() {
             for (const id of Array.from(panels.keys())) closePanel(id);
+            sweepOrphans();
             cascadeIndex = 0;
         },
     };
