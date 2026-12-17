@@ -11,13 +11,6 @@
  */
 
 /*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <https://feross.org>
- * @license  MIT
- */
-
-/*!
  * jQuery JavaScript Library v4.1.0
  * https://jquery.com/
  *
@@ -1013,8 +1006,6 @@
 /*! canvg-browser */
 
 /*! css/contextmenu.css */
-
-/*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
 
 /*! lib/Class.exec.js */
 
@@ -3002,7 +2993,7 @@
  * @file Point d’entrée bibliothèque HackCable : montage UI, catalogue et éditeur.
  *
  * Responsabilités :
- * - Classe `HackCable` : façade et sous-API (`simulation`, `pins`, `project`, `userParts`, `events`)
+ * - Classe `HackCable` : façade et sous-API (`pins`, `project`, `userParts`, `events`)
  * - Injection du template UI, i18n, sync Fritzing
  * - Redimensionnement de la barre latérale catalogue
  *
@@ -3049,20 +3040,6 @@
 
 /**
  * @license AGPL-3.0-or-later
- * Copyright (c) 2021, Clément Grennerat
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file API publique de simulation multi-MCU (AVR + RP2040).
- *
- * Responsabilités :
- * - Un runner par carte MCU (`figureId`) — AVR ou RP2040
- * - Exécution simultanée entrelacée (boucle d’événements)
- * - Listeners GPIO / série tagués + sondes (`ProbeRegistry`)
- */
-
-/**
- * @license AGPL-3.0-or-later
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
@@ -3071,18 +3048,6 @@
  * Responsabilités :
  * - SHA du dépôt, arbre core/, téléchargement concurrent
  * - Résolution d’URL breadboard (candidats svg/)
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Accès uniforme aux broches / bus d’une carte simulée (AVR ou RP2040).
- *
- * Les périphériques du bridge ne touchent jamais un runner directement :
- * ils passent par {@link McuDrive}, qui résout le runner à chaque appel
- * (les runners sont recréés à chaque `run()`).
  */
 
 /**
@@ -3134,38 +3099,11 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Branche optionnelle `SimWorkerClient` (`?worker=1` | `?worker=exclusive`).
- *
- * - `worker=1` : miroir dual (UI + worker)
- * - `worker=exclusive` : CPU uniquement dans le worker ; overlays via snapshots / deviceState
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Branchements UI de la démo web (catalogue, fichiers, langue, undo/redo, URL).
  *
  * Responsabilités :
  * - Handlers boutons toolbar
  * - Sync URL ↔ état (langue, minimap, labels, etc.)
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Capteurs à protocole temporisé : HC-SR04, DHT22, HX711, récepteur IR.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Choix de la variante AVR (328P / 2560) d’une carte du catalogue.
  */
 
 /**
@@ -3209,14 +3147,6 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Contrat d’un périphérique simulé (liaison pièce ↔ carte) et services partagés.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Conversion du schéma HackCable vers Wokwi `diagram.json` et Velxio `.vlx`.
  *
  * Responsabilités :
@@ -3235,16 +3165,6 @@
  * Responsabilités :
  * - Patcher le command stack pour les CommandMoveVertex invalides
  * - Éviter les plantages undo/redo sur sommets de fils
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Correspondances pastille de pièce → rôle (segment, bobine, ligne clavier…).
- *
- * Fonctions pures : les clés reçues sont déjà en majuscules.
  */
 
 /**
@@ -3288,22 +3208,6 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Défauts pédagogiques détectés sur le câblage (courts-circuits, fusibles, budget rail).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Entrées : boutons, interrupteurs, DIP, capteurs cliquables, potentiomètres, capteurs AO.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Factory des routeurs de fils + application sur le canvas.
  *
  * Responsabilités :
@@ -3318,44 +3222,11 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Famille de MCU (AVR / RP2040) et variante de brochage d’une carte du catalogue.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Façade simulation HackCable : noyau LibreCircuit + pont overlays draw2d.
- *
- * Responsabilités :
- * - Ré-exporter l’API LibreCircuit pour les intégrateurs existants
- * - Exposer `SimulationBridge` (GPIO, I²C LCD/OLED, HC-SR04, servo, NeoPixel)
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Feedback de sélection (fourmis bleues) compatible rotation pure.
  *
  * Responsabilités :
  * - Corriger le scale draw2d.Rectangle à 90°/270° qui cassait le cadre de sélection
  * - Appliquer la transform de rotation au rectangle de sélection
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Feedback visuel pédagogique pour composants en faute (grillé, bloqué…).
- *
- * Responsabilités :
- * - Marquer / démarquer n’importe quel overlay (Wokwi / Fritzing / MCU)
- * - Variantes CSS : burned / stalled / blown / short / overload
- * - Flash optionnel (LED / RGB avant extinction)
  */
 
 /**
@@ -3448,14 +3319,6 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Mini-oscillo : plotter tension × temps sur les sondes LibreCircuit.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Minicarte du plan (aperçu, rectangle de vue, navigation clic/glisser).
  *
  * Responsabilités :
@@ -3471,14 +3334,6 @@
  * https://github.com/A-S-T-U-C-E/HackCable
  *
  * @file Métadonnées des 7 profils MVP du créateur de pièces.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Netlist LibreCircuit du plan (résistances série, rails, pairs de contacts).
  */
 
 /**
@@ -3579,14 +3434,6 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Parcours de la table MCU → liaisons (une par pièce et par rôle).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
  * @file Parsing des fichiers FZP Fritzing et extraction des connecteurs / broches.
  *
  * Responsabilités :
@@ -3612,30 +3459,6 @@
  * https://github.com/A-S-T-U-C-E/HackCable
  *
  * @file Persistance sessionStorage des pièces utilisateur (scopée à l’onglet).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Périphériques I²C : LCD (PCF8574), SSD1306, PCA9685, DS1307, MPU6050.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Périphériques SPI : écran ILI9341, carte microSD.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Périphériques pilotés par plusieurs GPIO : LCD parallèle, pas-à-pas, clavier, relais.
  */
 
 /**
@@ -3685,34 +3508,6 @@
  * Les ids numériques du catalogue sont des handles runtime : les ids Fritzing
  * dépendent de l’ordre de synchronisation, ceux des pièces utilisateur d’un hash.
  * Un `PartRef` (`source` + `key`) désigne la même pièce sur tout poste.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Réglage d’une grandeur simulée à la molette sur l’overlay d’une pièce.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Résolution de l’URL de compilation Arduino (proxy same-origin vs LibrEduc).
- *
- * Responsabilités :
- * - Éviter CORS en dev eBlockly (`:8084` proxy `/api/compile`)
- * - Conserver l’URL publique en standalone hors proxy
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/HackCable
- *
- * @file Sorties GPIO : LED (physique), propriété booléenne, RGB, segments, servo, NeoPixel.
  */
 
 /**
@@ -3785,7 +3580,7 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file `hc.pins` : table des broches MCU, statut d’une broche, schéma et netlist.
+ * @file `hc.pins` : table des broches MCU et statut d’une broche.
  */
 
 /**
@@ -3817,264 +3612,7 @@
  * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
  * https://github.com/A-S-T-U-C-E/HackCable
  *
- * @file Événements publics de HackCable (`hc.events.on("simulation:state", …)`).
+ * @file Événements publics de HackCable (`hc.events.on("project:loaded", …)`).
  *
  * La table des broches a son propre canal (`hc.pins.onChange`) : la recalculer a un coût.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Adaptateur depuis la table MCU style HackCable → {@link Diagram}.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Budget courant rail pédagogique (surcharge / chute de tension).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Chargeur Intel HEX vers buffer flash (adresses absolues, type 00/04).
- * Inspiré du demo wokwi/rp2040js (MIT).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Configs périphériques ATmega2560 (vecteurs d’IRQ ≠ 328P).
- *
- * Registres Timer0–2 / USART0 / ADC partagent souvent les mêmes adresses que le 328P ;
- * Timer3–5 / USART1–3 / MUX5 (A8–A15) sont propres au Mega.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Construction de la netlist électrique depuis un {@link Diagram}.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Cœur texte HD44780 (LCD 16×2 / 20×4), indépendant du transport.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Décodeur WS2812 / NeoPixel (protocole 800 kHz, ordre GRB par défaut).
- *
- * Module pur, alimenté par les fronts DIN + horodatage en cycles CPU.
- * Inspiré des pratiques Wokwi / ateliers open-source (MIT) ; réécriture LC.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Détection pédagogique de court-circuits (GPIO ↔ rails, rail↔rail).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Encodage NEC IR + simulateur récepteur (broche DAT, idle haut).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Fusible pédagogique (calibre vs courant de défaut estimé).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Helper adresse I²C pour les hôtes (overlays DOM / props).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Helpers capteurs paramétriques (ADC volts, ultrason HC-SR04).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Heuristique : résistance série sur le net d’une LED.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Heuristique : une extrémité est-elle sur un net d’alimentation ?
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Image FAT16 minimale (MBRless) pour seed microSD pédagogique.
- *
- * Layout : boot (1) + FAT (n) + root (32 entrées) + data.
- * Suffisant pour `SD.open("NAME.TXT")` en lecture après seed.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Instantané des broches GPIO / ADC d’un runner AVR (panneau debug).
- *
- * Responsabilités :
- * - Mapper ports → libellés Arduino (Uno / Mega)
- * - Exposer l’état PinState + canaux ADC en volts
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Physique LED simplifiée (luminosité ∝ courant, brûlage sans R).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Physique servo pédagogique (alimentation / angle).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Point d’entrée public de LibreCircuit (noyau simulation AVR).
- *
- * Responsabilités :
- * - Ré-exporter l’API stable consommée par HackCable, Kablix, eBlockly, etc.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Requêtes sur une {@link Netlist} (peers, nets MCU…).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Routeur RPI2C (rp2040js) → périphériques {@link I2cDevice}.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Silk Arduino Nano RP2040 Connect (Wokwi) → index GPIO RP2040.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Simulateur DHT22 / AM2302 (1-wire bit-bang) via clock events CPU.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Simulateur HC-SR04 : pulse TRIG → ECHO proportionnel à la distance.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Simulateur HX711 (DT/SCK) — 24 bits signés, MSB d’abord.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Simulateur moteur pas-à-pas bipolaire (bobines A+/A-/B+/B-).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Sondes de tension (ring buffer) pour plotter hôte type Kablix.
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Types du modèle de schéma pur (sans DOM / draw2d).
- */
-
-/**
- * @license AGPL-3.0-or-later
- * Copyright (c) 2024-2026 Sébastien Canet / A-S-T-U-C-E
- * https://github.com/A-S-T-U-C-E/LibreCircuit
- *
- * @file Union-find paresseux pour regrouper les extrémités connectées.
- */
-
-/**
- * @license MIT (binary dump) — vendored from wokwi/rp2040js demo/bootrom.ts
- * Built from https://github.com/raspberrypi/pico-bootrom revision B1
- * (00a4a19114195e20fb817bdfbca1165e157eef37)
- *
- * Re-exported by LibreCircuit for RP2040Runner (AGPL host code elsewhere).
  */
