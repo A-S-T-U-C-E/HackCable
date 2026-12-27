@@ -3,9 +3,9 @@
  * Export HackCable catalog to CSV: built-in Wokwi + Fritzing core (GitHub).
  *
  * Usage:
- *   npm run export:composants
- *   npm run export:composants -- --wokwi-only
- *   npm run export:composants -- --refresh-fritzing
+ *   npm run export:components
+ *   npm run export:components -- --wokwi-only
+ *   npm run export:components -- --refresh-fritzing
  *
  * Fritzing metadata is cached under docs/.cache/ (source repo is read-only upstream).
  * Note: Fritzing numeric ids in this export are sequential from 10000 in GitHub

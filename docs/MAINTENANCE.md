@@ -38,9 +38,9 @@ Le script `scripts/apply-file-headers.mjs` régénère ces en-têtes à partir d
 ## Documentation API
 
 ```bash
-npm run docs
+npm run docs:api
 # ou en surveillance :
-npm run docs:watch
+npm run docs:api-watch
 ```
 
 Génère la référence dans `docs/api/` (Markdown par module + `index.html`), à partir des JSDoc `@param` / `@returns`.
@@ -63,7 +63,7 @@ Démo en ligne : [a-s-t-u-c-e.github.io/HackCable](https://a-s-t-u-c-e.github.io
 | Broches MCU connectées ? | `src/editor/mcu-pin/` + [mcu-pin-api.md](mcu-pin-api.md) |
 | Tracé des fils | `src/editor/connection-router*.ts` + [wire-routers.md](wire-routers.md) |
 | Catalogue Wokwi / Fritzing | `src/panels/` |
-| Lien composants → blocs eBlockly | [mapping-composants.md](mapping-composants.md) + `npm run export:mapping` |
+| Lien composants → blocs eBlockly | [mapping-composants.md](mapping-composants.md) + `npm run export:components`, `npm run export:component-mapping`, `npm run compare:components-blocks` |
 | Démos vidéo | [demo/README.md](demo/README.md) (PeerTube) |
 | Page démo | `web/` |
 | Traductions | `src/ui/i18n/*.json` |
@@ -88,9 +88,9 @@ export const addReplaceParamToUrl = (url: string, param: string, value: string):
    - `@param nom - description` pour chaque argument (y compris optionnels).
    - `@returns description` si la fonction renvoie une valeur (sinon omettre, ou `@returns void` seulement si utile).
 3. **Ne pas committer** de secrets (`.env`, tokens).
-4. **Contrôles** avant de pousser : `npm run check` (types, lint, i18n, tests).
+4. **Contrôles** avant de pousser : `npm run check:all` (types, lint, i18n, tests).
    Toute nouvelle clé i18n s’ajoute dans les 4 locales ; pas de texte de repli `t(…) || "…"`.
-5. **Démo locale** : `npm run serve:web`.
+5. **Démo locale** : `npm run serve:web-app`.
 
 ## Module `mcu-pin` (exemple de modularité)
 
@@ -121,6 +121,6 @@ connection-router.ts           ← Manhattan interactif + ponts (défaut)
 - [Architecture](architecture.md)
 - [Copyleft / AGPL](COPYLEFT.md)
 - [API broches MCU](mcu-pin-api.md)
-- [Référence API générée](api-reference.md) (`npm run docs`)
+- [Référence API générée](api-reference.md) (`npm run docs:api`)
 - [Routeurs de fils](wire-routers.md)
 - [Démos vidéo](demo/README.md)

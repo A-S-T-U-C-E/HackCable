@@ -11,7 +11,7 @@
  * - variables d’interpolation `{{x}}` différentes de la référence
  *
  * Usage :
- *   npm run check:i18n
+ *   npm run check:translations
  *   node scripts/check-i18n.mjs --verbose   (affiche aussi le texte de référence)
  */
 import fs from "node:fs";

@@ -4,8 +4,8 @@
  * HackCable / Fritzing / Wokwi are upstream sources — concordance changes go on the Blockly side.
  *
  * Usage (after export):
- *   npm run compare:composants-blocs
- *   npm run export:composants && npm run compare:composants-blocs
+ *   npm run compare:components-blocks
+ *   npm run export:components && npm run compare:components-blocks
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -207,7 +207,7 @@ function bestHackMatch(board, mcus) {
 
 function main() {
   if (!existsSync(CSV_PATH)) {
-    console.error(`Manquant: ${CSV_PATH}\nLance d'abord: npm run export:composants`);
+    console.error(`Manquant: ${CSV_PATH}\nLance d'abord: npm run export:components`);
     process.exit(1);
   }
   const rows = parseCsv(CSV_PATH);

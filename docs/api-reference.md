@@ -11,9 +11,9 @@ La référence HTML/Markdown des modules `src/` **n’est pas versionnée** dans
 ## Générer
 
 ```bash
-npm run docs
+npm run docs:api
 # ou en surveillance :
-npm run docs:watch
+npm run docs:api-watch
 ```
 
 Sortie :

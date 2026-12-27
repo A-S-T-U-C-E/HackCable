@@ -31,7 +31,7 @@ jobs:
         env:
           # Projet hébergé en https://<user>.github.io/<nom-du-dépôt>/
           WEB_PUBLIC_PATH: /${{ github.event.repository.name }}/
-        run: npm run build:web
+        run: npm run build:web-app
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/web

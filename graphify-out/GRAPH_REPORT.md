@@ -1,16 +1,16 @@
-# Graph Report - HackCable  (2026-11-12)
+# Graph Report - HackCable  (2026-12-27)
 
 ## Corpus Check
-- 99 files · ~95,234 words
+- 151 files · ~100,895 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1073 nodes · 2328 edges · 60 communities (53 shown, 7 thin omitted)
+- 1385 nodes · 3022 edges · 76 communities (65 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `83c48fae`
+- Built from commit: `b5209c6a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,6 +32,7 @@
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
 - [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
 - [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 19|Community 19]]
 - [[_COMMUNITY_Community 20|Community 20]]
@@ -70,23 +71,39 @@
 - [[_COMMUNITY_Community 53|Community 53]]
 - [[_COMMUNITY_Community 54|Community 54]]
 - [[_COMMUNITY_Community 55|Community 55]]
+- [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 58|Community 58]]
 - [[_COMMUNITY_Community 59|Community 59]]
+- [[_COMMUNITY_Community 61|Community 61]]
+- [[_COMMUNITY_Community 62|Community 62]]
+- [[_COMMUNITY_Community 63|Community 63]]
+- [[_COMMUNITY_Community 65|Community 65]]
+- [[_COMMUNITY_Community 66|Community 66]]
+- [[_COMMUNITY_Community 67|Community 67]]
+- [[_COMMUNITY_Community 68|Community 68]]
+- [[_COMMUNITY_Community 69|Community 69]]
+- [[_COMMUNITY_Community 70|Community 70]]
+- [[_COMMUNITY_Community 71|Community 71]]
+- [[_COMMUNITY_Community 73|Community 73]]
+- [[_COMMUNITY_Community 75|Community 75]]
+- [[_COMMUNITY_Community 76|Community 76]]
+- [[_COMMUNITY_Community 78|Community 78]]
+- [[_COMMUNITY_Community 79|Community 79]]
+- [[_COMMUNITY_Community 81|Community 81]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `SimulationBridge` - 90 edges
-2. `HackCable` - 51 edges
-3. `ComponentFigure` - 49 edges
-4. `Catalog` - 45 edges
-5. `Editor` - 36 edges
-6. `Canvas` - 32 edges
-7. `mountWebDemoApp()` - 27 edges
-8. `isWokwiComponent()` - 26 edges
-9. `tr()` - 18 edges
-10. `isMicrocontrollerBoard()` - 17 edges
+1. `Catalog` - 46 edges
+2. `ComponentFigure` - 40 edges
+3. `Editor` - 40 edges
+4. `Canvas` - 32 edges
+5. `CatalogComponentInfo` - 31 edges
+6. `mountWebDemoApp()` - 28 edges
+7. `HackCable` - 27 edges
+8. `UserPartDefinition` - 27 edges
+9. `FritzingCategory` - 23 edges
+10. `UserPartDraft` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `setupMinimapToggle()` --calls--> `isMinimapVisible()`  [EXTRACTED]
-  web/demo-handlers.ts → src/editor/canvas-minimap.ts
 - `A11ySettings` --references--> `WireRouterId`  [EXTRACTED]
   web/a11y-settings.ts → src/editor/connection-router-ids.ts
 - `normalizeA11ySettings()` --calls--> `normalizeWireRouterId()`  [EXTRACTED]
@@ -95,103 +112,101 @@
   web/a11y-settings.ts → src/editor/connection-router-ids.ts
 - `applyA11ySettings()` --calls--> `setPreferredWireRouterId()`  [EXTRACTED]
   web/a11y-settings.ts → src/editor/connection-router-ids.ts
+- `collectEbPushConfig()` --calls--> `buildMcuPinConnectionTable()`  [EXTRACTED]
+  web/eb-host.ts → src/editor/mcu-pin/build-table.ts
 
 ## Import Cycles
-- None detected.
+- 2-file cycle: `src/components/catalog-types.ts -> src/user-parts/to-catalog.ts -> src/components/catalog-types.ts`
 
-## Communities (60 total, 7 thin omitted)
+## Communities (76 total, 11 thin omitted)
+
+### Community 0 - "Community 0"
+Cohesion: 0.06
+Nodes (18): ButtonOptions, createButton(), FileDropZone, FileDropZoneOptions, FloatingPanel, FloatingPanelOptions, PanelPosition, chooseInModal() (+10 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.15
-Nodes (21): applyMinimapPosition(), clampMinimapPosition(), cssVar(), defaultMinimapPosition(), drawConnections(), drawFigures(), drawViewport(), MinimapPosition (+13 more)
+Cohesion: 0.14
+Nodes (22): applyMinimapPosition(), clampMinimapPosition(), cssVar(), defaultMinimapPosition(), drawConnections(), drawFigures(), drawViewport(), MinimapPosition (+14 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.21
-Nodes (4): isPinDrivenHigh(), isPinDrivenLow(), portByName(), readKeypadPressed()
+Cohesion: 0.12
+Nodes (16): behaviorStep(), CreatorContext, hint(), identityStep(), ImportSelection, pinsStep(), renderChooseScreen(), renderImportScreen() (+8 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.18
-Nodes (14): chopTrailingNonDigits(), extractConnectorPins(), fallbackInchesFromViewBox(), findConnectorElement(), findGraphicsChild(), FritzingConnectorRef, fritzingConvertToInches(), getElementCenterFromAttributes() (+6 more)
+Cohesion: 0.26
+Nodes (13): isFritzingComponent(), isWokwiComponent(), collectEbFilterFromFigures(), collectEbPushConfig(), ComponentMapFile, EbFilterSuggestion, EbPushConfigPayload, lookupEbComponentMap() (+5 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.07
-Nodes (36): AnalogInBinding, biaxialCoilFromPort(), contactPeerFigureIds(), Dht22Binding, DigitalInBinding, DigitalOutBinding, dipIndexFromPort(), HcSr04Binding (+28 more)
+Cohesion: 0.12
+Nodes (26): applyLink(), BOARD_TO_WOKWI, buildMapping(), buildRuntimeJson(), CATALOG_CSV, __dirname, DOCS, emptyRow() (+18 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.06
-Nodes (9): biomeBin, extra, forwarded, lintBin, require, HackCable, levelClass(), pinChip() (+1 more)
+Cohesion: 0.10
+Nodes (6): biomeBin, extra, forwarded, lintBin, require, HackCable
 
 ### Community 6 - "Community 6"
-Cohesion: 0.09
-Nodes (31): isMinimapVisible(), EditorSaveData, getButtonLabelEl(), refreshUndoRedoButtons(), setButtonLabelText(), setupCatalogUrlSync(), setupSimulation(), setupUndoRedo() (+23 more)
+Cohesion: 0.20
+Nodes (7): hcI18n, CatalogBootProgress, BootProgressHandle, phaseLabel(), showBootProgress(), askLoadMergeChoice(), LoadMergeChoice
 
 ### Community 7 - "Community 7"
-Cohesion: 0.08
-Nodes (49): getStoredFritzingComponents(), loadFritzingCatalog(), migrateBreadboardSvgUrl(), migrateFritzingPart(), saveFritzingCatalog(), buildFamilyCategoryMap(), CATEGORY_I18N_KEYS, CATEGORY_ORDER (+41 more)
+Cohesion: 0.05
+Nodes (73): candidateKeys(), filterFritzingDuplicatesOfWokwi(), isFritzingDuplicateOfWokwi(), keysForWokwi(), matchesKey(), NOISE_TOKENS, sortedKey(), WOKWI (+65 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.06
-Nodes (35): getConnectionWireLabelText(), Draw2dCommandStack, Editor, EditorLoadMode, newFigureId(), buildMcuPinConnectionTable(), buildOneBoardTable(), listFromCatalog() (+27 more)
+Cohesion: 0.23
+Nodes (16): buildMcuPinConnectionTable(), buildOneBoardTable(), listFromLivePorts(), listMcuPinDescriptors(), findMcuPinStatus(), indexMcuPinConnectionTable(), isMcuPinConnectedInTable(), McuBoardPinTable (+8 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.16
-Nodes (20): OnChange, refreshA11yPanelI18n(), t(), A11Y_FONTS, A11yLabelMode, A11yTextAlign, A11yUiTheme, applyA11ySettings() (+12 more)
-
-### Community 10 - "Community 10"
-Cohesion: 0.13
-Nodes (3): ComponentFigure, CatalogComponentInfo, WokwiComponentInfo
+Nodes (21): OnChange, refreshA11yPanelI18n(), t(), A11Y_FONTS, A11yLabelMode, A11yTextAlign, A11yUiTheme, applyA11ySettings() (+13 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.09
-Nodes (22): devDependencies, @babel/core, babel-loader, @babel/polyfill, @babel/preset-env, @babel/preset-typescript, @biomejs/biome, buffer (+14 more)
+Cohesion: 0.08
+Nodes (25): devDependencies, @babel/core, babel-loader, @babel/polyfill, @babel/preset-env, @babel/preset-typescript, @biomejs/biome, buffer (+17 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.05
-Nodes (43): scaleToCatalogPreview(), tr(), CatalogBootPhase, CatalogBootProgressCallback, catalogBootRatio(), reportCatalogBoot(), yieldToBrowser(), Catalog (+35 more)
+Cohesion: 0.08
+Nodes (21): isUserComponent(), tr(), CatalogBootPhase, CatalogBootProgressCallback, catalogBootRatio(), reportCatalogBoot(), yieldToBrowser(), Catalog (+13 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.24
-Nodes (7): canvasSizeFromInches(), applyPortRotationOnly(), CoordinatePortLocator, fritzingDisplaySize(), fritzingDisplaySizeFromInches(), PercentPortLocator, SizedParent
+Cohesion: 0.18
+Nodes (12): UserPartsApi, UserPartsCatalogHost, clearLegacyLocalStorage(), deleteUserPartDefinition(), exportUserPartJson(), importAndSaveUserPart(), loadUserPartDefinitions(), readStore() (+4 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.15
-Nodes (19): setMinimapVisible(), CatalogBootProgress, setCatalogAutoCollapsePreference(), setupA11yPanel(), readA11ySettings(), writeA11ySettings(), setupAboutPanel(), mountWebDemoApp() (+11 more)
+Cohesion: 0.17
+Nodes (25): isMinimapVisible(), setMinimapVisible(), setupA11yPanel(), readA11ySettings(), setupAboutPanel(), mountWebDemoApp(), paintBeforeHeavyWork(), getButtonLabelEl() (+17 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.18
-Nodes (18): BOARD_ID_PREFIX, BOARD_KIND_BY_CLASS, buildVelxioVlx(), buildWokwiDiagram(), defaultSketchForBoard(), mapFigures(), MappedPart, metadataIdFromWokwiType() (+10 more)
+Cohesion: 0.17
+Nodes (19): BOARD_ID_PREFIX, BOARD_KIND_BY_KEY, buildVelxioVlx(), buildWokwiDiagram(), defaultSketchForBoard(), mapFigures(), MappedPart, metadataIdFromWokwiType() (+11 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowSyntheticDefaultImports, declaration, declarationDir, esModuleInterop, lib, module, moduleResolution (+11 more)
 
+### Community 17 - "Community 17"
+Cohesion: 0.09
+Nodes (23): HackCableEventMap, HackCableEvents, LoadModeChooser, ProjectApi, ProjectCatalogHost, ProjectOpenOutcome, isPartRef(), EditorLoadMode (+15 more)
+
 ### Community 18 - "Community 18"
 Cohesion: 0.12
 Nodes (16): useSimpleNumberKeys, files, ignoreUnknown, includes, formatter, enabled, indentStyle, indentWidth (+8 more)
-
-### Community 19 - "Community 19"
-Cohesion: 0.20
-Nodes (10): coronaForDiameter(), FigureData, HybridDraw2dPort, syncFigurePortHitTargets(), wireHybridPort(), WiringData, fritzingPortDiameter(), rotationAwareAntSelectionPolicy (+2 more)
 
 ### Community 20 - "Community 20"
 Cohesion: 0.21
 Nodes (16): cleanSignature(), collectClassMembers(), collectExports(), EMPTY_DOC, extractBalanced(), findMatchingParen(), jsDocBefore(), listTsFiles() (+8 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.05
-Nodes (59): deleteFigureWithUndo(), buildContextActions(), CTX_SHORTCUTS, CtxAction, isResistorFigure(), promptResistorValue(), Removable, resolveRemovable() (+51 more)
-
-### Community 23 - "Community 23"
-Cohesion: 0.15
-Nodes (10): ALL_KIND_CLASSES, defaultMessage(), flashBurnChannels(), flashTimers, KIND_CLASS, OverlayLike, setComponentFaultVisual(), setLedBurnedVisual() (+2 more)
+Cohesion: 0.07
+Nodes (39): deleteFigureWithUndo(), buildContextActions(), CTX_SHORTCUTS, CtxAction, isResistorFigure(), promptResistorValue(), Removable, resolveRemovable() (+31 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.12
-Nodes (15): author, bugs, url, description, exports, files, homepage, keywords (+7 more)
+Cohesion: 0.14
+Nodes (13): author, bugs, url, description, exports, files, homepage, keywords (+5 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.12
-Nodes (16): scripts, build:librecircuit, build:src, build:types, build:web, docs, docs:watch, lint (+8 more)
+Cohesion: 0.11
+Nodes (18): scripts, build:library, build:type-declarations, build:web-app, check:all, check:translations, compare:components-blocks, dev (+10 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.13
@@ -202,16 +217,16 @@ Cohesion: 0.14
 Nodes (13): Canvas, Corona, Figure, HeadlessCanvas, HybridPort, InputPort, OutputPort, Port (+5 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.28
-Nodes (10): applyLocaleResourceBundles(), Bundle, initHackCableI18n(), LOCALE_ALIASES, applyDocumentLocale(), HACKCABLE_LANGUAGES, htmlLangFor(), isRtlLanguage() (+2 more)
+Cohesion: 0.20
+Nodes (15): applyLocaleResourceBundles(), Bundle, initHackCableI18n(), LOCALE_ALIASES, applyDocumentLocale(), HACKCABLE_LANGUAGES, htmlLangFor(), isRtlLanguage() (+7 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.41
+Cohesion: 0.23
 Nodes (9): createButton(), setupCanvasZoomToolbar(), ZoomAction, clampZoom(), getFiguresContentBounds(), zoomInCanvas(), zoomOutCanvas(), zoomResetCanvas() (+1 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.17
-Nodes (11): [1.0.0] — 2026-09-25, [1.1.0] — 2026-09-27, Ajouté, Ajouté, Ajouté, Breaking, Changelog, Modifié (+3 more)
+Cohesion: 0.11
+Nodes (18): [1.0.0] — 2026-09-25, [1.1.0] — 2026-09-27, Ajouté, Ajouté, Brancher dans electroBlockly, Breaking, Ce que la simulation sait déjà faire (rappel), Changelog (+10 more)
 
 ### Community 31 - "Community 31"
 Cohesion: 0.36
@@ -222,40 +237,44 @@ Cohesion: 0.27
 Nodes (7): hackCablePanningPolicy, hasActivePortDrag(), isWireDragInProgress(), PanningCanvas, createWiringConnection(), connectionsPolicy, VertexDragConnectionPolicy
 
 ### Community 34 - "Community 34"
-Cohesion: 0.43
-Nodes (6): applyHackCableCompileUrl(), hasSameOriginCompileProxy(), resolveHackCableCompileUrl(), isElectroBlocklyHostContext(), postConfigToElectroBlockly(), requestCodeFromElectroBlockly()
+Cohesion: 0.18
+Nodes (15): ledPartInput(), defaultCategoryForKind(), isUserPartKind(), listUserPartKinds(), USER_PART_KIND_META, UserPartKindMeta, UserPartKind, parsePins() (+7 more)
 
 ### Community 35 - "Community 35"
-Cohesion: 0.26
-Nodes (4): applySvgDisplaySize(), buildConnectorRefs(), FritzingComponentInfo, css()
+Cohesion: 0.33
+Nodes (7): fileToSvgMarkup(), isRasterFile(), isSvgFile(), measureImage(), readFileAsDataUrl(), SvgFileError, SvgFileErrorCode
 
 ### Community 36 - "Community 36"
-Cohesion: 0.22
-Nodes (9): Accès bas niveau, API simulation (hôte externe), Envoi rapide (cas nominal), Multi-cartes, Méthodes, Offline / BDuino (HEX déjà compilé), Options `pushSketch`, Prérequis (+1 more)
+Cohesion: 0.19
+Nodes (4): defaultAttrsForKind(), defaultPinsForKind(), UserPartDraft, UserPartPin
 
 ### Community 37 - "Community 37"
-Cohesion: 0.20
-Nodes (10): getCanvasLogicalBounds(), getEditorViewport(), getViewportClientSize(), getViewportState(), isAltWheelModifier(), scrollViewportToCanvasCenter(), setupViewportAltHorizontalScroll(), setViewportScroll() (+2 more)
+Cohesion: 0.22
+Nodes (10): getEditorViewport(), getViewportClientSize(), getViewportState(), isAltWheelModifier(), scrollViewportToCanvasCenter(), setupViewportAltHorizontalScroll(), setViewportScroll(), ViewportState (+2 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.36
-Nodes (7): localPortPoint(), nearestEdgeDirection(), PORT_DIR, PortLike, resolvePortConnectionDirection(), rotatePortDirection(), SizedParent
+Cohesion: 0.10
+Nodes (19): categories, correctness, suspicious, env, browser, es2022, ignorePatterns, plugins (+11 more)
 
 ### Community 39 - "Community 39"
-Cohesion: 0.22
-Nodes (9): dependencies, avr8js, draw2d, i18next, intel-hex, jquery, jquery-ui, librecircuit (+1 more)
+Cohesion: 0.33
+Nodes (6): dependencies, draw2d, i18next, jquery, jquery-ui, @wokwi/elements
 
 ### Community 40 - "Community 40"
-Cohesion: 0.22
-Nodes (9): Couches (LibreCircuit → HackCable → eBlockly), Documentation, Démo vidéo, HackCable, Licence, Objectifs, Origine (projet amont), Structure du projet (+1 more)
+Cohesion: 0.20
+Nodes (10): CI / GitHub Pages, Deux couches, Documentation, Démo vidéo, HackCable, Licence, Objectifs, Origine (projet amont) (+2 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.42
-Nodes (8): __dirname, ensurePackageJsonPointsTo(), hackCableRoot, main(), readJson(), resolveLibreCircuitRoot(), runCommand(), runNpm()
+Cohesion: 0.13
+Nodes (17): args, CACHE_DIR, CSV_PATH, __dirname, DOCS, fetchCoreFzpIndex(), fetchFritzingRows(), FRITZING_CACHE (+9 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.25
 Nodes (8): Algorithmes de tracé des fils, Autres algorithmes, Famille Manhattan, Implémentation, Pourquoi plusieurs options semblent identiques, Pourquoi ça paraît souvent identique dans HackCable, Recommandations d’usage, Édition des fils (par défaut)
+
+### Community 43 - "Community 43"
+Cohesion: 0.06
+Nodes (47): CatalogComponentInfo, ComponentType, PartSource, WokwiClass, WokwiComponent, WokwiComponentInfo, ComponentSourceAdapter, ComponentView (+39 more)
 
 ### Community 44 - "Community 44"
 Cohesion: 0.29
@@ -270,8 +289,8 @@ Cohesion: 0.33
 Nodes (6): Composant sélectionné, Fichiers et historique, Fil sélectionné, Notes, Plan de travail (toujours disponibles), Raccourcis clavier
 
 ### Community 47 - "Community 47"
-Cohesion: 0.40
-Nodes (5): Architecture HackCable (aperçu), Flux câblage, Licence, Persistance, Simulation AVR
+Cohesion: 0.25
+Nodes (8): Architecture HackCable (aperçu), Catalogue : registre et sources, Composants UI (`src/ui/components/`), Façade et sous-API (`src/api/`), Flux câblage, Licence, Persistance, Simulation
 
 ### Community 48 - "Community 48"
 Cohesion: 0.40
@@ -289,6 +308,10 @@ Nodes (3): addFigureWithUndo(), snapPointToCanvasGrid(), snapToCanvasGrid()
 Cohesion: 0.40
 Nodes (4): CopyWebpackPlugin, HtmlWebpackPlugin, path, webpack
 
+### Community 52 - "Community 52"
+Cohesion: 0.16
+Nodes (23): asExportCanvas(), bakeTextPresentationAttributes(), buildExportFilename(), collectShadowCss(), CropRect, downloadWorkspaceSvg(), drawComponentOverlays(), expandBounds() (+15 more)
+
 ### Community 53 - "Community 53"
 Cohesion: 0.67
 Nodes (3): Contenu, Générer, Référence API générée
@@ -297,25 +320,81 @@ Nodes (3): Contenu, Générer, Référence API générée
 Cohesion: 0.67
 Nodes (3): repository, type, url
 
+### Community 56 - "Community 56"
+Cohesion: 0.10
+Nodes (24): PortPlacement, canvasSizeFromInches(), coronaForDiameter(), HybridDraw2dPort, syncFigurePortHitTargets(), wireHybridPort(), applyPortRotationOnly(), CoordinatePortLocator (+16 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.11
+Nodes (13): boards, dBoard, dHc, dKey, dLabel, fullDupes, fullMap, lines (+5 more)
+
+### Community 59 - "Community 59"
+Cohesion: 0.14
+Nodes (9): addConnectionWireLabel(), Draw2dCommandStack, hasPendingPorts(), MissingPart, newFigureId(), PendingWire, EditorSaveData, FigureData (+1 more)
+
+### Community 61 - "Community 61"
+Cohesion: 0.21
+Nodes (14): bestHackMatch(), CSV_PATH, __dirname, DOCS, hackCableMcus(), loadBoardProfiles(), main(), normalize() (+6 more)
+
+### Community 63 - "Community 63"
+Cohesion: 0.46
+Nodes (5): measureUserPartSvgSize(), NormalizedUserSvg, normalizeUserPartSvg(), parseSvgLength(), readViewBox()
+
+### Community 66 - "Community 66"
+Cohesion: 0.20
+Nodes (8): __dirname, flatten(), loadLocale(), locales, localesDir, reference, unknownKeys, verbose
+
+### Community 68 - "Community 68"
+Cohesion: 0.22
+Nodes (8): API TypeScript, Exemple LED, Format JSON (v1), Les 7 profils MVP, Objectif, Pièces utilisateur (créateur type Kablix / Electra), Suite, Utilisation (démo web)
+
+### Community 69 - "Community 69"
+Cohesion: 0.25
+Nodes (7): Actions recommandées (côté blocs uniquement), Cartes Blockly sans équivalent fiable dans HackCable, Concordance HackCable ↔ blocs / cartes (µcBlockly), Correspondances cartes (alias / fuzzy ≥ 0.7), Correspondances faibles (à valider), MCU HackCable sans boardId Blockly dédié, Périphériques Wokwi ↔ blocs / keywords (indicatif)
+
+### Community 70 - "Community 70"
+Cohesion: 0.25
+Nodes (7): Analyse doublons — mapping-composants-cartes.csv, board_id (cartes), id_hackcable, label_filtre (périphériques), Périphériques liés (aperçu), software_key, Verdict
+
+### Community 71 - "Community 71"
+Cohesion: 0.39
+Nodes (7): getConnectionWireLabelText(), collectPeerConnections(), ConnectionLike, dedupePeers(), peerFromConnection(), PortLike, resolvePeerPortLabel()
+
+### Community 73 - "Community 73"
+Cohesion: 0.33
+Nodes (5): Colonnes CSV, electroBlockly (plugin), Fichiers, Flux, Mapping HackCable ↔ eBlockly
+
+### Community 75 - "Community 75"
+Cohesion: 0.21
+Nodes (13): allocateUserPartId(), toUserPartCatalogEntry(), defaultSvgForKind(), escapeXml(), makeUserPartClass(), componentTypeForKind(), definitionToCatalogInfo(), getStoredUserCatalogComponents() (+5 more)
+
+### Community 76 - "Community 76"
+Cohesion: 0.33
+Nodes (5): compilerOptions, noEmit, rootDir, extends, include
+
+### Community 78 - "Community 78"
+Cohesion: 0.18
+Nodes (11): overrides, css-select, css-what, domutils, htmlparser2, parse5, postcss-selector-parser, semver (+3 more)
+
 ## Knowledge Gaps
-- **275 isolated node(s):** `$schema`, `ignoreUnknown`, `includes`, `enabled`, `indentStyle` (+270 more)
+- **368 isolated node(s):** `$schema`, `plugins`, `browser`, `es2022`, `correctness` (+363 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SimulationBridge` connect `Community 0` to `Community 2`, `Community 4`, `Community 5`, `Community 8`, `Community 15`, `Community 17`, `Community 23`, `Community 59`?**
-  _High betweenness centrality (0.125) - this node is a cross-community bridge._
-- **Why does `ComponentFigure` connect `Community 10` to `Community 1`, `Community 35`, `Community 4`, `Community 5`, `Community 6`, `Community 8`, `Community 12`, `Community 15`, `Community 19`, `Community 52`, `Community 22`, `Community 29`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **Why does `HackCable` connect `Community 5` to `Community 0`, `Community 6`, `Community 7`, `Community 8`, `Community 12`, `Community 14`, `Community 15`, `Community 28`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
-- **What connects `$schema`, `ignoreUnknown`, `includes` to the rest of the system?**
-  _275 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `ComponentFigure` connect `Community 10` to `Community 1`, `Community 3`, `Community 37`, `Community 71`, `Community 8`, `Community 43`, `Community 12`, `Community 14`, `Community 15`, `Community 52`, `Community 22`, `Community 56`, `Community 59`, `Community 29`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `hcI18n` connect `Community 6` to `Community 2`, `Community 9`, `Community 14`, `Community 15`, `Community 28`, `Community 29`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Why does `Editor` connect `Community 23` to `Community 5`, `Community 8`, `Community 12`, `Community 14`, `Community 15`, `Community 81`, `Community 17`, `Community 19`, `Community 21`, `Community 59`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **What connects `$schema`, `plugins`, `browser` to the rest of the system?**
+  _368 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
-- **Should `Community 4` be split into smaller, more focused modules?**
-  _Cohesion score 0.06538461538461539 - nodes in this community are weakly interconnected._
-- **Should `Community 5` be split into smaller, more focused modules?**
-  _Cohesion score 0.05851063829787234 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.14461538461538462 - nodes in this community are weakly interconnected._
+- **Should `Community 2` be split into smaller, more focused modules?**
+  _Cohesion score 0.12333333333333334 - nodes in this community are weakly interconnected._

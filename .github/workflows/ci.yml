@@ -26,10 +26,10 @@ jobs:
       - name: Install
         run: npm ci
       - name: i18n
-        run: npm run check:i18n
+        run: npm run check:translations
       - name: Lint
         run: npm run lint
       - name: Type-check
-        run: npm run type-check
+        run: npm run typecheck
       - name: Tests
         run: npm test

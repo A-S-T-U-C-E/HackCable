@@ -10,8 +10,8 @@
  * - docs/mapping-composants-cartes.csv  (humain + import)
  * - src/eb-component-map.json          (lookup HackCable / bridge)
  *
- * Prérequis : npm run export:composants
- * Usage : npm run export:mapping
+ * Prérequis : npm run export:components
+ * Usage : npm run export:component-mapping
  */
 import {
   readFileSync,
@@ -812,7 +812,7 @@ function writeMaybeLocked(path, payload) {
 
 function main() {
   if (!existsSync(CATALOG_CSV)) {
-    console.error(`Manquant: ${CATALOG_CSV}\nLance: npm run export:composants`);
+    console.error(`Manquant: ${CATALOG_CSV}\nLance: npm run export:components`);
     process.exit(1);
   }
 

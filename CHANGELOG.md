@@ -7,6 +7,30 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Scripts npm — 27 décembre 2026
+
+| Ancien nom | Nom actuel |
+|------------|------------|
+| `type-check` | `typecheck` |
+| `type-check:watch` | `typecheck:watch` |
+| `check:i18n` | `check:translations` |
+| `check` | `check:all` |
+| `build:types` | `build:type-declarations` |
+| `build:src` | `build:library` |
+| `build:web` | `build:web-app` |
+| `serve:web` | `serve:web-app` |
+| `docs` | `docs:api` |
+| `docs:watch` | `docs:api-watch` |
+| `export:composants` | `export:components` |
+| `export:mapping` | `export:component-mapping` |
+| `compare:composants-blocs` | `compare:components-blocks` |
+
+`lint` (oxlint) et `lint:biome` restent deux contrôles distincts.
+
+### Sécurité npm — 27 décembre 2026
+
+Les dépendances transitives signalées par `npm audit` sont relevées via `overrides` (`css-what`, `css-select`, `htmlparser2`, `domutils`, `parse5`, `postcss-selector-parser`, `semver`). `html-webpack-plugin` et `html-loader` restent en 5.x.
+
 ### Simulation déplacée sur `feature/simulation`
 `main` redevient un éditeur de câblage autonome : plus de dépendance `librecircuit` / `avr8js` / `intel-hex`, plus de dépôt voisin ni de secret en CI. La simulation (bridge GPIO, `hc.simulation`, Compiler / Exécuter, sondes, série, worker, URL de compile) vit sur la branche `feature/simulation`. Restent sur `main` : export Wokwi / Velxio, pont electroBlockly (« → eBlockly »), pièces Perso, table des broches MCU. Les sections ci-dessous décrivent l’état de `feature/simulation`.
 
@@ -15,8 +39,8 @@ Depuis la **1.1.0**, deux idées ont guidé le travail : **séparer clairement**
 ### LibreCircuit porte le moteur, HackCable le plan
 Le cœur AVR (compilation HEX, exécution, broches…) vit maintenant dans le dépôt voisin **LibreCircuit**. HackCable garde ce qu’on voit et manipule : le canvas, le catalogue, le pont vers les composants dessinés (`SimulationBridge`).
 
-Pour relier les deux en local : `npm run sync:librecircuit`.  
-Les logiciels qui appellent déjà `pushSketch` / `runSimulation` / etc. n’ont **pas** à changer leur façon de parler à HackCable — voir [docs/simulation-api.md](docs/simulation-api.md).
+La simulation et le lien LibreCircuit sont décrits sur la branche [`feature/simulation`](https://github.com/A-S-T-U-C-E/HackCable/tree/feature/simulation). Sur `main`, les commandes npm actuelles sont listées dans le [README](README.md#tâches-npm).  
+Les logiciels qui appellent déjà `pushSketch` / `runSimulation` / etc. n’ont **pas** à changer leur façon de parler à HackCable.
 
 ### Mieux observer une simulation
 - Option **worker** (`?worker=1` ou `?worker=exclusive`) : la simu lourde peut tourner à part, l’interface reste plus réactive.

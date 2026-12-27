@@ -48,21 +48,22 @@ HackCable est écrit en TypeScript, avec Webpack et Babel.
 Une seule configuration npm, deux configurations Webpack et deux dossiers principaux :
 
 - `src` : code de la bibliothèque
-- `web` : site de test et d’exemple d’utilisation (tâches `:web` avec `webpack.config.web.js`)
+- `web` : site de test et d’exemple d’utilisation (`npm run build:web-app` / `npm run serve:web-app`, config `webpack.config.web.js`)
 
 ## Tâches npm
 
 Vérification / génération TypeScript :
 
-- `type-check` (bibliothèque + démo, puis tests via `test/tsconfig.json`)
-- `type-check:watch`
-- `build:types`
+- `typecheck` (bibliothèque + démo, puis tests via `test/tsconfig.json`)
+- `typecheck:watch`
+- `build:type-declarations`
 
 Qualité (exécutée aussi par `.github/workflows/ci.yml`) :
 
-- `check` : enchaîne les quatre contrôles ci-dessous
+- `check:all` : enchaîne typecheck, lint, traductions et tests
 - `lint` : oxlint (`.oxlintrc.json`) sur `src`, `web`, `scripts`, `test`
-- `check:i18n` : parité des locales avec `fr_fr.json` et clés citées dans le code
+- `lint:biome` : lint Biome (`scripts/lint.mjs`)
+- `check:translations` : parité des locales avec `fr_fr.json` et clés citées dans le code
 - `test` / `test:watch` : vitest + happy-dom (`test/**/*.test.ts`)
 
 ### CI / GitHub Pages
@@ -73,17 +74,23 @@ Node **24** pour CI et Pages.
 
 Build de la bibliothèque :
 
-- `build:src`
+- `build:library`
 
 Build ou serveur de dev pour la page web :
 
-- `build:web`
-- `serve:web`
+- `build:web-app`
+- `serve:web-app`
 
 Documentation API (JSDoc → Markdown/HTML) :
 
-- `docs` — génère `docs/api/`
-- `docs:watch` — régénère à chaque changement sous `src/`
+- `docs:api` — génère `docs/api/`
+- `docs:api-watch` — régénère à chaque changement sous `src/`
+
+Catalogue et correspondance blocs :
+
+- `export:components` — exporte le catalogue composants
+- `export:component-mapping` — exporte la table composants → blocs
+- `compare:components-blocks` — compare le catalogue et les blocs
 
 ## Démo vidéo
 
@@ -100,7 +107,7 @@ Plus de détails : [docs/demo/README.md](docs/demo/README.md).
 - [Architecture](docs/architecture.md) — catalogue, éditeur, persistance, sous-API
 - [Tracé des fils](docs/wire-routers.md) — les différents routeurs draw2d
 - [Broches MCU](docs/mcu-pin-api.md) — savoir ce qui est connecté (pour µcBlockly / eBlockly)
-- [Référence API](docs/api-reference.md) — générer `docs/api/` avec `npm run docs`
+- [Référence API](docs/api-reference.md) — générer `docs/api/` avec `npm run docs:api`
 
 ## Licence
 
