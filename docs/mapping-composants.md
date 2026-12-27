@@ -15,8 +15,8 @@ But : quand on pose des composants dans HackCable (embarqué dans eBlockly), rel
 Régénérer :
 
 ```bash
-npm run export:composants
-npm run export:mapping
+node scripts/export-composants.mjs
+node scripts/export-mapping-table.mjs
 ```
 
 ## Colonnes CSV
@@ -47,8 +47,8 @@ eBlockly sert `plugins/hackcable/dist/web`. Après changement du mapping / `eb-h
 
 ```bash
 # dans HackCable
-npm run export:mapping
-npm run build:web
+node scripts/export-mapping-table.mjs
+npm run build
 # puis miroir vers electroBlockly
 robocopy dist\web ..\electroBlockly\plugins\hackcable\dist\web /MIR
 ```

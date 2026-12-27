@@ -7,8 +7,8 @@
  * @file Mesure la couverture simulation du catalogue (Wokwi intégré + Fritzing core).
  *
  * Usage :
- *   npm run measure:sim
- *   npm run measure:sim -- --refresh   (relit les FZP sur GitHub)
+ *   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measure-sim-coverage.mjs
+ *   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measure-sim-coverage.mjs --refresh   (relit les FZP sur GitHub)
  *
  * Sorties : docs/sim-coverage.csv (une ligne par pièce) et docs/sim-coverage.md (synthèse).
  * Les FZP Fritzing (https://github.com/fritzing/fritzing-parts, CC-BY-SA 3.0) sont lus en
@@ -180,7 +180,7 @@ function writeReport(rows, fritzing) {
     const md = [
         "# Couverture simulation du catalogue",
         "",
-        `Généré par \`npm run measure:sim\` le ${new Date().toISOString().slice(0, 10)}. Détail par pièce : [sim-coverage.csv](sim-coverage.csv).`,
+        `Généré par \`node scripts/measure-sim-coverage.mjs\` le ${new Date().toISOString().slice(0, 10)}. Détail par pièce : [sim-coverage.csv](sim-coverage.csv).`,
         "Classement par règles (titre, famille, propriétés, ligne SPICE) : à affiner via surcharges, pas parole d’évangile.",
         "",
         "## Potentiel",

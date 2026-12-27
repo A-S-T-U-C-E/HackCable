@@ -12,8 +12,6 @@ La référence HTML/Markdown des modules `src/` **n’est pas versionnée** dans
 
 ```bash
 npm run docs
-# ou en surveillance :
-npm run docs:watch
 ```
 
 Sortie :

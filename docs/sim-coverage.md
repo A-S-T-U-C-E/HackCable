@@ -1,6 +1,6 @@
 # Couverture simulation du catalogue
 
-Généré par `npm run measure:sim` le 2026-12-17. Détail par pièce : [sim-coverage.csv](sim-coverage.csv).
+Généré par `node scripts/measure-sim-coverage.mjs` le 2026-12-17. Détail par pièce : [sim-coverage.csv](sim-coverage.csv).
 Classement par règles (titre, famille, propriétés, ligne SPICE) : à affiner via surcharges, pas parole d’évangile.
 
 ## Potentiel

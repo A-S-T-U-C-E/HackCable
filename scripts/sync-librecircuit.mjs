@@ -6,9 +6,9 @@
  * @file Synchronise la dépendance locale LibreCircuit (install + build + re-link npm).
  *
  * Usage :
- *   npm run sync:librecircuit
+ *   npm run sync
  *   node scripts/sync-librecircuit.mjs
- *   LIBRECIRCUIT_PATH=D:/autre/LibreCircuit npm run sync:librecircuit
+ *   LIBRECIRCUIT_PATH=D:/autre/LibreCircuit npm run sync
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";

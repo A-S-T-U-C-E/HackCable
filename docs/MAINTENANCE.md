@@ -39,8 +39,6 @@ Le script `scripts/apply-file-headers.mjs` régénère ces en-têtes à partir d
 
 ```bash
 npm run docs
-# ou en surveillance :
-npm run docs:watch
 ```
 
 Génère la référence dans `docs/api/` (Markdown par module + `index.html`), à partir des JSDoc `@param` / `@returns`.
@@ -55,7 +53,7 @@ Démo en ligne : [a-s-t-u-c-e.github.io/HackCable](https://a-s-t-u-c-e.github.io
 | --- | --- |
 | Monter l’app / API publique | `src/main.ts` → classe `HackCable` |
 | Canvas + zoom + sauvegarde | `src/editor/editor.ts`, `src/editor/canvas.ts` |
-| Faire tourner le MCU en logiciel | dépôt **LibreCircuit** (`npm run sync:librecircuit`) ; pont vers le plan : `src/emulator/simulation-bridge.ts` |
+| Faire tourner le MCU en logiciel | dépôt **LibreCircuit** (`npm run sync`) ; pont vers le plan : `src/emulator/simulation-bridge.ts` |
 | Oscillo, série de simu, worker | `web/sim-probe-panel.ts`, `sim-serial-panel.ts`, `sim.worker.ts`, `sim-worker-host.ts` |
 | API pour un IDE (run / stop…) | [simulation-api.md](simulation-api.md) |
 | Embarquer dans electroBlockly | `web/eb-host.ts` |
@@ -64,7 +62,7 @@ Démo en ligne : [a-s-t-u-c-e.github.io/HackCable](https://a-s-t-u-c-e.github.io
 | Broches MCU connectées ? | `src/editor/mcu-pin/` + [mcu-pin-api.md](mcu-pin-api.md) |
 | Tracé des fils | `src/editor/connection-router*.ts` + [wire-routers.md](wire-routers.md) |
 | Catalogue Wokwi / Fritzing | `src/panels/` |
-| Lien composants → blocs eBlockly | [mapping-composants.md](mapping-composants.md) + `npm run export:mapping` |
+| Lien composants → blocs eBlockly | [mapping-composants.md](mapping-composants.md) + `node scripts/export-mapping-table.mjs` |
 | Démos vidéo | [demo/README.md](demo/README.md) (PeerTube) |
 | Page démo | `web/` |
 | Traductions | `src/ui/i18n/*.json` |
@@ -91,7 +89,7 @@ export const addReplaceParamToUrl = (url: string, param: string, value: string):
 3. **Ne pas committer** de secrets (`.env`, tokens).
 4. **Contrôles** avant de pousser : `npm run check` (types, lint, i18n, tests).
    Toute nouvelle clé i18n s’ajoute dans les 4 locales ; pas de texte de repli `t(…) || "…"`.
-5. **Démo locale** : `npm run serve:web`.
+5. **Démo locale** : `npm run serve`.
 
 ## Module `mcu-pin` (exemple de modularité)
 

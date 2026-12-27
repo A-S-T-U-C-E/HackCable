@@ -15,7 +15,7 @@ Depuis la **1.1.0**, deux idées ont guidé le travail : **séparer clairement**
 ### LibreCircuit porte le moteur, HackCable le plan
 Le cœur AVR (compilation HEX, exécution, broches…) vit maintenant dans le dépôt voisin **LibreCircuit**. HackCable garde ce qu’on voit et manipule : le canvas, le catalogue, le pont vers les composants dessinés (`SimulationBridge`).
 
-Pour relier les deux en local : `npm run sync:librecircuit`.  
+Pour relier les deux en local : `npm run sync`.  
 Les logiciels qui appellent déjà `pushSketch` / `runSimulation` / etc. n’ont **pas** à changer leur façon de parler à HackCable — voir [docs/simulation-api.md](docs/simulation-api.md).
 
 ### Mieux observer une simulation

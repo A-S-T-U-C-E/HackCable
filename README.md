@@ -39,9 +39,9 @@ Compile dans le navigateur : `https://compile.libreduc.cc`. Pour flasher une vra
 
 ```bash
 # après un clone, ou si LibreCircuit a bougé :
-npm run sync:librecircuit
+npm run sync
 # autre emplacement :
-# $env:LIBRECIRCUIT_PATH="D:\chemin\LibreCircuit"; npm run sync:librecircuit
+# $env:LIBRECIRCUIT_PATH="D:\chemin\LibreCircuit"; npm run sync
 ```
 
 **Regarder une simu**  
@@ -68,18 +68,21 @@ Une seule configuration npm, deux configurations Webpack et deux dossiers princi
 
 ## Tâches npm
 
-Vérification / génération TypeScript :
+Noms simples, dans l’ordre alphabétique :
 
-- `type-check` (bibliothèque + démo, puis tests via `test/tsconfig.json`)
-- `type-check:watch`
-- `build:types`
+- `build` : compile la page web (`dist/web`)
+- `check` : types, lint, i18n, tests
+- `docs` : génère `docs/api/`
+- `i18n` : parité des locales avec `fr_fr.json`
+- `librecircuit` : compile le dépôt voisin LibreCircuit
+- `library` : compile la bibliothèque (`dist/src` + types)
+- `lint` : oxlint sur `src`, `web`, `scripts`, `test`
+- `serve` : serveur de développement (port 9000)
+- `sync` : relie `../LibreCircuit` (install + build)
+- `test` : vitest + happy-dom
+- `types` : contrôle TypeScript (code + tests)
 
-Qualité (exécutée aussi par `.github/workflows/ci.yml`) :
-
-- `check` : enchaîne les quatre contrôles ci-dessous
-- `lint` : oxlint (`.oxlintrc.json`) sur `src`, `web`, `scripts`, `test`
-- `check:i18n` : parité des locales avec `fr_fr.json` et clés citées dans le code
-- `test` / `test:watch` : vitest + happy-dom (`test/**/*.test.ts`)
+`check` est aussi lancé par `.github/workflows/ci.yml`.
 
 ### CI / GitHub Pages
 
@@ -92,19 +95,7 @@ Comme LibreCircuit est privé, il faut un secret de dépôt :
 
 Node **24** pour CI et Pages.
 
-Build de la bibliothèque :
-
-- `build:src`
-
-Build ou serveur de dev pour la page web :
-
-- `build:web`
-- `serve:web`
-
-Documentation API (JSDoc → Markdown/HTML) :
-
-- `docs` — génère `docs/api/`
-- `docs:watch` — régénère à chaque changement sous `src/`
+Build local : `npm run library` puis `npm run build`. Démo : `npm run serve`.
 
 ## Démo vidéo
 
