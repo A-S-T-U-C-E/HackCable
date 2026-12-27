@@ -51,8 +51,12 @@ export class DigitalInput extends BaseBinding implements DeviceBinding {
                 ev.preventDefault();
                 ev.stopPropagation();
                 this.toggled = !this.toggled;
-                const el = this.element as ButtonOverlay;
-                if (typeof el.value === "number") el.value = this.toggled ? 90 : 10;
+                const el = this.element as ButtonOverlay & HTMLElement;
+                if (typeof el.value === "number" || el.hasAttribute("data-sim-on") || !this.options.ledProp) {
+                    el.value = this.toggled ? 90 : 10;
+                }
+                el.toggleAttribute("data-sim-on", this.toggled);
+                el.parentElement?.toggleAttribute("data-sim-on", this.toggled);
             });
         }
     }

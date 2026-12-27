@@ -202,9 +202,16 @@ export class SegmentOutput extends PinOutput {
     }
 }
 
-/** Servo : angle déduit des registres Timer (OCR), pas du niveau instantané. */
+/**
+ * Servo : la bibliothèque Arduino `Servo` pilote Timer1 en interruptions, pas en PWM.
+ * Lire OCR1A donne alors la période (~20 ms) et bloque l’angle à 180°.
+ * On mesure donc la largeur d’impulsion sur la broche ; l’OCR ne sert qu’en repli `analogWrite`.
+ */
 export class ServoOutput extends BaseBinding implements DeviceBinding {
     private lastAngleDeg = 90;
+    private riseCycle: number | undefined;
+    private lastHigh: boolean | undefined;
+    private measuredDeg: number | undefined;
 
     constructor(
         services: BridgeServices,
@@ -212,15 +219,43 @@ export class ServoOutput extends BaseBinding implements DeviceBinding {
         figureId: string,
         private readonly pwmPin: number,
         private readonly powered: boolean,
+        private readonly drive: McuPinRef,
     ) {
         super(services, mcu, figureId);
+    }
+
+    onPinChange(change: PinChange): void {
+        if (changeTouches(change, this.drive)) this.samplePulse();
+    }
+
+    applySnapshotPin(port: AvrGpioPortName, bit: number, _high: boolean): void {
+        if (isAvrPin(this.drive) && this.drive.port === port && this.drive.bit === bit) this.samplePulse();
+    }
+
+    /** Front montant → descendant : 544 µs = 0°, 2400 µs = 180°. */
+    private samplePulse(): void {
+        const cycles = this.mcu.cycles();
+        if (cycles === undefined) return;
+        const high = this.mcu.isHigh(this.drive);
+        if (this.lastHigh === high) return;
+        this.lastHigh = high;
+        if (high) {
+            this.riseCycle = cycles;
+            return;
+        }
+        if (this.riseCycle === undefined) return;
+        const pulseUs = (cycles - this.riseCycle) / this.mcu.cyclesPerUs;
+        this.riseCycle = undefined;
+        if (pulseUs < 400 || pulseUs > 3000) return;
+        this.measuredDeg = Math.min(180, Math.max(0, ((pulseUs - 544) / (2400 - 544)) * 180));
     }
 
     poll(): void {
         const runner = this.mcu.avr;
         const el = this.overlay<{ angle?: number; title?: string }>();
         if (!runner || !el) return;
-        const commandedDeg = estimateServoAngleDeg(runner.cpu, this.pwmPin, runner.speed);
+        this.samplePulse();
+        const commandedDeg = this.measuredDeg ?? estimateServoAngleDeg(runner.cpu, this.pwmPin, runner.speed);
         const phys = evaluateServo({ commandedDeg, powered: this.powered }, this.lastAngleDeg);
         el.angle = phys.angleDeg;
         this.lastAngleDeg = phys.angleDeg;
@@ -236,6 +271,9 @@ export class ServoOutput extends BaseBinding implements DeviceBinding {
     }
 
     reset(): void {
+        this.riseCycle = undefined;
+        this.lastHigh = undefined;
+        this.measuredDeg = undefined;
         const el = this.overlay();
         if (!el) return;
         el.angle = 0;

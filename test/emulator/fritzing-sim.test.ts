@@ -10,7 +10,7 @@ import {
     type FritzingSimKind,
     type FritzingSimProfile,
 } from "../../src/emulator/bridge/fritzing-sim";
-import { attachFritzingSurface } from "../../src/emulator/bridge/fritzing-surface";
+import { attachFritzingSurface, attachWokwiSimControls, wokwiNeedsHitTarget, wokwiSensorProfile } from "../../src/emulator/bridge/fritzing-surface";
 import { McuDrive } from "../../src/emulator/bridge/mcu-drive";
 import { QuadratureEncoder } from "../../src/emulator/bridge/devices/inputs";
 import type { ComponentFigure } from "../../src/editor/component-figure";
@@ -136,6 +136,67 @@ describe("attachFritzingSurface", () => {
         dial!.querySelector("button:first-of-type")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
         expect(Number(sensor.value)).toBe(45);
         expect(sensor.dataset.simLabel).toBe("45 %");
+    });
+
+    it("pose un cadran ± en cm sur un HC-SR04 et change la distance au clic", () => {
+        const sonar = document.createElement("div") as HTMLDivElement & { value?: number };
+        const host = document.createElement("div");
+        host.className = "hackCable-wokwi-overlay";
+        host.append(sonar);
+        const profile = wokwiSensorProfile("hcsr04");
+        expect(profile?.kind).toBe("hcsr04");
+        expect(wokwiNeedsHitTarget("hcsr04")).toBe(true);
+        expect(wokwiNeedsHitTarget("potentiometer")).toBe(true);
+        expect(wokwiNeedsHitTarget("led")).toBe(false);
+        attachFritzingSurface(sonar, profile!);
+        expect(sonar.querySelector(".hackCable-sim-sonar")).toBeNull();
+        const panel = host.querySelector(".hackCable-sim-sonar");
+        const slider = panel?.querySelector("input[type=range]") as HTMLInputElement;
+        expect(panel?.textContent).toContain("100 cm");
+        slider.value = "110";
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(Number(sonar.value)).toBe(110);
+        expect(sonar.dataset.simLabel).toBe("110 cm");
+        slider.value = "100";
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(Number(sonar.value)).toBe(100);
+    });
+
+    it("pose un cadran sur la photorésistance et le HX711 Wokwi", () => {
+        const photo = document.createElement("div") as HTMLDivElement & { value?: number };
+        const photoHost = document.createElement("div");
+        photoHost.className = "hackCable-wokwi-overlay";
+        photoHost.append(photo);
+        expect(wokwiSensorProfile("photoresistor")?.kind).toBe("ldr");
+        attachWokwiSimControls(photo, "photoresistor");
+        const photoDial = photoHost.querySelector(".hackCable-sim-dial");
+        expect(photoDial?.textContent).toContain("50 % lumière");
+        photoDial!.querySelector("button:last-of-type")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(Number(photo.value)).toBe(55);
+
+        const scale = document.createElement("div") as HTMLDivElement & { value?: number };
+        const scaleHost = document.createElement("div");
+        scaleHost.className = "hackCable-wokwi-overlay";
+        scaleHost.append(scale);
+        attachWokwiSimControls(scale, "hx711");
+        const scaleDial = scaleHost.querySelector(".hackCable-sim-dial");
+        expect(scaleDial?.textContent).toContain("0 g");
+        scaleDial!.querySelector("button:last-of-type")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(Number(scale.value)).toBe(100);
+    });
+
+    it("bascule le PIR Wokwi au clic et allume le halo", () => {
+        const pir = document.createElement("div") as HTMLDivElement & { value?: number };
+        const host = document.createElement("div");
+        host.className = "hackCable-wokwi-overlay";
+        host.append(pir);
+        attachWokwiSimControls(pir, "pirMotion");
+        host.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(pir.hasAttribute("data-sim-on")).toBe(true);
+        expect(Number(pir.value)).toBe(90);
+        host.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(pir.hasAttribute("data-sim-on")).toBe(false);
+        expect(Number(pir.value)).toBe(10);
     });
 
     it("pose un cadran ± en °C (−40…125) sur un TMP36", () => {

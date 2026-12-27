@@ -28,6 +28,73 @@ export function fritzingNeedsHitTarget(kind: FritzingSimKind): boolean {
     return HIT_KINDS.has(kind);
 }
 
+/** Capteurs Wokwi dont l’élément ne porte pas de cadran (contrairement au potentiomètre). */
+const WOKWI_SENSOR_KIND: Record<string, FritzingSimKind> = {
+    hcsr04: "hcsr04",
+    dht22: "dht",
+    ntcTemperature: "ntc",
+    mpu6050: "mpu6050",
+    photoresistor: "ldr",
+    flameSensor: "analogSensor",
+    gasSensor: "analogSensor",
+    smallSound: "analogSensor",
+    bigSound: "analogSensor",
+};
+
+/** Modules Wokwi à bascule : l’élément n’a ni LED ni geste natif. */
+const WOKWI_DETECT_TITLE: Record<string, string> = {
+    pirMotion: "Clic : mouvement PIR",
+    tiltSwitch: "Clic : inclinaison (tilt)",
+    heartBeat: "Clic : battement cardiaque",
+};
+
+export function wokwiSensorProfile(key: string): FritzingSimProfile | undefined {
+    const kind = WOKWI_SENSOR_KIND[key];
+    return kind ? { kind, adapterKey: key, pins: {} } : undefined;
+}
+
+const wokwiControls = new WeakSet<HTMLElement>();
+
+/**
+ * Cadrans / bascules des capteurs Wokwi, posés dès le run (même sans fil).
+ * @param el - Custom element Wokwi (getOverlayElement).
+ * @param key - Clé catalogue (`photoresistor`, `hx711`…).
+ */
+export function attachWokwiSimControls(el: HTMLElement, key: string): void {
+    const profile = wokwiSensorProfile(key);
+    if (profile) {
+        attachFritzingSurface(el, profile);
+        return;
+    }
+    if (wokwiControls.has(el)) return;
+    if (key === "hx711") {
+        wokwiControls.add(el);
+        const state: SurfaceState = {};
+        installDial(el, state, {
+            min: 0, max: 5000, value: 0, steps: 50,
+            title: "Molette ou ± : masse HX711 (g)",
+            format: (v) => `${Math.round(v)} g`,
+        });
+        return;
+    }
+    const title = WOKWI_DETECT_TITLE[key];
+    if (!title) return;
+    wokwiControls.add(el);
+    installDetectToggle(el, title);
+}
+
+/** Entrées Wokwi dont le custom element gère déjà le geste (bouton du pot, clic…). */
+const WOKWI_INPUT_HIT = new Set([
+    "potentiometer", "slidePotentiometer", "pushbutton", "pushbutton6mm", "slideSwitch",
+    "dipSwitch8", "ky040", "analogJoystick", "membraneKeypad", "rotaryDialer", "irRemote",
+    "pirMotion", "tiltSwitch", "heartBeat", "photoresistor", "flameSensor", "gasSensor",
+    "smallSound", "bigSound", "hx711",
+]);
+
+export function wokwiNeedsHitTarget(key: string): boolean {
+    return key in WOKWI_SENSOR_KIND || WOKWI_INPUT_HIT.has(key);
+}
+
 function reactive(el: HTMLElement, state: SurfaceState, props: readonly string[], render: () => void): void {
     for (const prop of props) {
         Object.defineProperty(el, prop, {
@@ -103,6 +170,32 @@ type DialSpec = {
  * Cadran visible (− / valeur / +) + molette : la valeur vit sur l’overlay (`value`).
  * Visible dès que l’overlay est `hackCable-sim-hit` (CSS).
  */
+/** Lit n’affiche pas le light DOM : le cadran va sur le wrapper Wokwi s’il existe. */
+function dialMount(el: HTMLElement): HTMLElement {
+    const parent = el.parentElement;
+    return parent?.classList.contains("hackCable-wokwi-overlay") ? parent : el;
+}
+
+function setDetectVisual(el: HTMLElement, on: boolean): void {
+    el.toggleAttribute("data-sim-on", on);
+    dialMount(el).toggleAttribute("data-sim-on", on);
+    (el as unknown as { value: number }).value = on ? 90 : 10;
+}
+
+/** Clic = bascule visuelle (PIR, tilt, rythme cardiaque), même hors câblage. */
+function installDetectToggle(el: HTMLElement, title: string): void {
+    const mount = dialMount(el);
+    const current = () => el.hasAttribute("data-sim-on") || Number((el as unknown as { value?: number }).value) >= 50;
+    setDetectVisual(el, current());
+    el.title = el.title || title;
+    mount.title = mount.title || title;
+    mount.addEventListener("click", (ev) => {
+        // Le binding câblé écoute déjà le custom element et stoppe la propagation.
+        if (ev.target !== mount && mount.contains(ev.target as Node) && ev.target !== el) return;
+        setDetectVisual(el, !current());
+    });
+}
+
 function installDial(el: HTMLElement, state: SurfaceState, spec: DialSpec): void {
     state.min = spec.min;
     state.max = spec.max;
@@ -122,7 +215,7 @@ function installDial(el: HTMLElement, state: SurfaceState, spec: DialSpec): void
     plus.setAttribute("aria-label", "Augmenter");
     plus.textContent = "+";
     dial.append(minus, readout, plus);
-    el.append(dial);
+    dialMount(el).append(dial);
 
     const props = ["value", "min", "max"] as const;
     const paint = () => {
@@ -158,9 +251,92 @@ function installDial(el: HTMLElement, state: SurfaceState, spec: DialSpec): void
     minus.addEventListener("click", (ev) => nudge(-1, ev));
     plus.addEventListener("click", (ev) => nudge(1, ev));
     if (spec.wheel !== false) {
-        wheelValueControl(el, spec.title, { min: spec.min, max: spec.max, value: spec.value }, spec.steps);
+        const range = { min: spec.min, max: spec.max, value: spec.value };
+        wheelValueControl(el, spec.title, range, spec.steps);
+        const mount = dialMount(el);
+        if (mount !== el) wheelValueControl(mount, spec.title, range, spec.steps);
     }
     el.title = el.title || spec.title;
+    paint();
+}
+
+/**
+ * Télémètre : champ ultrason + cible déplaçable + curseur.
+ * La distance vit sur l’overlay (`value`, 2…400 cm).
+ */
+function installSonarField(el: HTMLElement, state: SurfaceState): void {
+    const min = 2;
+    const max = 400;
+    const initial = 100;
+    state.min = min;
+    state.max = max;
+    state.value = initial;
+
+    const panel = document.createElement("div");
+    panel.className = "hackCable-sim-sonar";
+
+    const field = document.createElement("div");
+    field.className = "hackCable-sim-sonar-field";
+    const beam = document.createElement("div");
+    beam.className = "hackCable-sim-sonar-beam";
+    const target = document.createElement("button");
+    target.type = "button";
+    target.className = "hackCable-sim-sonar-target";
+    target.setAttribute("aria-label", "Cible");
+    field.append(beam, target);
+
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = String(min);
+    slider.max = String(max);
+    slider.step = "1";
+    slider.value = String(initial);
+    slider.setAttribute("aria-label", "Distance HC-SR04 (cm)");
+
+    const readout = document.createElement("span");
+    readout.className = "hackCable-sim-sonar-value";
+    panel.append(field, slider, readout);
+    dialMount(el).append(panel);
+
+    const paint = () => {
+        const value = clamp(Number(state.value ?? initial), min, max);
+        const t = (value - min) / (max - min);
+        target.style.top = `${t * 100}%`;
+        slider.value = String(Math.round(value));
+        slider.style.setProperty("--control-value", String(value));
+        readout.textContent = `${Math.round(value)} cm`;
+        slider.setAttribute("aria-valuetext", readout.textContent);
+        setLabel(el, readout.textContent);
+    };
+    reactive(el, state, ["value", "min", "max"], paint);
+
+    slider.addEventListener("input", (ev) => {
+        ev.stopPropagation();
+        (el as unknown as { value: number }).value = Number(slider.value);
+    });
+    slider.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+
+    const setFromPointer = (ev: PointerEvent) => {
+        const box = field.getBoundingClientRect();
+        const t = clamp((ev.clientY - box.top) / (box.height || 1), 0, 1);
+        (el as unknown as { value: number }).value = min + t * (max - min);
+    };
+    const drag = (ev: PointerEvent) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        field.setPointerCapture(ev.pointerId);
+        setFromPointer(ev);
+    };
+    field.addEventListener("pointerdown", drag);
+    field.addEventListener("pointermove", (ev) => {
+        if (field.hasPointerCapture(ev.pointerId)) setFromPointer(ev);
+    });
+
+    const title = "Curseur ou cible : distance (cm)";
+    wheelValueControl(el, title, { min, max, value: initial }, 40);
+    const mount = dialMount(el);
+    if (mount !== el) wheelValueControl(mount, title, { min, max, value: initial }, 40);
+    el.title = el.title || title;
     paint();
 }
 
@@ -321,10 +497,7 @@ export function attachFritzingSurface(el: HTMLElement, profile: FritzingSimProfi
             break;
         }
         case "hcsr04":
-            installDial(el, state, {
-                min: 2, max: 400, value: 100, steps: 40, title: "Molette ou ± : distance (cm)",
-                format: (v) => `${Math.round(v)} cm`,
-            });
+            installSonarField(el, state);
             break;
         case "mpu6050":
             installDial(el, state, {

@@ -117,6 +117,8 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
     private readonly component: CatalogComponentInfo;
     private readonly view: ComponentView;
     private readonly overlay: HTMLElement;
+    /** Nœud monté dans le calque (wrapper Wokwi, sinon l’overlay lui-même). */
+    private readonly overlayHost: HTMLElement;
     /** Sketch Arduino (MCU) ; `undefined` = utiliser le défaut Blink. */
     private sketch: string | undefined;
 
@@ -138,10 +140,11 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         const host = this.createFigureHost();
         this.view = componentRegistry.createView(component);
         this.overlay = this.view.element;
+        this.overlayHost = this.view.overlayHost ?? this.overlay;
         this.view.mount(host);
 
         this.on("added", (_emitter: unknown, event: { canvas: { overlayContainer: HTMLElement; getZoom?: () => number; isSimulationInteractionMode?: () => boolean } }) => {
-            event.canvas.overlayContainer.append(this.overlay);
+            event.canvas.overlayContainer.append(this.overlayHost);
             void this.view.onAdded(host);
             const zoom = typeof event.canvas.getZoom === "function" ? event.canvas.getZoom() : 1;
             syncFigurePortHitTargets(this, zoom);
@@ -152,7 +155,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         });
 
         this.on("removed", () => {
-            this.overlay.remove();
+            this.overlayHost.remove();
             hidePinTooltip();
         });
         this.on("move", (_emitter: unknown, event: { x: number; y: number }) => {
@@ -224,7 +227,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
     }
 
     /**
-     * Retourne l'élément HTML overlay (Wokwi custom element ou wrapper Fritzing).
+     * Retourne l'élément HTML overlay (custom element Wokwi, ou wrapper Fritzing).
      * @returns Élément overlay du composant.
      */
     public getOverlayElement(): HTMLElement {
@@ -241,16 +244,20 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         this.setSelectable(!enabled);
         if (!enabled) {
             this.overlay.classList.remove("hackCable-sim-hit");
+            this.overlayHost.classList.remove("hackCable-sim-hit");
             this.overlay.style.pointerEvents = "none";
+            this.overlayHost.style.pointerEvents = "none";
             return;
         }
         // Par défaut non cliquable : le bridge active `hackCable-sim-hit` pour les entrées.
         this.overlay.style.pointerEvents = this.view.interactiveInSimulation ? "" : "none";
+        this.overlayHost.style.pointerEvents = this.view.interactiveInSimulation ? "" : "none";
     }
 
     /** Marque l’overlay comme cible de pointeur pendant la simu (entrées). */
     public setSimulationHitTarget(hit: boolean): void {
         this.overlay.classList.toggle("hackCable-sim-hit", hit);
+        this.overlayHost.classList.toggle("hackCable-sim-hit", hit);
     }
 
     /**
@@ -290,7 +297,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
     /** Remonte la figure draw2d et son overlay HTML au premier plan. */
     public toFront(): void {
         super.toFront();
-        this.getCanvas().overlayContainer.append(this.overlay);
+        this.getCanvas().overlayContainer.append(this.overlayHost);
     }
 
     /**
@@ -358,7 +365,7 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
         const w = this.getWidth();
         const h = this.getHeight();
 
-        css(this.overlay, {
+        css(this.overlayHost, {
             top,
             left,
             width: w,
@@ -366,6 +373,9 @@ export class ComponentFigure extends draw2d.shape.basic.Rectangle {
             transform: angle === 0 ? "none" : `rotate(${angle}deg)`,
             transformOrigin: "center center",
         });
+        if (this.overlayHost !== this.overlay) {
+            css(this.overlay, { top: 0, left: 0, width: "100%", height: "100%" });
+        }
     }
 
     /**

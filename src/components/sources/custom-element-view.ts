@@ -17,6 +17,7 @@ const RENDER_WAIT_FRAMES = 12;
 
 export class CustomElementView implements ComponentView {
     readonly interactiveInSimulation = true;
+    readonly overlayHost: HTMLElement;
 
     /**
      * @param element - Custom element déjà configuré.
@@ -27,6 +28,10 @@ export class CustomElementView implements ComponentView {
         private readonly measure: (svg: SVGElement) => Size,
     ) {
         css(element, { pointerEvents: "none" });
+        this.overlayHost = document.createElement("div");
+        this.overlayHost.className = "hackCable-wokwi-overlay";
+        css(this.overlayHost, { pointerEvents: "none" });
+        this.overlayHost.append(element);
     }
 
     mount(host: FigureHost): void {

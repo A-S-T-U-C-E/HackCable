@@ -165,7 +165,7 @@ const bindServo: DeviceBinder = (ep, s) => {
         ? ["V+", "VCC", "VS"].some((pin) => isPoweredNet(s.netlist!, ep.figureId, ep.portOf?.(pin) ?? pin))
         : true;
     s.bindings.addOnce(bindingKey(ep, "servo"), () =>
-        new ServoOutput(s, ep.mcu, ep.figureId, unoDigitalPinNumber(ep.mcuPinKey) ?? 9, powered));
+        new ServoOutput(s, ep.mcu, ep.figureId, unoDigitalPinNumber(ep.mcuPinKey) ?? 9, powered, ep.drive));
 };
 
 function neoPixelBinder(layoutOf: (overlay: HTMLElement) => NeoLayout): DeviceBinder {

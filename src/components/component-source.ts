@@ -40,6 +40,11 @@ export interface FigureHost {
 /** Rendu HTML d’une pièce sur le canvas, posé au-dessus de la figure draw2d. */
 export interface ComponentView {
     readonly element: HTMLElement;
+    /**
+     * Nœud posé dans le calque canvas. Pour un custom element à Shadow DOM,
+     * c’est le wrapper : le cadran ± ne peut pas vivre dans le light DOM Lit.
+     */
+    readonly overlayHost?: HTMLElement;
     /** L’overlay peut recevoir des clics pendant la simulation (boutons, potentiomètres…). */
     readonly interactiveInSimulation: boolean;
     /** Taille initiale et ports, à la construction de la figure. */

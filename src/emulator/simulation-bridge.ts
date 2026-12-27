@@ -28,7 +28,7 @@ import {
 import { BindingCollector } from "./bridge/collect";
 import { emitRailBudgetFaults, emitRailShortFaults } from "./bridge/faults";
 import { resolveFritzingSim } from "./bridge/fritzing-sim";
-import { attachFritzingSurface, fritzingNeedsHitTarget } from "./bridge/fritzing-surface";
+import { attachFritzingSurface, attachWokwiSimControls, fritzingNeedsHitTarget, wokwiNeedsHitTarget } from "./bridge/fritzing-surface";
 import type { PinChange } from "./bridge/mcu-drive";
 import { buildEditorNetlist } from "./bridge/netlist";
 import { SdCardBinding } from "./bridge/devices/spi";
@@ -250,6 +250,9 @@ export class SimulationBridge {
                     attachFritzingSurface(fig.getOverlayElement(), profile);
                     if (fritzingNeedsHitTarget(profile.kind)) hitIds.add(String(fig.getId()));
                 }
+            } else if (isWokwiComponent(info) && wokwiNeedsHitTarget(info.key)) {
+                attachWokwiSimControls(fig.getOverlayElement(), info.key);
+                hitIds.add(String(fig.getId()));
             }
             fig.setSimulationHitTarget(hitIds.has(String(fig.getId())));
         }
