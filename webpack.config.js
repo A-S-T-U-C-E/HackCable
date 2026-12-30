@@ -13,6 +13,9 @@ module.exports = {
         libraryTarget: "umd", // exposes and know when to use module.exports or exports.
         clean: true,
     },
+    experiments: {
+        html: true,
+    },
     resolve: {
         extensions: ['.ts', '.js', '.json'],
         alias: {
@@ -28,9 +31,12 @@ module.exports = {
                     loader: 'babel-loader'
                 },
             },
+            // ui.html is a fragment imported as a string, not a full page.
             {
                 test: /\.html$/i,
-                loader: "html-loader",
+                type: "html",
+                parser: { as: "template" },
+                generator: { extract: false },
             },
             {
                 test: /\.styl$/,

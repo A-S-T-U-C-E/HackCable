@@ -101,7 +101,7 @@ Plus de détails : [docs/demo/README.md](docs/demo/README.md).
 
 ## Documentation
 
-- [Changelog](CHANGELOG.md) — ce qui a changé (releases 1.x…)
+- [Changelog](CHANGELOG.md) — ce qui a changé (releases 2.x…)
 - [Raccourcis clavier](docs/keyboard-shortcuts.md) — Alt+O, Alt+S, menu contextuel…
 - [Guide de maintenance](docs/MAINTENANCE.md) — où chercher dans le code
 - [Architecture](docs/architecture.md) — catalogue, éditeur, persistance, sous-API

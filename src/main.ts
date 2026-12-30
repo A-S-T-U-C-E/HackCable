@@ -101,7 +101,9 @@ export class HackCable {
             componentRegistry.refresh();
         }
 
-        mountDiv.innerHTML = require('./ui/ui.html').default
+        // Webpack native HTML exports the fragment as the module itself; html-loader used .default.
+        const uiTemplate = require('./ui/ui.html') as string | { default: string };
+        mountDiv.innerHTML = typeof uiTemplate === 'string' ? uiTemplate : uiTemplate.default;
         mountDiv.classList.add("hackCable-root");
         this._root = mountDiv;
 

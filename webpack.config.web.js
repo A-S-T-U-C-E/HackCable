@@ -1,5 +1,4 @@
 const path = require('node:path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
 
@@ -14,7 +13,12 @@ const webPublicPath =
         : './';
 
 module.exports = {
-    entry: ["@babel/polyfill", `${path.resolve(__dirname, 'web')}/index.ts`],
+    // The page is the entry: webpack injects the scripts it references.
+    // html-webpack-plugin and html-loader still depend on unpatched html-minifier-terser.
+    entry: path.resolve(__dirname, 'web/index.html'),
+    experiments: {
+        html: true,
+    },
     performance: {
         hints: false
     },
@@ -28,6 +32,7 @@ module.exports = {
 
     output: {
         filename: 'bundle.js',
+        htmlFilename: 'index.html',
         path: path.resolve(__dirname, 'dist/web'),
         clean: true,
         publicPath: webPublicPath,
@@ -55,9 +60,12 @@ module.exports = {
                     loader: 'babel-loader'
                 }
             },
+            // ui.html is imported from src/main.ts as a fragment string.
             {
-                test: /\.html$/i,
-                loader: "html-loader",
+                test: /[\\/]src[\\/]ui[\\/]ui\.html$/i,
+                type: "html",
+                parser: { as: "template" },
+                generator: { extract: false },
             },
             {
                 test: /\.styl$/,
@@ -79,10 +87,6 @@ module.exports = {
         ]
     },
     plugins: [
-        new HtmlWebpackPlugin({ // Auto-inject JS into HTML + copy HTML
-            template: "./web/index.html",
-            filename: "./index.html"
-        }),
         new CopyWebpackPlugin({ // Copy Assets
             patterns: [
                 {

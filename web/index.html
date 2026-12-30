@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>HackCable</title>
+    <!-- webpackIgnore: true -->
     <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <!-- webpackIgnore: true -->
     <link rel="icon" type="image/png" href="./assets/favicon.png" sizes="32x32" />
     <!-- UI fonts: catalog aligned with electroBlockly / BlocklyDuino (Arial default; webfonts via /webfonts/). -->
-    <!-- CSS will be auto-injected -->
-    <!-- JS will be auto-injected -->
 </head>
 <body>
     <header class="hackCable-app-header">
@@ -47,12 +47,14 @@
                 </button>
                 <button type="button" id="export-wokwi">
                     <span class="hackCable-btn-icon" aria-hidden="true">
+                        <!-- webpackIgnore: true -->
                         <img class="hackCable-btn-favicon hackCable-btn-favicon--wokwi" src="./assets/wokwi-favicon-dark.png" alt="" width="20" height="20" decoding="async" />
                     </span>
                     <span class="hackCable-btn-label">Exporter Wokwi</span>
                 </button>
                 <button type="button" id="export-velxio">
                     <span class="hackCable-btn-icon" aria-hidden="true">
+                        <!-- webpackIgnore: true -->
                         <img class="hackCable-btn-favicon" src="./assets/velxio-favicon.svg" alt="" width="20" height="20" decoding="async" />
                     </span>
                     <span class="hackCable-btn-label">Exporter Velxio</span>
@@ -74,6 +76,7 @@
             <div class="hackCable-app-toolbar-group" id="eblockly-group" role="group" aria-label="eBlockly" hidden>
                 <button type="button" id="push-to-eblockly" hidden title="Appliquer à eBlockly">
                     <span class="hackCable-btn-icon" aria-hidden="true">
+                        <!-- webpackIgnore: true -->
                         <img class="hackCable-btn-favicon" src="./assets/eblockly-favicon.png" alt="" width="20" height="20" decoding="async" />
                     </span>
                     <span class="hackCable-btn-label">→ eBlockly</span>
@@ -121,5 +124,7 @@
     <footer>
         <div></div>
     </footer>
+    <script src="../node_modules/@babel/polyfill/lib/index.js"></script>
+    <script src="./index.ts"></script>
 </body>
 </html>

@@ -5,7 +5,11 @@ Tous les changements notables de ce fork sont documentés ici.
 Le format s’inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
-## [Unreleased]
+## [2.0.0] — 2026-12-27
+
+### Documentation — 27 décembre 2026
+
+La documentation Markdown (`README.md`, `CHANGELOG.md`, `docs/`) est publiée sur le [wiki GitHub](https://github.com/A-S-T-U-C-E/HackCable/wiki).
 
 ### Scripts npm — 27 décembre 2026
 
@@ -101,5 +105,6 @@ et démo en ligne.
 - Scripts Playwright de captation vidéo (`demo:record*`) et dépendance associée
 - Ancienne couche d’émulation AVR (retirée plus tôt dans l’historique du fork)
 
+[2.0.0]: https://github.com/A-S-T-U-C-E/HackCable/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/A-S-T-U-C-E/HackCable/releases/tag/v1.1.0
 [1.0.0]: https://github.com/A-S-T-U-C-E/HackCable/releases/tag/v1.0.0

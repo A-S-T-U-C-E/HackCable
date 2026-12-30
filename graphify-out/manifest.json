@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798384906.1860125,
-    "ast_hash": "4e0f3b13a85fa9c5d49a45f3c4d16c8d",
+    "mtime": 1798394363.0972307,
+    "ast_hash": "9fec0118bf19242c94d16e0d2b32fbfc",
     "semantic_hash": ""
   },
   "scripts/apply-file-headers.mjs": {
@@ -370,13 +370,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1798384584.6684325,
-    "ast_hash": "77eaa808b49e98571e2b074e8d2695bd",
+    "mtime": 1798394370.1345716,
+    "ast_hash": "9144283f0c5d902849bd9de40074f644",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798382907.7389636,
-    "ast_hash": "0f8cc8e6c5009f2c21c8f201c3b836f8",
+    "mtime": 1798394364.3540788,
+    "ast_hash": "c348e601020e092810678a28689800be",
     "semantic_hash": ""
   },
   "docs/COPYLEFT.md": {
